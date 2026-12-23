@@ -238,12 +238,12 @@ const DRUGS = {
   otri:  {k:'spray',n:'오트리빈멘톨',s:'자일로메타졸린 0.1%',ing:'자일로메타졸린 0.1%, 1회 1번 하루 3번까지',w:'7일 넘게 연속 사용, 12세 미만, MAO 억제제',t:['topdec'],cover:['stuffy','stuffyMild'],min:12,shape:'spray',c:'#1786B5'},
   otris: {k:'spray',n:'오트리빈에스',s:'옥시메타졸린 0.05%',ing:'옥시메타졸린 0.05%, 하루 2번까지',w:'7일 넘게 연속 사용, 7세 미만, MAO 억제제',t:['topdec'],cover:['stuffy','stuffyMild'],min:7,shape:'spray',c:'#0F4F8C'},
   otrik: {k:'spray',n:'오트리빈0.05%',s:'어린이 자일로메타졸린',ing:'자일로메타졸린 0.05%, 2세 이상 12세 미만',w:'7일 넘게 연속 사용, 2세 미만',t:['topdec'],cover:['stuffy','stuffyMild'],min:2,max:12,shape:'spray',c:'#F0A73A'},
-  pess:  {k:'spray',n:'페스내추럴',s:'3% 고장액',ing:'염화나트륨 3% (고장액)',w:'조금 따가울 수 있음. 뿌리는 양이 적어 코 세척을 대신하지 못함',t:[],cover:['stuffyMild'],min:2,shape:'spray',c:'#2A8C8C'},
-  noz:   {k:'spray',n:'노즈스위퍼스프레이',s:'약한 식염수',ing:'염화나트륨 0.7%, 영아부터 사용',w:'코를 적시는 약. 뿌리는 양이 적어 코 세척을 대신하지 못함',t:[],cover:['stuffyMild'],min:0,shape:'spray',c:'#8FB9C4'},
-  koen:  {k:'spray',n:'코앤나잘',s:'덱스판테놀 2%',ing:'덱스판테놀 2%, 히알루론산 0.025%',w:'방부제가 있어 정해진 횟수만 사용',t:[],cover:['dryNose','stuffyMild'],min:2,shape:'spray',c:'#E58FB0'},
-  koone: {k:'spray',n:'코앤원큐나잘',s:'자일로메타졸린, 덱스판테놀',ing:'자일로메타졸린 0.1%, 덱스판테놀 5%, 하루 3번까지',w:'7일 넘게 연속 사용, 12세 미만, 건조한 코, MAO 억제제',t:['topdec'],cover:['stuffy','stuffyMild'],min:12,shape:'spray',c:'#3FA96B'},
-  wash:  {k:'spray',n:'코 세척기',s:'용기와 분말',ing:'염화나트륨 분말. 물의 양에 따라 0.9% 또는 약 2.7%',w:'한 번에 200mL 이상. 정제수나 1분 넘게 끓여 식힌 물만 사용',t:['wash'],cover:['stuffyMild','sinusC'],min:0,shape:'bottle',c:'#5FA8D3'},
-  visa:  {k:'spray',n:'비사진나잘',s:'덱스판테놀 5%',ing:'덱스판테놀 5%',w:'방부제가 있어 정해진 횟수만 사용',t:[],cover:['dryNose','stuffyMild'],min:2,shape:'spray',c:'#9B7FD0'},
+  pess:  {k:'spray',n:'페스내추럴',s:'3% 고장액',ing:'염화나트륨 3% (고장액)',w:'조금 따가울 수 있음. 비강은 씻어 내지만 부비동까지는 닿기 어려움',t:['salt'],cover:['stuffyMild'],min:2,shape:'spray',c:'#2A8C8C'},
+  noz:   {k:'spray',n:'노즈스위퍼스프레이',s:'약한 식염수',ing:'염화나트륨 0.7%, 영아부터 사용',w:'코를 적시는 약. 뿌리는 양이 적어 코 세척을 대신하지 못함',t:['salt'],cover:['stuffyMild'],min:0,shape:'spray',c:'#8FB9C4'},
+  koen:  {k:'spray',n:'코앤나잘',s:'덱스판테놀 2%',ing:'덱스판테놀 2%, 히알루론산 0.025%',w:'방부제가 있어 정해진 횟수만 사용',t:['dexp'],cover:['dryNose','stuffyMild'],min:2,shape:'spray',c:'#E58FB0'},
+  koone: {k:'spray',n:'코앤원큐나잘',s:'자일로메타졸린, 덱스판테놀',ing:'자일로메타졸린 0.1%, 덱스판테놀 5%, 하루 3번까지',w:'7일 넘게 연속 사용, 12세 미만, 건조한 코, MAO 억제제',t:['topdec','dexp'],cover:['stuffy','stuffyMild'],min:12,shape:'spray',c:'#3FA96B'},
+  wash:  {k:'spray',n:'코 세척기',s:'용기와 분말',ing:'염화나트륨 분말. 물의 양에 따라 0.9% 또는 약 2.7%',w:'한 번에 200mL 이상. 정제수나 1분 넘게 끓여 식힌 물만 사용',t:['wash','salt'],cover:['stuffyMild','sinusC'],min:0,shape:'bottle',c:'#5FA8D3'},
+  visa:  {k:'spray',n:'비사진나잘',s:'덱스판테놀 5%',ing:'덱스판테놀 5%',w:'방부제가 있어 정해진 횟수만 사용',t:['dexp'],cover:['dryNose','stuffyMild'],min:2,shape:'spray',c:'#9B7FD0'},
   // 알레르기약
   alleg: {k:'allergy',n:'알레그라정 120mg',s:'펙소페나딘',ing:'펙소페나딘 120mg (2세대 항히스타민)',w:'주스와 먹으면 흡수가 크게 줄어듦',t:['anti2','fexo'],cover:['allergy'],min:12,shape:'box',c:'#6A55B5'},
   zyr:   {k:'allergy',n:'지르텍정',s:'세티리진',ing:'세티리진 10mg (2세대 항히스타민)',w:'2세대 가운데 졸린 편. 운전, 기계 작업, 음주',t:['anti2','ceti'],cover:['allergy'],min:6,shape:'box',c:'#3C9A46'},
@@ -308,7 +308,7 @@ const SYM = {fever:'열',ache:'몸살과 두통',throat:'목 통증',hoarse:'쉰
 /* 겹치면 안 되는 성분 계열 */
 const CLS = {
   '항히스타민제':['anti1','anti2'], '교감신경을 자극하는 성분(슈도에페드린, 메틸에페드린, 마황 등)':['pse','me','maw','topdec'],
-  '소염진통제':['nsaid','benz'], '아세트아미노펜':['apap'], '기침억제제':['dxm','nos','clope'], '거담제':['muc','ivy'], '감초가 든 한약':['gam'],
+  '소염진통제':['nsaid','benz'], '아세트아미노펜':['apap'], '기침억제제':['dxm','nos','clope'], '거담제':['muc','ivy'], '감초가 든 한약':['gam'], '코에 쓰는 식염수':['salt'], '덱스판테놀':['dexp'],
 };
 /* 성분마다 꼭 붙일 스티커와 붙여도 되는 스티커 */
 const NEED = {anti1:'drowsy',apap:'dup',oral:'meal',topdec:'spray',fexo:'water',ivy:'course'};
@@ -318,9 +318,10 @@ const APAP = {tyl:3000,champ:3000,ktyl:3000,hnose:1200,sokco:1500,pnose:1500,pco
 /* 강의록이 함께 권하는 조합: [약이나 성분, 약이나 성분, 이 가운데 하나를 겪는 손님]. 겹침이나 불필요한 약으로 보지 않는다 */
 const PAIR = [
   [['privi','pcof'],['maek'],['cough','dry']], [['privi'],['anti1'],['cough']], [['privi'],['muco','elbo'],['wet','thick']],
-  [['muco'],['elbo'],['wet','phlegm','sticky']], [['pnose'],['muco','elbo','wash'],['sticky']], [['pnose'],['pall'],['ache']],
+  [['muco'],['elbo'],['wet','phlegm','sticky']], [['pnose'],['muco','elbo','wash','pess'],['sticky']], [['pnose'],['pall'],['ache']],
   [['sokco'],['pcof'],['ache']], [['apap'],['ezn','taksen'],['fever','ache']], [['strep'],['tyl'],['throat']],
   [['gal'],['pall','pcof','tyl'],['chill']], [['pall'],['muco','elbo'],['phlegm']], [['strep','tantum','chamfu','mucot'],['beta','hexa','mokn','care'],['gargle']],
+  [['otri','otris','otrik'],['wash','pess','noz','koen','visa'],['stuffy','stuffyMild']], [['koone'],['wash','pess','noz'],['stuffy','stuffyMild']],
 ];
 const STK = {
   drowsy:'졸음 주의! 운전 금지', alcohol:'술과 함께 먹지 않기', dup:'다른 감기약과 겹쳐 먹지 않기',
@@ -524,7 +525,7 @@ const PEOPLE = [
   v:[{item:'pse60',cap:'먹고 있는 코감기약',u:[2],facts:['pse60'],need:['stuffyMild'],key:['took'],
       a:{took:'액티피드. 한 알씩 하루 세 번 먹고 있어.'},
       good:'약을 더 늘리지 않고도 코가 뚫려서 간을 제대로 봤답니다.',
-      note:'슈도에페드린은 1회 60mg을 넘겨도 코막힘에 더 듣지 않습니다. 여기에 마황이 든 한약을 더하면 심장과 혈관의 부담만 늘어납니다. 먹는 약 대신 코 세척이나 스프레이처럼 다른 길을 씁니다.',src:'강의록 58쪽'},
+      note:'슈도에페드린은 1회 60mg을 넘겨도 코막힘에 더 듣지 않습니다. 여기에 마황이 든 한약을 더하면 심장과 혈관의 부담만 늘어납니다. 먹는 약 대신 코 세척이나 스프레이를 씁니다. 페스내추럴로 비강을 씻고 비충혈제거 스프레이를 함께 써도 됩니다.',src:'강의록 16, 58, 59쪽, 페스내추럴 허가사항'},
      {item:'pse15',cap:'한 알에 15mg인 코감기약',u:[2],facts:['pse30'],need:['stuffyMild'],key:['took'],
       a:{took:'화콜씨노즈. 두 알씩 하루 세 번 먹고 있어.'},
       good:'왜 모자랐는지 설명을 듣고 나서 약을 제대로 썼답니다. 이제 간을 볼 만큼 코가 편해졌습니다.',
@@ -831,7 +832,7 @@ function judge(c, asked, bag, stk, refer){
     const b=weak.filter(d=>has(d,t)); if(b.length) say(0,`${names(b)}: 가장 아픈 목에는 약합니다. ${why}`);
   }
   if(clash.length) say(0,`여러 약에 겹친 계열: ${clash.join(', ')}`);
-  else if(extra.length && !miss.length && !warn.length) say(0,`없어도 되는 약이 있습니다: ${extra.map(d=>DRUGS[d].n).join(', ')}`);
+  else if(extra.length && !miss.length && !warn.length) say(0,`${covers(bag.filter(d=>!extra.includes(d))).length<c.need.length?'같은 증상에 쓰는 약이 겹쳤습니다. 하나면 됩니다':'없어도 되는 약이 있습니다'}: ${extra.map(d=>DRUGS[d].n).join(', ')}`);
   else if(broad.length && !warn.length) say(0,`${names(broad)}: 이 손님에게 필요 없는 성분까지 먹게 됩니다.`);
   r.pick = ![warn,young,small,miss,clash,extra,broad,weak].some(x=>x.length);
   if(r.pick) say(1,'증상에 맞는 약만 골랐습니다.');
