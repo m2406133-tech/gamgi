@@ -343,9 +343,9 @@ const FACTS = {
 const UNITS = {1:['감기 구별','병원에 보낼 신호'],2:['콧물과 코감기약','초반과 후반, 슈도에페드린'],3:['코막힘과 코 세척','스프레이, 덱스판테놀'],4:['기침약','클로페라스틴, 아이 기침'],5:['가래약','암브록솔, 에르도스테인'],6:['목 통증과 종합감기약','트로키, 성분 겹침'],7:['알레르기 비염','2세대 항히스타민']};
 
 /* ───────── 손님 ───────── 같은 사람, 같은 첫마디, 두 가지 사정
-   u: 단원, must: 약과 상관없이 꼭 붙일 스티커, src: 강의 근거 */
+   u: 단원, at: 올 수 있는 시간대(CLOCK의 첫 칸과 끝 칸, 손님이나 사정에 적음), must: 약과 상관없이 꼭 붙일 스티커, src: 강의 근거 */
 const PEOPLE = [
- {n:'조만식',job:'택시 기사, 58세',look:{skin:'#E5AE86',hair:'cap',hc:'#8D9291',cloth:'#C98A1B',wear:'jacket',nose:1},pat:4,
+ {n:'조만식',at:[3,5],job:'택시 기사, 58세',look:{skin:'#E5AE86',hair:'cap',hc:'#8D9291',cloth:'#C98A1B',wear:'jacket',nose:1},pat:4,
   open:'콧물이 줄줄 흘러. 운전해야 하니까 안 졸린 걸로 줘요.',
   a:{who:'내가 먹지. 혼자 살아.',cond:'없어. 건강검진도 깨끗했어.',took:'아직 아무것도 안 먹었어.',day:'지금부터 새벽 두 시까지 운전해야지.',alg:'그런 적 없어요.'},
   v:[{item:'eyedrop',cap:'인공눈물',u:[7],facts:['drive'],need:['allergy'],key:['sym','when'],
@@ -367,7 +367,7 @@ const PEOPLE = [
       a:{sym:'가래에 피가 비쳐. 밤에는 식은땀도 나고.',when:'한 달 다 됐지. 살도 좀 빠졌어.',cond:'혈압도 당도 괜찮아.'},
       good:'가슴 사진을 찍고 바로 치료를 시작했습니다. 일찍 보내 줘서 고맙다고 합니다.',late:'한 달을 더 버티다 큰 병원에 갔습니다. 폐결핵이었고, 가족도 모두 검사를 받아야 했습니다.',
       note:'감기 기침은 2~3주까지 갈 수 있습니다. 하지만 3주를 넘기거나 피 섞인 가래, 체중 감소가 있으면 다른 원인을 확인하도록 병원으로 보냅니다.',src:'감기 1강'}]},
- {n:'이수진',job:'퇴근길 엄마, 35세',look:{skin:'#F3CBAA',hair:'pony',hc:'#4A2F24',cloth:'#B9785A',wear:'coat'},pat:4,
+ {n:'이수진',at:[4,5],job:'퇴근길 엄마, 35세',look:{skin:'#F3CBAA',hair:'pony',hc:'#4A2F24',cloth:'#B9785A',wear:'coat'},pat:4,
   open:'열이 나서요. 해열제 하나 주세요. 빨리요.',
   a:{took:'아직 아무것도 안 먹였어요.',day:'집에 바로 갈 거예요.',alg:'약 먹고 탈 난 적은 없어요.'},
   v:[{item:'dino',cap:'공룡 장난감',u:[1],age:5,facts:[],need:['fever'],key:['who'],
@@ -385,11 +385,11 @@ const PEOPLE = [
       a:{sym:'37.6도예요. 목이 따끔하고 몸이 살짝 쑤셔요.',who:'제가요. 아, 지금 임신 32주예요.',took:'걱정돼서 아무것도 못 먹었어요.'},
       good:'열이 내려 편히 쉬었고, 다음 날 산부인과에서도 아기가 잘 있다고 했답니다.',
       note:'임신 중 열과 통증에는 아세트아미노펜을 먼저 고릅니다. 다만 시작부터 고열과 심한 몸살이 왔다면 독감 고위험군이므로 그날 바로 병원에 보냅니다.',src:'감기 1강(독감 고위험군)'},
-     {item:'blister',cap:'다 먹은 해열제 포장',u:[6],facts:['apapMax'],need:['fever','ache','throat'],key:['took'],
+     {item:'blister',cap:'다 먹은 해열제 포장',at:[4,5],u:[6],facts:['apapMax'],need:['fever','ache','throat'],key:['took'],
       a:{sym:'37.9도예요. 목이 붓고 온몸이 쑤셔요.',who:'제가요. 임신은 아니고 혼자 살아요.',took:'500mg 해열제요. 두 알씩 벌써 네 번 먹었어요.'},
       good:'저녁을 먹고 약을 먹었더니 열도 내리고 목도 덜 아프답니다.',
       note:'500mg 두 알씩 네 번이면 4,000mg입니다. 그날은 아세트아미노펜을 더 줄 수 없습니다. 종합감기약, 세 성분 코감기약, 클로페라스틴 기침약에도 같은 성분이 들어 있습니다.',src:'감기 4강, 6강(복합제 성분)'}]},
- {n:'최민준',job:'대학생, 22세',look:{skin:'#EFC09A',hair:'messy',hc:'#1F1B1A',cloth:'#6C757B',wear:'hoodie'},pat:3,
+ {n:'최민준',at:[3,5],job:'대학생, 22세',look:{skin:'#EFC09A',hair:'messy',hc:'#1F1B1A',cloth:'#6C757B',wear:'hoodie'},pat:3,
   open:'목이 따가워요. 빨아 먹는 목약, 제일 센 걸로요.',
   a:{sym:'침 삼킬 때 따가워요. 콧물도 조금 나고 열은 없어요.',when:'어제부터요.',who:'저요. 자취해요.',took:'물만 마셨어요.',day:'밤새 시험공부요. 술은 안 마셔요.'},
   v:[{item:'books',cap:'시험 교재',u:[6],facts:[],need:['throat'],key:['alg','cond'],
@@ -400,7 +400,7 @@ const PEOPLE = [
       a:{cond:'천식이요. 흡입기 가지고 다녀요.',alg:'예전에 아스피린 먹고 숨 막혀서 응급실 갔어요.'},
       good:'숨 가쁨 없이 목 통증만 가라앉았답니다.',
       note:'트로키는 침으로 흡수되어 온몸에 작용하는 소염진통제입니다. 아스피린 천식을 겪은 사람에게는 금기이고, 아세트아미노펜도 허가사항에 금기로 적혀 있습니다. 암브록솔 트로키나 살균 스프레이를 고릅니다.',src:'감기 6강(흡수), 제품 허가사항'}]},
- {n:'오태식',job:'영업부장, 49세',look:{skin:'#DFA27C',hair:'side',hc:'#2C2B2E',cloth:'#33415C',wear:'suit'},pat:3,
+ {n:'오태식',at:[3,4],job:'영업부장, 49세',look:{skin:'#DFA27C',hair:'side',hc:'#2C2B2E',cloth:'#33415C',wear:'suit'},pat:3,
   open:'몸살 기운이 있네. 회식 가기 전에 먹을 거 하나 줘요.',
   a:{sym:'으슬으슬하고 어깨가 뻐근해. 열은 없고.',when:'오늘 오후부터.',who:'내가 먹을 거요. 마흔아홉.',took:'커피만 석 잔 마셨지.',alg:'그런 거 없어요.'},
   v:[{item:'drink',cap:'숙취해소제',u:[2],facts:['alcohol'],must:['alcohol'],need:['ache'],key:['day'],
@@ -418,7 +418,7 @@ const PEOPLE = [
       a:{when:'3주 됐어요. 뿌려도 세 시간이면 다시 막혀요.',took:'코막힘 스프레이요. 이젠 세 번씩 뿌려야 뚫려요.',day:'오늘은 쉬는 날이에요. 술도 안 마셔요.'},
       good:'며칠은 답답했지만, 스프레이를 쉬는 동안 코 세척으로 버텼습니다. 이제 코가 스스로 뚫린답니다.',
       note:'한 번이면 되던 것을 두세 번 뿌리거나, 12시간 가던 효과가 3시간 만에 끝나면 내성을 의심합니다. 연속 사용은 7일까지이고, 쉬는 동안에는 코 세척을 권합니다.',src:'감기 3강'},
-     {item:'helmet',cap:'오토바이 헬멧',u:[3],facts:['drive'],need:['stuffy'],key:['day'],
+     {item:'helmet',cap:'오토바이 헬멧',at:[2,5],u:[3],facts:['drive'],need:['stuffy'],key:['day'],
       a:{when:'이틀 됐어요.',took:'아직 아무것도 안 썼어요.',day:'바로 배달 나가요. 밤 열한 시까지요.'},
       good:'코가 뚫린 채로 졸지 않고 배달을 마쳤답니다.',
       note:'먹는 슈도에페드린은 코의 저항을 30~40% 줄이지만 스프레이는 15분 안에 거의 100% 줄입니다. 졸음 걱정도 적습니다. 대신 7일을 넘기지 않도록 꼭 말해 줍니다.',src:'감기 3강'}]},
@@ -435,7 +435,7 @@ const PEOPLE = [
       note:'숨참, 가슴 통증, 좋아지다가 다시 오르는 열은 나이와 상관없이 병원 신호입니다. 65세 이상이고 당뇨까지 있으면 지켜보자고 하지 않습니다.',src:'감기 1강'}]},
  {n:'서은경',job:'초등학교 교사, 46세',look:{skin:'#F1C6A2',hair:'bun',hc:'#3A2A26',cloth:'#7D5A8C',wear:'cardi',glasses:1,nose:1},pat:4,
   open:'콧물이 계속 나요. 코감기약 하나 주세요.',
-  a:{who:'제가요. 임신은 아니에요.',cond:'없어요. 건강한 편이에요.',day:'지하철로 퇴근해서 쉴 거예요. 술도 안 마셔요.',alg:'없어요.'},
+  a:{who:'제가요. 임신은 아니에요.',cond:'없어요. 건강한 편이에요.',day:'지하철로 집에 가서 쉴 거예요. 술도 안 마셔요.',alg:'없어요.'},
   v:[{item:'tissue',cap:'새로 뜯은 휴지',u:[2],facts:[],need:['runny','cough','ache'],key:['sym','when'],
       a:{sym:'물 같은 콧물에 마른기침, 몸도 으슬으슬해요.',when:'어제 목이 칼칼하더니 오늘부터 콧물이 나요.',took:'아직 안 먹었어요.'},
       good:'제일 심한 이틀을 잘 넘기고 웃으며 출근했답니다.',
@@ -444,7 +444,7 @@ const PEOPLE = [
       a:{sym:'누렇고 끈적해요. 목 뒤로 넘어가고요. 열은 없어요.',when:'닷새째요. 처음엔 물 같았는데 끈적해졌어요.',took:'코감기약을 닷새 먹었는데 더 답답해요.'},
       good:'코가 묽어져 시원하게 풀리고, 목 뒤로 넘어가는 것도 줄었답니다.',
       note:'후반의 끈적한 콧물은 뮤신이라 항히스타민이 맞지 않습니다. 거담제와 코 세척으로 묽게 해서 내보냅니다. 누런색은 백혈구의 색이라서 색만 보고 항생제를 쓰지 않습니다.',src:'감기 1강, 2강'}]},
- {n:'강도윤',job:'중학생, 14세',look:{skin:'#F2C8A5',hair:'bowl',hc:'#241C1A',cloth:'#2B3A5E',wear:'uniform',cheek:1},pat:4,age:14,
+ {n:'강도윤',at:[3,4],job:'중학생, 14세',look:{skin:'#F2C8A5',hair:'bowl',hc:'#241C1A',cloth:'#2B3A5E',wear:'uniform',cheek:1},pat:4,age:14,
   open:'목이 너무 아파요. 목약 주세요.',
   a:{when:'어제부터요.',who:'저요. 열네 살이요.',cond:'없어요.',took:'아직 안 먹었어요.',day:'학원 갔다가 집에 가요.',alg:'없어요.'},
   v:[{item:'mirror',cap:'손거울',u:[1],facts:[],refer:1,key:['sym'],
@@ -502,7 +502,7 @@ const PEOPLE = [
  {n:'노경자',job:'손주 보는 할머니, 66세',look:{skin:'#EBC09C',hair:'perm',hc:'#6B5B57',cloth:'#5E7F56',wear:'cardi',glasses:1},pat:4,
   open:'손주 코가 막혀서 잠을 못 자. 뿌리는 코약 하나 줘요.',
   a:{sym:'코가 꽉 막혀 킁킁대. 열은 없고 밥도 잘 먹어.',when:'이틀 됐어.',cond:'아픈 데 없이 건강해.',day:'이제 집에 데려가서 재워야지.',alg:'그런 적 없어.'},
-  v:[{item:'kinder',cap:'유치원 가방',u:[3],age:4,facts:[],need:['stuffy'],key:['who'],
+  v:[{item:'kinder',cap:'유치원 가방',at:[3,5],u:[3],age:4,facts:[],need:['stuffy'],key:['who'],
       a:{who:'네 살이야. 어린이집 다녀.',took:'우리 영감이 쓰던 코약이 있는데 안 뿌렸어.'},
       good:'코가 뚫려 아침까지 푹 잤답니다. 일주일 안에 끊으라는 말도 잘 지켰습니다.',
       note:'자일로메타졸린은 0.1%가 12세 이상용이고, 2세 이상 12세 미만은 0.05%를 씁니다. 어른 약을 나누어 쓰지 않도록 알려 줍니다. 아이도 일주일 넘게 이어서 뿌리지 않습니다.',src:'감기 3강, 제품 허가사항'},
@@ -510,7 +510,7 @@ const PEOPLE = [
       a:{who:'여덟 달 됐어. 이제 막 기어다녀.',took:'아무것도 안 뿌렸어.'},
       good:'식염수로 코를 적셔 주니 젖병도 잘 빨고 잠도 잘 잔답니다.',
       note:'혈관을 조이는 코 스프레이는 어린이용도 만 2세부터입니다. 돌 전 아기에게는 영아부터 쓸 수 있는 식염수 스프레이로 코를 적셔 줍니다. 열이 나거나 잘 먹지 못하면 병원으로 보냅니다.',src:'감기 3강, 제품 허가사항'}]},
- {n:'권미라',job:'도서관 사서, 51세',look:{skin:'#F0C9A8',hair:'bob',hc:'#5A3A2C',cloth:'#8A5A44',wear:'scarf',glasses:1},pat:4,
+ {n:'권미라',at:[0,4],job:'도서관 사서, 51세',look:{skin:'#F0C9A8',hair:'bob',hc:'#5A3A2C',cloth:'#8A5A44',wear:'scarf',glasses:1},pat:4,
   open:'코가 답답하고 꽉 찬 느낌이에요. 뿌리는 거 주세요.',
   a:{who:'제가 쓸 거예요.',day:'도서관에 있다가 집에 가요. 버스로요.',alg:'없어요.'},
   v:[{item:'heater',cap:'작은 온풍기',u:[3],facts:['dried'],need:['dryNose'],key:['sym'],
@@ -521,7 +521,7 @@ const PEOPLE = [
       a:{sym:'끈적한 코가 목 뒤로 넘어가고 냄새를 잘 못 맡아요.',when:'몇 년 됐어요. 좋아졌다 나빠졌다 해요.',cond:'만성 축농증이요. 다음 주에 이비인후과 예약이 있어요.',took:'처방약은 다 먹었어요. 세척은 안 해 봤어요.'},
       good:'하루 세 번 꾸준히 씻었더니 목 뒤로 넘어가는 코와 기침이 줄었답니다.',
       note:'만성 축농증이라는 말을 들으면 코 세척을 강하게 권합니다. 이때는 약 3% 고장액이어야 합니다. 4주 동안 비교한 시험에서 등장액은 부비동 사진을 거의 바꾸지 못했습니다. 진료는 그대로 받게 합니다.',src:'감기 3강'}]},
- {n:'양지훈',job:'육아휴직 중인 아빠, 38세',look:{skin:'#EDBB93',hair:'wave',hc:'#3B2A22',cloth:'#5B8A72',wear:'hoodie'},pat:4,
+ {n:'양지훈',at:[1,5],job:'육아휴직 중인 아빠, 38세',look:{skin:'#EDBB93',hair:'wave',hc:'#3B2A22',cloth:'#5B8A72',wear:'hoodie'},pat:4,
   open:'아이가 기침을 해요. 어린이 기침시럽 주세요.',
   a:{cond:'지병은 없어요. 예방접종도 다 했어요.',day:'바로 집에 가서 재울 거예요.',alg:'없었어요.'},
   v:[{item:'bottle',cap:'어린이 물통',u:[4,5],age:3,facts:['kid4'],need:['wet'],key:['who'],
@@ -532,9 +532,9 @@ const PEOPLE = [
       a:{sym:'쌕쌕거리고 숨이 빨라요. 분유도 반밖에 안 먹어요.',when:'어제부터 갑자기 심해졌어요.',who:'아홉 달이요. 꿀물이라도 먹일까요?',took:'아직 아무것도 안 먹였어요.'},
       good:'세기관지염 진단을 받고 산소 치료를 받았습니다. 꿀을 먹이지 말라는 말도 고마워합니다.',late:'집에서 지켜보다가 새벽에 입술이 파래져 구급차를 불렀습니다.',
       note:'만 2세 미만에게 줄 수 있는 일반 감기약은 없습니다. 쌕쌕거리며 숨이 빠르고 잘 먹지 못하면 바로 병원입니다. 돌 전 아기에게 꿀은 보툴리누스균 때문에 절대 먹이지 않습니다.',src:'감기 4강, 실전강의'}]},
- {n:'홍세라',job:'콜센터 상담원, 36세',look:{skin:'#F4CBA9',hair:'bun',hc:'#6A3B24',cloth:'#B24C63',wear:'cardi'},pat:4,
+ {n:'홍세라',at:[0,3],job:'콜센터 상담원, 36세',look:{skin:'#F4CBA9',hair:'bun',hc:'#6A3B24',cloth:'#B24C63',wear:'cardi'},pat:4,
   open:'기침 때문에 전화를 못 받겠어요. 기침약 주세요.',
-  a:{who:'제가요. 임신은 아니에요.',day:'점심시간이라 바로 들어가요. 저녁까지 상담해요.',alg:'없어요.'},
+  a:{who:'제가요. 임신은 아니에요.',day:'바로 들어가서 저녁까지 상담해야 해요.',alg:'없어요.'},
   v:[{item:'headset',cap:'상담용 헤드셋',u:[4],facts:['calls'],need:['cough','ache'],key:['day'],
       a:{sym:'마른기침이 계속 나고 몸이 쑤셔요. 가래는 없어요.',when:'그저께부터요.',cond:'없어요.',took:'아직 안 먹었어요.'},
       good:'졸지 않고 저녁까지 전화를 받았답니다. 몸살도 덜했습니다.',
@@ -543,7 +543,7 @@ const PEOPLE = [
       a:{sym:'마른기침만요. 목이 간질간질해요. 열도 콧물도 없어요.',when:'두 달 넘었어요.',cond:'석 달 전부터 에날라프릴이라는 혈압약을 먹어요.',took:'기침약을 세 통이나 먹었어요.'},
       good:'혈압약을 다른 계열로 바꾸고 2주 만에 기침이 멎었답니다.',late:'기침약을 두 통 더 먹었지만 그대로였습니다. 기침하다 갈비뼈에 금이 갔습니다.',
       note:'에날라프릴 같은 ACE 억제제는 마른기침을 일으킵니다. 기침약을 바꿀 일이 아니라 혈압약을 처방한 병원에서 약을 바꿔야 합니다. 환자 마음대로 혈압약을 끊지 않게 합니다.',src:'감기 4강'}]},
- {n:'백승우',job:'헬스 트레이너, 35세',look:{skin:'#D9986E',hair:'side',hc:'#1E1A19',cloth:'#D65A31',wear:'hoodie'},pat:4,
+ {n:'백승우',at:[0,2],job:'헬스 트레이너, 35세',look:{skin:'#D9986E',hair:'side',hc:'#1E1A19',cloth:'#D65A31',wear:'hoodie'},pat:4,
   open:'가래가 안 떨어져요. 가래약 주세요.',
   a:{sym:'가래가 끓고 기침이 나요. 열도 없고 숨도 안 차요.',when:'닷새 됐어요.',who:'저요. 담배는 안 피워요.',day:'오후 수업이 있어요. 차는 없어요.',alg:'없어요.'},
   v:[{item:'tumbler',cap:'운동용 물병',u:[5],facts:[],need:['wet'],key:['when','sym'],
@@ -572,14 +572,14 @@ const PEOPLE = [
       a:{sym:'목소리가 쉬었어요. 콧물도 조금 나고 삼키는 건 괜찮아요.',when:'그저께 콧물부터 났어요. 어제는 강연도 했고요.'},
       good:'이틀 말을 아끼고 약을 먹었더니 목소리가 돌아왔답니다.',
       note:'쉰 목소리는 후두염의 신호이고 대부분 바이러스가 원인입니다. 콧물 같은 다른 감기 증상이 함께 있는지 확인합니다. 약국에서는 향성파적환을 주로 권하고, 말을 아끼라고 안내합니다.',src:'감기 1강'},
-     {item:'towel',cap:'침을 닦은 수건',u:[1],facts:[],refer:1,key:['sym'],
+     {item:'towel',cap:'침을 닦은 수건',at:[1,5],u:[1],facts:[],refer:1,key:['sym'],
       a:{sym:'침도 못 삼켜요. 누우면 숨이 막히고 39도예요.',when:'오늘 아침부터 갑자기요. 콧물은 없어요.'},
       good:'응급실에서 후두개염을 찾아 바로 치료했습니다. 숨길이 막히기 직전이었답니다.',late:'목약을 쓰고 누웠다가 숨길이 막혔습니다. 응급실에서 기도에 관을 넣었습니다.',
       note:'침을 삼키지 못할 만큼 아프고, 열이 높고, 누우면 숨쉬기 힘들면 후두개염을 의심합니다. 약을 고를 시간이 없습니다. 바로 응급실로 보냅니다.',src:'감기 1강'}]},
  {n:'임가영',job:'의류 공장 재단사, 30세',look:{skin:'#F1C5A0',hair:'bob',hc:'#7A4326',cloth:'#C7893A',wear:'work',nose:1},pat:4,
   open:'재채기랑 콧물이 계속 나요. 알레르기약 주세요.',
   a:{who:'제가요. 임신은 아니에요.',cond:'없어요.',took:'아직 안 먹었어요.',alg:'없어요.'},
-  v:[{item:'scissors',cap:'재단 가위',u:[7],facts:['machine'],need:['allergy'],key:['day'],
+  v:[{item:'scissors',cap:'재단 가위',at:[4,5],u:[7],facts:['machine'],need:['allergy'],key:['day'],
       a:{sym:'맑은 콧물에 재채기요. 눈이랑 코가 가려워요.',when:'겨울마다 그래요. 이번엔 한 달 됐어요.',day:'바로 야간 근무예요. 재단기를 돌려요.'},
       good:'가려움 없이 졸지 않고 야간 근무를 마쳤답니다.',
       note:'세티리진은 2세대 가운데 효과가 가장 강하지만 졸릴 수 있습니다. 운전이나 위험한 기계를 다루는 사람에게는 펙소페나딘이나 로라타딘을 고릅니다. 펙소페나딘은 주스가 아니라 물과 먹어야 합니다.',src:'비염 7강'},
@@ -590,7 +590,7 @@ const PEOPLE = [
  {n:'남기훈',job:'택배 기사, 41세',look:{skin:'#D9A077',hair:'cap',hc:'#2D2A28',cloth:'#3B5BA5',wear:'rider',nose:1},pat:4,
   open:'비염이 도졌어요. 늘 먹던 알레르기약 주세요.',
   a:{who:'저요.',alg:'없어요.'},
-  v:[{item:'allerbox',cap:'먹고 있는 알레르기약',u:[7],facts:['onAnti'],need:['stuffy'],key:['took','sym'],
+  v:[{item:'allerbox',cap:'먹고 있는 알레르기약',at:[0,4],u:[7],facts:['onAnti'],need:['stuffy'],key:['took','sym'],
       a:{sym:'재채기는 잡혔는데 코가 꽉 막혀요.',when:'이번 주 내내요. 해마다 이맘때 그래요.',cond:'비염 말고는 없어요.',took:'알레그라를 매일 아침 먹어요.',day:'배송이 밤까지 있어요.'},
       good:'코가 뚫린 채로 졸지 않고 배송을 마쳤답니다. 일주일 뒤에는 쉬기로 했습니다.',
       note:'재채기와 콧물은 히스타민이, 코막힘은 류코트리엔이 주로 만듭니다. 그래서 항히스타민을 더해도 코막힘은 남습니다. 졸리지 않는 항히스타민에 코앤쿨이나 비충혈제거 스프레이를 1주만 더합니다.',src:'비염 7강'},
@@ -601,7 +601,7 @@ const PEOPLE = [
  {n:'차예린',job:'항공사 승무원, 28세',look:{skin:'#F7D3B6',hair:'bun',hc:'#1F1715',cloth:'#A63D57',wear:'uniform',cheek:1},pat:4,
   open:'재채기가 멈추질 않아요. 알레르기약 하나 주세요.',
   a:{who:'제가요. 임신은 아니에요.',cond:'없어요.',took:'아직 안 써 봤어요.',alg:'없어요.'},
-  v:[{item:'wine',cap:'와인 선물',u:[7],facts:['drink'],need:['allergy'],key:['day'],
+  v:[{item:'wine',cap:'와인 선물',at:[0,4],u:[7],facts:['drink'],need:['allergy'],key:['day'],
       a:{sym:'맑은 콧물이 나고 눈이 가려워요. 재채기도 심해요.',when:'고양이 있는 친구 집에 다녀온 뒤로 사흘째요.',day:'오늘은 비번이라 송년회에서 와인을 마실 거예요.'},
       good:'재채기 없이 송년회를 즐기고 말짱하게 돌아왔답니다.',
       note:'세티리진은 술과 만나면 졸음이 심해집니다. 펙소페나딘 120mg과 로라타딘 10mg은 술의 영향을 받지 않았습니다. 그래도 술은 줄이라고 말하고, 고양이 같은 원인을 피하는 것이 먼저라고 알려 줍니다.',src:'비염 7강'},
@@ -816,20 +816,25 @@ function pkg(d){
 }
 
 /* ───────── 그림: 약국 안 ───────── */
-const SKY=['#5E8FA6','#48738F','#365877','#274362','#1B304D','#13233A'];
-const CLOCK=['17:10','18:00','18:50','19:40','20:30','21:20'];
-function sceneSVG(p,c,i,mood){
-  const sky=SKY[i], flakes=Array.from({length:22},(_,k)=>`<circle cx="${62+(k*89)%560}" cy="${40+(k*37)%60}" r="${2+k%3}" style="animation-delay:-${(k*1.37%7).toFixed(2)}s;animation-duration:${6+k%4}s"/>`).join('');
+const CLOCK=['09:10','11:00','12:40','15:20','17:20','20:30'];
+const SKY=['#A9D4E8','#8CC7EA','#7FC0EA','#96C8E2','#EBA36F','#16294A'], GREY=['#B7C7CF','#B4C4CC','#B2C2CA','#AEBDC6','#8F8B9A','#222E42'];
+/* 하루의 날씨. 한 줄이 하루이고, 한 칸이 손님 한 명이다 */
+const SKIES=[['sun','sun','cloud','cloud','snow','snow'],['snow','snow','cloud','sun','sun','sun'],['sun','cloud','snow','cloud','sun','sun'],['cloud','sun','sun','sun','sun','cloud'],['cloud','snow','snow','cloud','cloud','sun']];
+function sceneSVG(p,c,i,mood,skies=SKIES[0]){
+  const w=skies[i], sky=(w==='sun'?SKY:GREY)[i], lit=i>3, ground=skies.slice(0,i+1).includes('snow')?'#EAF3F5':['#A9B8B6','#94868A','#3A4854'][Math.max(0,i-3)];
+  const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${shade(sky,lit?1.25:1.12)}"><ellipse rx="52" ry="17"/><circle cx="-16" cy="-12" r="19"/><circle cx="14" cy="-17" r="25"/></g>`;
+  const above=w!=='sun'?cloud(112,92,1)+cloud(372,176,.8)+cloud(520,150,1.1):i===4?'<circle cx="372" cy="216" r="30" fill="#FFDFA0"/>':i===5?`<circle cx="98" cy="84" r="20" fill="#FFF1C4"/><circle cx="107" cy="78" r="17" fill="${sky}"/>${[[148,60],[356,70],[384,120],[352,166],[72,150],[590,150]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/>`).join('')}`:'<circle cx="98" cy="86" r="25" fill="#FFE27A"/>';
+  const flakes=Array.from({length:22},(_,k)=>`<circle cx="${62+(k*89)%560}" cy="${40+(k*37)%60}" r="${2+k%3}" style="animation-delay:-${(k*1.37%7).toFixed(2)}s;animation-duration:${6+k%4}s"/>`).join('');
   return `<svg viewBox="0 14 760 506" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${p.n} 님이 카운터 앞에 서 있습니다. 카운터 위 물건: ${c.cap}">
   <defs><clipPath id="win"><rect x="50" y="36" width="560" height="330" rx="4"/></clipPath></defs>
   <rect x="-1500" y="-900" width="3760" height="1500" fill="#D6E9E3"/>
   <path d="${Array.from({length:14},(_,k)=>`M-1500 ${380-k*80}H2260`).join('')}${Array.from({length:12},(_,r)=>Array.from({length:27},(_,k)=>`M${-1470+k*140+r%2*70} ${380-r*80}v-80`).join('')).join('')}" stroke="#C3DCD4" stroke-width="3" fill="none"/>
-  <g clip-path="url(#win)"><rect x="50" y="36" width="560" height="330" fill="${sky}"/>
+  <g clip-path="url(#win)"><rect x="50" y="36" width="560" height="330" fill="${sky}"/>${above}
     <path d="M50 230H130V170H196V214H258V140H330V230H410V182H486V238H560V160H610V366H50Z" fill="${shade(sky,.62)}"/>
-    <g fill="#FFD977">${[[146,186],[170,186],[146,212],[274,158],[298,158],[274,186],[298,212],[428,200],[456,200],[574,180],[574,208],[78,250]].filter((_,k)=>k%6<=i+1).map(([x,y])=>`<rect x="${x}" y="${y}" width="12" height="14"/>`).join('')}</g>
-    <path d="M50 330Q330 306 610 330V366H50Z" fill="#EAF3F5"/>
-    <path d="M536 336V226Q536 212 548 212H556" stroke="${shade(sky,.4)}" stroke-width="7" fill="none"/><circle cx="566" cy="218" r="34" fill="#FFE39A" opacity="${.1+i*.05}"/><circle cx="566" cy="218" r="9" fill="#FFE39A"/>
-    <g class="snow" fill="#fff">${flakes}</g>
+    <g fill="${lit?'#FFD977':shade(sky,.78)}">${[[146,186],[170,186],[146,212],[274,158],[298,158],[274,186],[298,212],[428,200],[456,200],[574,180],[574,208],[78,250]].filter((_,k)=>i!==4||k%2).map(([x,y])=>`<rect x="${x}" y="${y}" width="12" height="14"/>`).join('')}</g>
+    <path d="M50 330Q330 306 610 330V366H50Z" fill="${ground}"/>
+    <path d="M536 336V226Q536 212 548 212H556" stroke="${shade(sky,.4)}" stroke-width="7" fill="none"/>${lit?'<circle cx="566" cy="218" r="34" fill="#FFE39A" opacity=".32"/>':''}<circle cx="566" cy="218" r="9" fill="${lit?'#FFE39A':'#E3EAE8'}"/>
+    ${w==='snow'?`<g class="snow" fill="#fff">${flakes}</g>`:''}
     <g transform="translate(508 318) scale(-1 1)" fill="#E2412B" font-family="PhSign" font-size="72"><text>약국</text></g>
   </g>
   <rect x="50" y="36" width="560" height="330" rx="4" fill="none" stroke="#7FA39A" stroke-width="12"/><path d="M330 36V366" stroke="#7FA39A" stroke-width="9"/>
@@ -860,8 +865,10 @@ const cur=()=>{const {p,v}=S.day[S.i];const P=PEOPLE[p]; return {p:P,c:{age:P.ag
 const reply=(p,c,q)=>c.a[q]||p.a[q];
 
 function makeDay(units){
-  const seen=store.get().seen||[], pool=PEOPLE.flatMap((P,p)=>P.v.map((c,v)=>({p,v,u:c.u,old:seen.includes(p+''+v)}))); let day;
+  const seen=store.get().seen||[], pool=PEOPLE.flatMap((P,p)=>P.v.map((c,v)=>({p,v,u:c.u,at:c.at||P.at||[0,5],refer:c.refer,old:seen.includes(p+''+v)}))); let day;
   const mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+  // 병원에 보낼 손님은 두 번에 한 번꼴로 꼭 넣는다. 늘 넣으면 같은 손님의 다른 사정이 나오지 못하는 단원이 있다
+  const sick=Math.random()<.5;
   // 고른 단원을 번갈아 뽑고, 그 안에서는 아직 안 만난 사정과 다른 손님을 먼저 뽑는다
   for(let t=0;t<300;t++){
     day=[]; let turn=[];
@@ -872,23 +879,27 @@ function makeDay(units){
       const pick=left.sort((x,y)=>rank(x)-rank(y))[0];
       if(pick) day.push(pick);
     }
-    day=mix(day);
-    const refs=day.filter(d=>PEOPLE[d.p].v[d.v].refer).length;
-    if(refs<=2&&(refs>=1||t>100)&&!PEOPLE[day[0].p].v[day[0].v].refer&&day.every((d,i)=>!i||d.p!==day[i-1].p)) break;
+    const refs=day.filter(d=>d.refer).length;
+    if(refs>2||(refs<1&&sick&&t<=100)) continue;
+    // 손님의 말과 시계가 맞고, 첫 손님은 병원행이 아니고, 같은 손님이 잇따르지 않는 순서를 찾는다
+    for(let k=0;k<60;k++){
+      day=mix(day);
+      if(!day[0].refer&&day.every((d,i)=>i>=d.at[0]&&i<=d.at[1]&&(!i||d.p!==day[i-1].p))) return day;
+    }
   }
   return day;
 }
 function closeCover(){ $('#cover').hidden=true; $('#cover').innerHTML=''; $('#cover').style.display='none'; $('#app').inert=false; }
 // 하던 게임으로 돌아가면 단원 선택도 하던 게임의 것으로 되돌린다
 function resume(){ const o=store.get(); o.units=S.units; store.set(o); closeCover(); $('#swap').focus({preventScroll:true}); }
-function start(){ const units=picked(); if(!units.length) return; S={day:makeDay(units),units,cat:'pain',i:0,res:[]}; closeCover(); meet(); }
+function start(){ const units=picked(); if(!units.length) return; S={day:makeDay(units),sky:SKIES[Math.floor(Math.random()*SKIES.length)],units,cat:'pain',i:0,res:[]}; closeCover(); meet(); }
 function meet(){
   const {p}=cur(); Object.assign(S,{asked:[],left:p.pat,bag:[],stk:[],step:'shelf',look:null,cat:'pain'});
   scene('neutral'); bubble(p.open,p.job); snd('door'); render(); $('#asks button')?.focus({preventScroll:true}); scrollTo(0,0);
 }
 function scene(mood){
   const {p,c}=cur();
-  $('#scene').innerHTML=sceneSVG(p,c,S.i,mood)+`<div id="bubble"></div><div id="itemcap">${c.cap}</div>`;
+  $('#scene').innerHTML=sceneSVG(p,c,S.i,mood,S.sky)+`<div id="bubble"></div><div id="itemcap">${c.cap}</div>`;
 }
 function face(mood){ $('#body').innerHTML=person(cur().p.look,mood); }
 function bubble(t,small){
