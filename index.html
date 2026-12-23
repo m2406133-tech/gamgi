@@ -160,6 +160,7 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 .rows{list-style:none;padding:0;border-top:2px solid var(--green)}
 .rows li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 .rows small{margin-left:8px;color:var(--ink2);font-size:13px}.two{display:flex;gap:10px;align-items:stretch;flex:none}.two .go{font-size:21px;padding:12px 22px;min-height:56px}
+.wrong li{align-items:start}.wrong p{margin-top:3px}.wrong .why{color:#A92612}.wrong details{margin-top:5px;font-size:14px}.wrong summary{cursor:pointer;color:var(--green);font-weight:800;padding:6px 0}.wrong details small{display:block;margin:4px 0 0}
 .rows svg{width:52px;height:52px;border-radius:50%;background:var(--tile)}
 .pips{display:flex;gap:5px}
 .pips i{width:20px;height:20px;border-radius:50%;border:2px dashed #A9C6BE}
@@ -169,7 +170,7 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 
 @media (min-width:901px){#app{height:100vh}}
 @media (min-width:1500px) and (min-height:850px){#app{zoom:1.25;height:80vh}}
-@media (orientation:portrait){#cover{padding-top:19vw}#cover .street{height:60%;overflow:visible}}
+@media (orientation:portrait){#cover:has(.intro){padding-top:19vw}#cover .street{height:60%;overflow:visible}}
 @media (min-width:901px){#units{position:relative}.unit.all{position:absolute;right:0;bottom:calc(100% + 6px);display:flex;gap:10px;padding:4px 12px}}
 @media (min-width:901px) and (max-height:760px){
   .ask{min-height:78px;padding:7px 10px}.drug{min-height:0;font-size:13.5px}.drug svg{height:31px;margin-bottom:2px}.drug small{margin-top:0}.shelf{padding:9px 11px;gap:6px}.shelf h2{font-size:18px}.drugs{gap:6px}.env{padding:22px 14px 10px;margin-top:0}.result{padding:26px 22px 12px}.stamps{margin:10px 0 8px}.stamp{width:68px;height:68px;font-size:19px}.story{margin-bottom:8px}.fb,.memo{margin-bottom:9px}.envlist{min-height:48px}.drug svg{height:clamp(26px,5vh,38px)!important}.cat{font-size:13px}#label{min-height:88px;padding:6px 12px;font-size:13px}
@@ -188,7 +189,7 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
   .drug{font-size:13px}.drugs{gap:6px}.two{flex-direction:column}
   .stk{font-size:18px;padding:8px}.stamp{width:72px;height:72px;font-size:20px}
   .result{padding:32px 16px 16px}.book{padding:22px 16px}.book .foot{flex-direction:column;align-items:stretch}
-  .rows li{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.rows svg{width:44px;height:44px}
+  .rows li{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.wrong li{grid-template-columns:44px minmax(0,1fr)}.wrong li .btn{grid-column:2;justify-self:start}.two{flex-wrap:wrap}.two>*{flex:1 1 40%}.duo{grid-template-columns:auto minmax(0,1fr)}.duo .btn{padding:7px 14px}.duo .go{font-size:25px;padding:16px 8px;white-space:nowrap}.rows svg{width:44px;height:44px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -374,7 +375,7 @@ const UNITS = {1:['감기의 경과와 감별','병원에 보낼 신호'],2:['�
 const uname = u=>u===8?'보충':u+'단원';
 
 /* ───────── 손님 ───────── 같은 사람, 같은 첫마디, 두 가지 상황
-   u: 단원, at: 올 수 있는 시간대(CLOCK의 첫 칸과 끝 칸, 손님이나 상황에 적음), must: 약과 상관없이 꼭 붙일 스티커, src: 근거(강의록은 인쇄된 쪽 번호), also: 약으로 풀지 않아도 되는 증상(sore는 목이 가장 아프다는 표시) */
+   u: 단원, at: 올 수 있는 시간대(CLOCK의 첫 칸과 끝 칸, 손님이나 상황에 적음), must: 약과 상관없이 꼭 붙일 스티커, src: 근거(강의록은 인쇄된 쪽 번호), also: 약으로 풀지 않아도 되는 증상(sore는 목이 가장 아프다는 표시, sting은 감기 초반에 목이 따끔했다는 표시) */
 const PEOPLE = [
  {n:'조만식',at:[3,5],job:'택시 기사, 58세',look:{skin:'#E5AE86',hair:'cap',hc:'#8D9291',cloth:'#C98A1B',wear:'jacket',nose:1},pat:4,
   open:'콧물이 줄줄 흘러. 운전해야 하니까 안 졸린 걸로 줘요.',
@@ -383,7 +384,7 @@ const PEOPLE = [
       a:{sym:'맑은 콧물에 재채기. 눈하고 콧속이 가려워.',when:'난방 틀면 해마다 이래. 벌써 3주째야.'},
       good:'새벽까지 졸지 않고 일했습니다. 재채기와 눈 가려움도 금방 잦아들었답니다.',
       note:'목에서 시작하지 않은 맑은 콧물이 몇 주씩 이어지고 눈과 콧속이 가려우면 알레르기 비염입니다. 히스타민이 주범이라 2세대 항히스타민이 잘 듣습니다. 운전하는 사람에게 세티리진은 피합니다.',src:'강의록 11쪽, 강의 정리본 비염 7강'},
-     {item:'candy',cap:'목캔디',u:[2,7],facts:['drive'],need:['runny'],key:['sym','when'],
+     {item:'candy',cap:'목캔디',u:[2,7],facts:['drive'],need:['runny'],also:['sting'],key:['sym','when'],
       a:{sym:'맑은 콧물이 줄줄. 눈은 안 가려워. 열도 없고.',when:'어제 목이 칼칼하더니 오늘부터 콧물이 터졌어.'},
       good:'졸지 않고 새벽 운전을 마쳤습니다. 집에 돌아와 푹 쉬었답니다.',
       note:'목에서 시작했으면 감기입니다. 감기 콧물은 부교감신경이 만들어서 2세대 항히스타민은 거의 듣지 않습니다. 운전 중에는 졸리지 않는 소청룡탕, 운전을 마친 뒤에는 1세대가 든 코감기약으로 나눕니다. 소청룡탕은 감기 증상을 줄인 시험이 있지만 콧물만 따로 본 시험은 없으므로, 졸리지 않아서 골랐다고 설명합니다.',src:'강의록 11, 15, 246쪽'}]},
@@ -467,7 +468,7 @@ const PEOPLE = [
  {n:'서은경',job:'초등학교 교사, 46세',look:{skin:'#F1C6A2',hair:'bun',hc:'#3A2A26',cloth:'#7D5A8C',wear:'cardi',glasses:1,nose:1},pat:4,
   open:'콧물이 계속 나요. 코감기약 하나 주세요.',
   a:{who:'제가요. 임신은 아니에요.',cond:'없어요. 건강한 편이에요.',day:'지하철로 집에 가서 쉴 거예요. 술도 안 마셔요.',alg:'없어요.'},
-  v:[{item:'tissue',cap:'새로 뜯은 휴지',u:[2],facts:[],also:['chill'],need:['runny','cough','ache'],key:['sym','when'],
+  v:[{item:'tissue',cap:'새로 뜯은 휴지',u:[2],facts:[],also:['chill','sting'],need:['runny','cough','ache'],key:['sym','when'],
       a:{sym:'물 같은 콧물에 마른기침, 몸도 으슬으슬해요.',when:'어제 목이 칼칼하더니 오늘부터 콧물이 나요.',took:'아직 안 먹었어요.'},
       good:'제일 심한 이틀을 잘 넘기고 웃으며 출근했답니다.',
       note:'초반의 맑은 콧물에는 졸리더라도 1세대 항히스타민이 맞습니다. 효과는 첫 1~2일에 나타나고 크지는 않습니다. 기침까지 줄인다는 근거는 약해서, 기침이 불편하면 프리비투스를 더할 수 있습니다. 몸살에는 해열진통제를 함께 씁니다.',src:'강의록 16, 44, 349, 356쪽'},
@@ -614,10 +615,10 @@ const PEOPLE = [
       a:{sym:'맑은 콧물에 재채기요. 눈이랑 코가 가려워요.',when:'겨울마다 그래요. 이번엔 한 달 됐어요.',day:'바로 야간 근무예요. 재단기를 돌려요.'},
       good:'가려움 없이 졸지 않고 야간 근무를 마쳤답니다.',
       note:'세티리진은 2세대 가운데 효과가 가장 강하지만 졸릴 수 있습니다. 운전이나 위험한 기계를 다루는 사람에게는 펙소페나딘이나 로라타딘을 고릅니다. 펙소페나딘은 주스가 아니라 물과 먹어야 합니다.',src:'강의 정리본 비염 7강'},
-     {item:'yuja',cap:'따뜻한 유자차',u:[1,8],facts:[],need:['runny'],key:['when','sym'],
+     {item:'yuja',cap:'따뜻한 유자차',u:[1,8],facts:[],need:['runny'],also:['sting'],key:['when','sym'],
       a:{sym:'물 같은 콧물에 재채기요. 눈은 안 가려워요.',when:'그제 목이 따끔하더니 어제부터 콧물이 나요.',day:'오늘은 쉬는 날이에요. 집에서 잘 거예요.'},
       good:'약을 먹고 한숨 자고 나니 휴지를 덜 찾게 됐답니다.',
-      note:'손님은 알레르기라고 했지만 목에서 시작한 감기입니다. 감기 콧물은 히스타민이 주범이 아니라서 2세대 항히스타민이 듣지 않습니다. 쉬는 날이므로 졸음을 감수하고 1세대를 씁니다.',src:'강의록 11, 16쪽, 강의 정리본 비염 7강'}]},
+      note:'알레르기약을 달라고 했지만 가려움이 없고 목에서 시작했으니 감기입니다. 감기 콧물에는 2세대가 듣지 않으므로 1세대가 든 콧물약을 고릅니다. 목의 따끔함은 곧 사라지지만, 아직 아프면 목 트로키를 더해도 됩니다. 1세대는 졸리지만 오늘은 쉬는 날입니다.',src:'강의록 11, 16, 201쪽, 강의 정리본 비염 7강'}]},
  {n:'남기훈',job:'택배 기사, 41세',look:{skin:'#D9A077',hair:'cap',hc:'#2D2A28',cloth:'#3B5BA5',wear:'rider',nose:1},pat:4,
   open:'비염이 도졌어요. 늘 먹던 알레르기약 주세요.',
   a:{who:'저요.',alg:'없어요.'},
@@ -814,14 +815,16 @@ function judge(c, asked, bag, stk, refer){
   // 목이 가장 아프면 목에 쓸 약 하나가 중심이고, 함께 있는 증상의 약은 더해도 된다. 타이레놀이나 복합감기약만으로는 목에 약하다
   const sore = feel.includes('sore'), eases = d=>DRUGS[d].cover.some(s=>(c.also||[]).includes(s)), forThroat = d=>DRUGS[d].cover.includes('throat');
   const main = sore ? bag.filter(d=>forThroat(d)&&d!=='tyl'&&['throat','gargle','pain'].includes(DRUGS[d].k)) : [], weak = sore && !main.length ? bag.filter(forThroat) : [];
-  const joins = d=>sore && (eases(d) || (main.length===1 && main[0]===d));
+  // 감기 초반에 목이 따끔했던 손님(sting)에게는 목약 하나를 더해도 된다
+  const sting = feel.includes('sting') ? bag.filter(d=>forThroat(d)&&['throat','gargle'].includes(DRUGS[d].k)) : [];
+  const joins = d=>(sore && (eases(d) || (main.length===1 && main[0]===d))) || (sting.length===1 && sting[0]===d);
   const extra = bag.filter(d=>covers(bag.filter(x=>x!==d)).length===covers(bag).length && !bag.some(x=>x!==d&&pair(x,d)) && !joins(d));
   // PSE 1회 30mg 이하 제품은 마황제와 함께 쓸 수 있다
   const okPair = bag.some(d=>has(d,'low')) && bag.some(d=>has(d,'maw'));
   const clash = Object.keys(CLS).filter(k=>{const b=bag.filter(d=>has(d,...CLS[k])); return b.some((x,i)=>b.slice(i+1).some(y=>!pair(x,y))) && !(b.length===2&&okPair&&has(b[0],'low','maw')&&has(b[1],'low','maw'))});
   // 손님에게 없는 증상의 성분까지 든 복합제
   const wants = (...s)=>s.some(x=>feel.includes(x));
-  const broad = bag.filter(d=>(has(d,'apap','nsaid')&&!(d==='pnose'&&wants('sticky'))&&!wants('fever','ache','throat')) || (has(d,'anti1')&&!wants('runny','allergy','cough','dry')&&!c.facts.includes('pse30')) || (has(d,'dxm','clope')&&!wants('cough','dry','wet')) || (has(d,'pse')&&!wants('runny','allergy','sticky','stuffy','stuffyMild')));
+  const broad = bag.filter(d=>(has(d,'apap','nsaid')&&!sting.includes(d)&&!(d==='pnose'&&wants('sticky'))&&!wants('fever','ache','throat')) || (has(d,'anti1')&&!wants('runny','allergy','cough','dry')&&!c.facts.includes('pse30')) || (has(d,'dxm','clope')&&!wants('cough','dry','wet')) || (has(d,'pse')&&!wants('runny','allergy','sticky','stuffy','stuffyMild')));
   for(const f of uniq(warn.map(w=>w[1]))) say(0,`${names(warn.filter(w=>w[1]===f).map(w=>w[0]))}: ${FACTS[f].why}`);
   if(young.length) say(0,`${names(young)}: 허가사항에서 만 ${DRUGS[young[0]].min}세부터 쓰는 약입니다.`);
   if(small.length) say(0,`${names(small)}: 어린이용이라 이 손님에게는 양이 모자랍니다.`);
@@ -1082,6 +1085,13 @@ function makeDay(units){
   }
   return day;
 }
+// 틀린 문제 모음. 판정을 다시 돌려 보고, 그사이 규칙이 바뀌어 정답이 된 답은 뺀다
+const wrongs=()=>(store.get().wrong||[]).map(x=>{const P=PEOPLE[x.p], c={age:P.age,...P.v[x.v]}, bag=x.bag.filter(d=>DRUGS[d]); return {...x,P,c,bag,r:judge(c,c.key,bag,[],x.refer)}}).filter(x=>!x.r.pick);
+function retry(list){
+  const at=x=>PEOPLE[x.p].v[x.v].at||PEOPLE[x.p].at||[0,5];
+  const day=list.slice(0,6).map(({p,v})=>({p,v})).sort((x,y)=>at(x)[0]-at(y)[0]).map((x,i)=>({...x,t:Math.min(Math.max(i,at(x)[0]),at(x)[1])}));
+  S={day,sky:SKIES[Math.floor(Math.random()*SKIES.length)],units:picked(),cat:'pain',i:0,res:[],review:true}; closeCover(); meet();
+}
 function closeCover(){ $('#cover').hidden=true; $('#cover').innerHTML=''; $('#cover').style.display='none'; $('#app').inert=false; }
 // 하던 게임으로 돌아가면 단원 선택도 하던 게임의 것으로 되돌린다
 function resume(){ const o=store.get(); o.units=S.units; store.set(o); closeCover(); $('#swap').focus({preventScroll:true}); }
@@ -1092,7 +1102,7 @@ function meet(){
 }
 function scene(mood){
   const {p,c}=cur();
-  $('#scene').innerHTML=sceneSVG(p,c,S.i,mood,S.sky)+`<div id="bubble"></div><div id="itemcap">${c.cap}</div>`;
+  $('#scene').innerHTML=sceneSVG(p,c,S.day[S.i].t??S.i,mood,S.sky)+`<div id="bubble"></div><div id="itemcap">${c.cap}</div>`;
 }
 function face(mood){ $('#body').innerHTML=person(cur().p.look,mood); }
 function bubble(t,small){
@@ -1120,7 +1130,8 @@ function toggleStk(s){
 function finish(refer){
   const {p,c}=cur(), r=judge(c,S.asked,refer?[]:S.bag,S.stk,refer);
   r.n=[r.ask,r.pick,r.tell].filter(Boolean).length; S.res.push(r); S.step='done';
-  const o=store.get(); o.seen=uniq([...(o.seen||[]),S.day[S.i].p+''+S.day[S.i].v]); store.set(o);
+  const o=store.get(), {p:pi,v}=S.day[S.i]; o.seen=uniq([...(o.seen||[]),pi+''+v]);
+  o.wrong=(o.wrong||[]).filter(x=>x.p!==pi||x.v!==v); if(!r.pick) o.wrong.unshift({p:pi,v,bag:refer?[]:S.bag,refer}); store.set(o);
   face({good:'happy',bad:'bad',meh:'annoyed',trip:'annoyed'}[r.kind]);
   bubble({good:'덕분에 살았어요. 고맙습니다!',bad:'약사님, 큰일 났어요.',meh:'음, 아직 좀 불편하네요.',trip:'병원까지 갈 일은 아니었대요.'}[r.kind],'며칠 뒤');
   snd(r.kind==='good'?'good':r.kind==='bad'?'bad':'meh'); render();
@@ -1159,7 +1170,7 @@ function render(){
       <h2>${T[r.kind]}</h2><p class="story">${r.story}</p>
       <ul class="fb">${r.notes.map(([ok,t])=>`<li class="${ok?'':'no'}">${t}</li>`).join('')}</ul>
       <div class="memo"><b>약사의 메모</b>${c.note}<small>근거: ${c.src}</small></div>
-      <button class="btn" id="next" data-k="next" onclick="next()">${S.i===S.day.length-1?'오늘 장부 보기':'다음 손님 맞기'}</button></section>`;
+      <button class="btn" id="next" data-k="next" onclick="next()">${S.i===S.day.length-1?S.review?'복습 장부 보기':'오늘 장부 보기':'다음 손님 맞기'}</button></section>`;
   }
   $('#right').innerHTML=html;
   if(keep) document.querySelector(`[data-k="${keep}"]:not(:disabled)`)?.focus({preventScroll:true});
@@ -1201,17 +1212,28 @@ function cover(mid){
       <p>손님 여섯 명이 약부터 달라고 합니다. 카운터에 올려둔 물건을 보고 무엇을 물을지 고른 뒤, 약과 안내 스티커를 건네세요.</p>
       <h2>${mid?'어느 단원으로 바꿀까요?':'오늘 만날 단원을 고르세요'}</h2><div id="units"></div>
       <p class="fine">학습용 게임입니다. 감기약 강의록과 강의 정리본, 약학정보원의 제품 정보(2026년 12월 확인)를 바탕으로 만들었고, 제약사와는 관계가 없습니다. 실제로 약을 쓸 때는 약사나 의사와 상담하세요.</p></div>
-      ${mid?`<div class="mid"><button class="btn back" onclick="resume()">하던 손님에게 돌아가기</button><button class="go" onclick="start()">새로 문 열기</button><small>새로 열면 첫 손님부터 시작해요</small></div>`:'<button class="go" onclick="start()">약국 문 열기</button>'}</div>`;
+      ${mid?`<div class="mid"><button class="btn back" onclick="resume()">하던 손님에게 돌아가기</button><button class="go" onclick="start()">새로 문 열기</button><small>새로 열면 첫 손님부터 시작해요</small>${wrongBtn('cover(true)')}</div>`:`<div class="mid duo">${wrongBtn('cover()')}<button class="go" onclick="start()">약국 문 열기</button></div>`}</div>`;
   drawUnits(); if(mid) $('.unit').focus({preventScroll:true});
 }
-function ledger(){
-  const sum=S.res.reduce((a,r)=>a+r.n,0), bad=S.res.filter(r=>r.kind==='bad').length, o=store.get(), best=Math.max(o.best||0,sum);
-  const isNew=sum>(o.best||0); o.best=best; store.set(o);
-  const t=bad?`오늘 사고가 ${bad}건 났습니다. 같은 손님이 다시 오면 무엇부터 물어볼까요?`:sum>=16?'동네 사람들이 믿고 찾는 약국이 됐습니다.':sum>=11?'사고 없이 하루를 마쳤습니다. 놓친 도장이 어느 칸인지 살펴보세요.':'사고는 없었지만 다들 조금씩 덜 나았습니다. 카운터 위 물건을 먼저 보세요.';
+const wrongBtn=back=>`<button class="btn back" data-k="wrong" onclick="review('${back}')">틀린 문제 ${wrongs().length}개</button>`;
+function review(back){
+  const w=wrongs();
   $('#cover').hidden=false; $('#cover').style.display='';
-  $('#cover').innerHTML=`<div class="book"><h1>오늘 장부</h1><p class="sum"><b>도장 ${sum}개</b>, 모두 받으면 18개입니다. ${t}</p>
+  $('#cover').innerHTML=`<div class="book"><h1>틀린 문제 모음</h1><p class="sum">${w.length?`<b>${w.length}개</b>가 남아 있습니다. 다시 풀어서 맞히면 여기에서 빠집니다.`:'지금은 틀린 문제가 없습니다. 약을 잘못 고르거나 병원에 보낼 손님을 놓치면 여기에 모입니다.'}</p>
+    <ul class="rows wrong">${w.map((x,i)=>`<li><svg viewBox="-90 -350 180 180" aria-hidden="true">${person(x.P.look,x.r.kind==='bad'?'bad':'annoyed')}</svg><div><b>${x.P.n}</b> ${x.c.cap}<small>${x.c.u.map(uname).join(', ')}</small>
+      <p>${x.P.open} ${reply(x.P,x.c,'sym')}</p><p>${x.refer?'병원으로 보냈습니다.':`건넨 약: ${x.bag.map(d=>DRUGS[d].n).join(', ')}`}</p><p class="why">${x.r.notes.find(n=>!n[0])[1]}</p>
+      <details><summary>약사의 메모 보기</summary>${x.c.note}<small>근거: ${x.c.src}</small></details></div><button class="btn" aria-label="${x.P.n}, ${x.c.cap} 다시 풀기" onclick="retry([wrongs()[${i}]])">다시 풀기</button></li>`).join('')}</ul>
+    <div class="foot"><span>이 기기의 브라우저에만 저장됩니다.</span><span class="two"><button class="btn back" onclick="${back}">돌아가기</button>${w.length?`<button class="go" onclick="retry(wrongs())">${w.length>6?'최근 6개 다시 풀기':'모두 다시 풀기'}</button>`:''}</span></div></div>`;
+  $('#cover').scrollTop=0; $('#cover .foot .btn').focus({preventScroll:true}); $('#live').textContent=`틀린 문제 모음. ${w.length}개.`;
+}
+function ledger(){
+  const sum=S.res.reduce((a,r)=>a+r.n,0), bad=S.res.filter(r=>r.kind==='bad').length, o=store.get(), best=S.review?o.best||0:Math.max(o.best||0,sum);
+  const isNew=best>(o.best||0), hit=S.res.filter(r=>r.pick).length, left=wrongs().length; o.best=best; store.set(o);
+  const t=S.review?`${S.res.length}개 가운데 ${hit}개를 맞혔습니다. ${hit?'맞힌 문제는 모음에서 뺐습니다. ':''}${left?`${left}개가 남았습니다.`:'남은 문제가 없습니다.'}`:bad?`오늘 사고가 ${bad}건 났습니다. 같은 손님이 다시 오면 무엇부터 물어볼까요?`:sum>=16?'동네 사람들이 믿고 찾는 약국이 됐습니다.':sum>=11?'사고 없이 하루를 마쳤습니다. 놓친 도장이 어느 칸인지 살펴보세요.':'사고는 없었지만 다들 조금씩 덜 나았습니다. 카운터 위 물건을 먼저 보세요.';
+  $('#cover').hidden=false; $('#cover').style.display='';
+  $('#cover').innerHTML=`<div class="book"><h1>${S.review?'복습 장부':'오늘 장부'}</h1><p class="sum"><b>도장 ${sum}개</b>, 모두 받으면 ${S.day.length*3}개입니다. ${t}</p>
     <ul class="rows">${S.res.map((r,i)=>{const {p,v}=S.day[i],P=PEOPLE[p];return `<li><svg viewBox="-90 -350 180 180" aria-hidden="true">${person(P.look,{good:'happy',bad:'bad'}[r.kind]||'annoyed')}</svg><span><b>${P.n}</b><br>${r.kind==='bad'?'사고: ':''}${P.v[v].cap}<small>${P.v[v].u.map(uname).join(', ')}</small></span><span class="pips" role="img" aria-label="도장 ${r.n}개">${[r.ask,r.pick,r.tell].map(x=>`<i class="${x?'on':''}"></i>`).join('')}</span></li>`}).join('')}</ul>
-    <div class="foot"><span>${isNew?'새로운 최고 기록입니다.':`최고 기록은 도장 ${best}개입니다.`} 지금까지 상황 ${PEOPLE.reduce((a,P)=>a+P.v.length,0)}가지 가운데 ${(o.seen||[]).length}가지를 만났어요.<br>내일은 같은 손님이 같은 말을 해도 상황이 다를 수 있습니다.</span><span class="two"><button class="btn back" onclick="cover();document.querySelector('.unit').focus()">단원 다시 고르기</button><button class="go" onclick="start()">같은 단원으로 계속</button></span></div></div>`;
+    <div class="foot"><span>${isNew?'새로운 최고 기록입니다.':`최고 기록은 도장 ${best}개입니다.`} 지금까지 상황 ${PEOPLE.reduce((a,P)=>a+P.v.length,0)}가지 가운데 ${(o.seen||[]).length}가지를 만났어요.<br>내일은 같은 손님이 같은 말을 해도 상황이 다를 수 있습니다.</span><span class="two">${left?wrongBtn('ledger()'):''}<button class="btn back" onclick="cover();document.querySelector('.unit').focus()">단원 다시 고르기</button><button class="go" onclick="start()">${S.review?'새 손님 받기':'같은 단원으로 계속'}</button></span></div></div>`;
   $('#cover .go').focus({preventScroll:true}); $('#cover').scrollTop=0; $('#live').textContent=`오늘 장부. 도장 ${sum}개.`;
 }
 function drawMute(){
