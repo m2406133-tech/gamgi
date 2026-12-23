@@ -359,7 +359,7 @@ const FACTS = {
   onAnti:{warn:['anti1','anti2'],why:'이미 항히스타민제를 먹고 있습니다. 히스타민을 더 막아도 남은 코막힘은 풀리지 않습니다.'},
   infant:{warn:['wash'],why:'젖먹이는 많은 양의 물로 하는 코 세척을 견디기 어렵습니다. 조금씩 적시는 식염수가 맞습니다.'},
   strong:{warn:['heavy'],why:'덱스트로메토르판에 노스카핀까지 넣은 약입니다. 노스카핀을 더했을 때의 효과는 확인되지 않았고 성분만 늘어납니다. 더 센 기침약이라고 볼 근거가 없습니다.'},
-  onProf:{warn:['nsaid','benz','apap','anti1','dxm',...SYMP],why:'이미 이부프로펜이 든 종합감기약을 먹고 있습니다. 소염진통제나 감기약 성분이 겹치면 안 되고, 아세트아미노펜은 감기 환자의 목 통증을 위약보다 더 줄이지 못했습니다.'},
+  onProf:{warn:['nsaid','benz','apap','anti1','dxm',...SYMP],why:'이미 이부프로펜이 든 종합감기약을 먹고 있습니다. 소염진통제나 감기약 성분이 겹치면 안 되고, 아세트아미노펜은 목 통증 시험의 결과가 엇갈려서 먼저 고르지 않습니다.'},
   kidney:{warn:['nsaid'],why:'신장 기능이 떨어진 어르신에게는 소염진통제를 더하지 않습니다. 목에는 벤지다민 가글이 있습니다.'},
   parched:{warn:['anti1'],why:'항히스타민은 입과 목을 더 마르게 합니다. 가래가 없고 목이 마른 사람에게는 권하기 어렵습니다.'},
   licorice:{warn:SYMP,why:'먹고 있는 갈근탕에 마황과 감초가 들어 있습니다. 교감신경을 자극하는 성분이 겹칩니다.'},
@@ -719,10 +719,10 @@ const PEOPLE = [
  {n:'나도윤',job:'치킨집 사장, 48세',look:{skin:'#DDA47D',hair:'short',hc:'#4A403C',cloth:'#A34A3A',wear:'jacket',old:1},pat:4,
   open:'목에 쓰는 가글 하나 주세요.',
   a:{took:'아직 아무것도 안 썼어요.',alg:'없어요.'},
-  v:[{item:'sanitizer',cap:'손 소독제',u:[6],facts:[],need:['throat'],also:['gargle'],key:['sym','who'],
+  v:[{item:'sanitizer',cap:'손 소독제',u:[6],facts:[],need:['throat'],also:['gargle','sore'],key:['sym','who'],
       a:{sym:'삼킬 때 아파요. 열은 없어요. 목은 소독이 최고잖아요?',when:'어제부터요.',who:'제가 쓸 거예요.',cond:'없어요. 갑상선도 위도 괜찮아요.',day:'가게에서 일해요. 술은 안 마셔요.'},
       good:'소독보다 진통이 먼저라는 말을 듣고 썼더니 삼키기가 편해졌답니다.',
-      note:'살균 성분이 목 통증을 줄였다는 시험은 확인되지 않았습니다. 통증을 줄이는 플루르비프로펜 트로키를 먼저 권합니다. 가글을 꼭 원하면 벤지다민 가글을 고릅니다. 살균 가글은 트로키에 더하는 것으로만 권합니다.',src:'강의록 200, 209, 210, 215, 220쪽'},
+      note:'살균 성분이 목 통증을 줄였다는 시험은 확인되지 않았습니다. 통증을 줄이는 플루르비프로펜 트로키를 먼저 권합니다. 가글을 꼭 원하면 벤지다민 가글을 고릅니다. 살균 가글은 트로키에 더하는 것으로만 권합니다.',src:'강의록 199, 200, 209, 210, 215, 220쪽'},
      {item:'cane',cap:'아버지의 지팡이',u:[6],facts:['kidney'],need:['throat','mixed'],also:['runny','cough','sore'],key:['who','cond'],
       a:{sym:'목이 아프고 콧물하고 기침도 나신대요. 열은 없어요.',when:'이틀째요.',who:'아버지가 쓰실 거예요. 일흔여섯이세요.',cond:'신장 기능이 떨어지셨대요. 혈압과 소변은 괜찮아요.',day:'집에만 계세요. 운전도 술도 안 하세요.'},
       good:'신장에 부담을 주지 않고 목 통증을 달래서 식사를 잘 하신답니다.',
@@ -810,9 +810,9 @@ function judge(c, asked, bag, stk, refer){
   // 심한 몸살은 아세트아미노펜과 제 용량의 소염진통제를 함께 써야 덜어진다
   const covers = b => c.need.filter(s=>s==='acheBad' ? b.some(d=>has(d,'apap'))&&b.some(d=>['ezn','taksen'].includes(d)) : b.some(d=>DRUGS[d].cover.includes(s)));
   const miss = c.need.filter(s=>!covers(bag).includes(s));
-  // 목이 가장 아프면 목에 쓸 약 하나가 중심이고, 함께 있는 증상의 약은 더해도 된다. 복합감기약만으로는 목에 약하다
+  // 목이 가장 아프면 목에 쓸 약 하나가 중심이고, 함께 있는 증상의 약은 더해도 된다. 타이레놀이나 복합감기약만으로는 목에 약하다
   const sore = feel.includes('sore'), eases = d=>DRUGS[d].cover.some(s=>(c.also||[]).includes(s)), forThroat = d=>DRUGS[d].cover.includes('throat');
-  const main = sore ? bag.filter(d=>forThroat(d)&&['throat','gargle','pain'].includes(DRUGS[d].k)) : [], weak = sore && !main.length ? bag.filter(forThroat) : [];
+  const main = sore ? bag.filter(d=>forThroat(d)&&d!=='tyl'&&['throat','gargle','pain'].includes(DRUGS[d].k)) : [], weak = sore && !main.length ? bag.filter(forThroat) : [];
   const joins = d=>sore && (eases(d) || (main.length===1 && main[0]===d));
   const extra = bag.filter(d=>covers(bag.filter(x=>x!==d)).length===covers(bag).length && !bag.some(x=>x!==d&&pair(x,d)) && !joins(d));
   // PSE 1회 30mg 이하 제품은 마황제와 함께 쓸 수 있다
@@ -827,7 +827,7 @@ function judge(c, asked, bag, stk, refer){
   if(c.need.includes('runny') && bag.some(d=>has(d,'anti2'))) say(0,`${names(bag.filter(d=>has(d,'anti2')))}: 2세대는 히스타민만 막기 때문에 감기 콧물에는 거의 듣지 않습니다.`);
   if(c.need.includes('wet') && bag.some(d=>DRUGS[d].k==='phlegm'&&has(d,'sh')&&d!=='elbo')) say(0,`${names(bag.filter(d=>DRUGS[d].k==='phlegm'&&has(d,'sh')&&d!=='elbo'))}: 급성 가래 기침에는 효과가 약합니다.`);
   if(miss.length) say(0,`덜어 주지 못한 증상: ${miss.map(s=>SYM[s]).join(', ')}`);
-  for(const [t,why] of [['nsaid',`이부프로펜이 1회 ${age<15?75:150}mg뿐입니다. 목 통증을 줄인 시험은 400mg을 썼습니다.`],['apap','아세트아미노펜은 500mg으로도 목 통증을 위약보다 더 줄이지 못했습니다.']]){
+  for(const [t,why] of [['nsaid',`이부프로펜이 1회 ${age<15?75:150}mg뿐입니다. 목 통증을 줄인 시험은 400mg을 썼습니다.`],['apap','아세트아미노펜이 목 통증을 위약보다 더 줄였는지는 시험마다 엇갈리고, 이부프로펜 400mg보다는 약했습니다. 목에 쓰는 약을 먼저 고르고 모자랄 때 더합니다.']]){
     const b=weak.filter(d=>has(d,t)); if(b.length) say(0,`${names(b)}: 가장 아픈 목에는 약합니다. ${why}`);
   }
   if(clash.length) say(0,`여러 약에 겹친 계열: ${clash.join(', ')}`);
