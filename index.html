@@ -221,61 +221,61 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 const CATS = {pain:'열과 통증',cold:'코감기약',spray:'코약과 세척',allergy:'알레르기약',cough:'기침약',phlegm:'가래약',combo:'종합감기약',throat:'트로키, 스프레이',gargle:'목 가글과 기타',herb:'한약'};
 const DRUGS = {
   // 열과 통증
-  tyl:   {k:'pain',n:'타이레놀정 500mg',s:'두통, 발열, 근육통, 월경통, 관절통, 치통',ing:'아세트아미노펜 500mg',w:'하루 4,000mg까지, 음주, 아스피린 천식',t:['apap'],cover:['fever','ache','throat'],min:12,shape:'box',c:'#D8442E'},
-  ezn:   {k:'pain',n:'이지엔6애니',s:'효과 빠른 액상형 진통제 / 두통, 편두통, 치통, 근육통, 감기발열, 생리통',ing:'1캡슐: 이부프로펜 200mg (소염진통제)',w:'위궤양, 심한 고혈압, 천식, 임신 20주 이후',t:['nsaid','oral'],cover:['fever','ache','throat','throatBad'],min:12,shape:'box',c:'#2B6CB8'},
-  taksen:{k:'pain',n:'탁센덱시',s:'효과빠른 진통제 / 진통, 해열, 소염(항염), 관절염',ing:'덱시부프로펜 300mg (소염진통제)',w:'위궤양, 심한 고혈압, 천식, 임신 20주 이후',t:['nsaid','oral'],cover:['fever','ache','throat','throatBad'],min:15,shape:'box',c:'#6A3FA0'},
+  tyl:   {k:'pain',n:'타이레놀정 500mg',s:'두통, 발열, 근육통, 월경통, 관절통, 치통',ing:'1정: 아세트아미노펜 500mg (성인 1회 1~2정)',w:'하루 4,000mg까지, 음주, 아스피린 천식',t:['apap'],cover:['fever','ache','throat'],min:12,shape:'box',c:'#D8442E'},
+  ezn:   {k:'pain',n:'이지엔6애니',s:'효과 빠른 액상형 진통제 / 두통, 편두통, 치통, 근육통, 감기발열, 생리통',ing:'1캡슐: 이부프로펜 200mg, 소염진통제 (성인 1회 1~2캡슐)',w:'위궤양, 심한 고혈압, 천식, 임신 20주 이후',t:['nsaid','oral'],cover:['fever','ache','throat','throatBad'],min:12,shape:'box',c:'#2B6CB8'},
+  taksen:{k:'pain',n:'탁센덱시',s:'효과빠른 진통제 / 진통, 해열, 소염(항염), 관절염',ing:'1캡슐: 덱시부프로펜 300mg, 소염진통제 (성인 1회 1캡슐)',w:'위궤양, 심한 고혈압, 천식, 임신 20주 이후',t:['nsaid','oral'],cover:['fever','ache','throat','throatBad'],min:15,shape:'box',c:'#6A3FA0'},
   champ: {k:'pain',n:'챔프시럽',s:'어린이 해열, 진통제',ing:'아세트아미노펜 32mg/mL',w:'체중으로 용량 계산, 다른 아세트아미노펜과 중복',t:['apap'],cover:['fever','ache','throat'],min:.33,max:12,shape:'bottle',c:'#E8574A'},
   ktyl:  {k:'pain',n:'어린이타이레놀',s:'어린이 해열, 진통제',ing:'아세트아미노펜 32mg/mL 현탁액',w:'체중으로 용량 계산, 다른 아세트아미노펜과 중복',t:['apap'],cover:['fever','ache','throat'],min:.33,max:12,shape:'bottle',c:'#F2789F'},
   kbru:  {k:'pain',n:'어린이부루펜시럽',s:'해열, 진통제',ing:'이부프로펜 20mg/mL (소염진통제)',w:'생후 6개월부터, 탈수, 위궤양, 천식',t:['nsaid','oral'],cover:['fever','ache','throat'],min:.5,max:12,shape:'bottle',c:'#F09A2B'},
   // 코감기약
-  acti:  {k:'cold',n:'액티피드정',s:'콧물, 코감기, 알레르기성 비염',ing:'슈도에페드린 60mg, 트리프롤리딘 2.5mg',w:'졸음, 배뇨장애, 고혈압, MAO 억제제',t:['anti1','pse'],cover:['runny','allergy','stuffyMild','cough'],min:12,shape:'box',c:'#1B9A7B'},
-  peri:  {k:'cold',n:'페리나정',s:'감기 또는 비염에 의한 재채기, 콧물, 코막힘, 눈물에',ing:'슈도에페드린 25mg, 클로르페니라민 4mg',w:'졸음, 배뇨장애, 고혈압',t:['anti1','pse','low'],cover:['runny','allergy','cough'],min:15,shape:'box',c:'#3E8FD0'},
-  conta: {k:'cold',n:'콘택콜드캡슐',s:'콧물, 코막힘, 재채기, 알레르기성 비염',ing:'슈도에페드린 60mg, 클로르페니라민 3mg, 벨라돈나 0.133mg',w:'졸음, 배뇨장애, 고혈압, MAO 억제제',t:['anti1','pse','bella'],cover:['runny','allergy','stuffyMild','cough'],min:15,shape:'box',c:'#C9302C'},
-  hnose: {k:'cold',n:'화콜씨노즈',s:'코막힘, 콧물, 재채기',ing:'성인 1회 2캡슐: 아세트아미노펜 400mg, 슈도에페드린 30mg, 브롬페니라민 5.32mg',w:'졸음, 배뇨장애, 고혈압',t:['apap','anti1','pse','low'],cover:['runny','allergy','cough','fever','ache','throat'],min:8,shape:'box',c:'#E0567A'},
-  sokco: {k:'cold',n:'속코정',s:'감기, 콧물, 코막힘',ing:'아세트아미노펜 500mg, 슈도에페드린 60mg, 트리프롤리딘 2.5mg',w:'하루 3정까지. 졸음, 배뇨장애, 고혈압, 음주',t:['apap','anti1','pse'],cover:['runny','allergy','cough','fever','ache','throat','stuffyMild'],min:15,shape:'box',c:'#4B5FB0'},
-  cpnose:{k:'cold',n:'콜드프로펜노즈',s:'이부프로펜 코감기약 / 콧물, 코막힘, 재채기, 두통',ing:'성인 1회 2캡슐: 이부프로펜 150mg, 슈도에페드린 30mg, 클로르페니라민 2.5mg',w:'졸음, 위궤양, 천식, 배뇨장애, 고혈압',t:['nsaid','oral','anti1','pse','low'],cover:['runny','allergy','cough','fever','ache','throat'],min:8,shape:'box',c:'#2C9FB8'},
-  green: {k:'cold',n:'그린노즈플러스',s:'콧물, 코막힘, 재채기에 효과빠른',ing:'클로르페니라민 4mg, 벨라돈나 0.2mg, 카페인 25mg',w:'졸음, 배뇨장애, 녹내장, MAO 억제제',e:'코를 뚫는 성분이 없음',t:['anti1','bella'],cover:['runny','allergy','cough'],min:15,shape:'box',c:'#3FA34D'},
-  pnose: {k:'cold',n:'팜콜드 노즈',s:'콧물, 두통, 인후통, 코막힘',ing:'성인 1회 2캡슐: 아세트아미노펜 500mg, 슈도에페드린 30mg, 브롬헥신 4mg, 카르보시스테인 250mg',w:'고혈압, 배뇨장애, MAO 억제제, 음주',e:'항히스타민이 없음',t:['apap','pse','low','muc','sh'],cover:['sticky','stuffyMild','fever','ache','throat'],min:8,shape:'box',c:'#D9702B'},
+  acti:  {k:'cold',n:'액티피드정',s:'콧물, 코감기, 알레르기성 비염',ing:'1정: 슈도에페드린 60mg, 트리프롤리딘 2.5mg (성인 1회 1정)',w:'졸음, 배뇨장애, 고혈압, MAO 억제제',t:['anti1','pse'],cover:['runny','allergy','stuffyMild','cough'],min:12,shape:'box',c:'#1B9A7B'},
+  peri:  {k:'cold',n:'페리나정',s:'감기 또는 비염에 의한 재채기, 콧물, 코막힘, 눈물에',ing:'1정: 슈도에페드린 25mg, 클로르페니라민 4mg (성인 1회 1정)',w:'졸음, 배뇨장애, 고혈압',t:['anti1','pse','low'],cover:['runny','allergy','cough'],min:15,shape:'box',c:'#3E8FD0'},
+  conta: {k:'cold',n:'콘택콜드캡슐',s:'콧물, 코막힘, 재채기, 알레르기성 비염',ing:'1캡슐: 슈도에페드린 60mg, 클로르페니라민 3mg, 벨라돈나 0.133mg (성인 1회 1캡슐)',w:'졸음, 배뇨장애, 고혈압, MAO 억제제',t:['anti1','pse','bella'],cover:['runny','allergy','stuffyMild','cough'],min:15,shape:'box',c:'#C9302C'},
+  hnose: {k:'cold',n:'화콜씨노즈',s:'코막힘, 콧물, 재채기',ing:'1캡슐: 아세트아미노펜 200mg, 슈도에페드린 15mg, 브롬페니라민 2.66mg (성인 1회 2캡슐)',w:'졸음, 배뇨장애, 고혈압',t:['apap','anti1','pse','low'],cover:['runny','allergy','cough','fever','ache','throat'],min:8,shape:'box',c:'#E0567A'},
+  sokco: {k:'cold',n:'속코정',s:'감기, 콧물, 코막힘',ing:'1정: 아세트아미노펜 500mg, 슈도에페드린 60mg, 트리프롤리딘 2.5mg (성인 1회 1정)',w:'하루 3정까지. 졸음, 배뇨장애, 고혈압, 음주',t:['apap','anti1','pse'],cover:['runny','allergy','cough','fever','ache','throat','stuffyMild'],min:15,shape:'box',c:'#4B5FB0'},
+  cpnose:{k:'cold',n:'콜드프로펜노즈',s:'이부프로펜 코감기약 / 콧물, 코막힘, 재채기, 두통',ing:'1캡슐: 이부프로펜 75mg, 슈도에페드린 15mg, 클로르페니라민 1.25mg (성인 1회 2캡슐)',w:'졸음, 위궤양, 천식, 배뇨장애, 고혈압',t:['nsaid','oral','anti1','pse','low'],cover:['runny','allergy','cough','fever','ache','throat'],min:8,shape:'box',c:'#2C9FB8'},
+  green: {k:'cold',n:'그린노즈플러스',s:'콧물, 코막힘, 재채기에 효과빠른',ing:'1캡슐: 클로르페니라민 4mg, 벨라돈나 0.2mg, 카페인 25mg (성인 1회 1캡슐)',w:'졸음, 배뇨장애, 녹내장, MAO 억제제',e:'코를 뚫는 성분이 없음',t:['anti1','bella'],cover:['runny','allergy','cough'],min:15,shape:'box',c:'#3FA34D'},
+  pnose: {k:'cold',n:'팜콜드 노즈',s:'콧물, 두통, 인후통, 코막힘',ing:'1캡슐: 아세트아미노펜 250mg, 슈도에페드린 15mg, 브롬헥신 2mg, 카르보시스테인 125mg (성인 1회 2캡슐)',w:'고혈압, 배뇨장애, MAO 억제제, 음주',e:'항히스타민이 없음',t:['apap','pse','low','muc','sh'],cover:['sticky','stuffyMild','fever','ache','throat'],min:8,shape:'box',c:'#D9702B'},
   // 코 스프레이와 세척
   otri:  {k:'spray',n:'오트리빈멘톨',s:'코막힘, 콧물, 재채기 / 빠르게 느껴지는 시원함',ing:'자일로메타졸린 0.1%, 1회 1번 하루 3번까지',w:'7일 넘게 연속 사용, 12세 미만, MAO 억제제',t:['topdec'],cover:['stuffy','stuffyMild'],min:12,shape:'spray',c:'#1786B5'},
   otris: {k:'spray',n:'오트리빈에스',s:'코막힘, 콧물, 재채기 / 25초안에 작용 시작하여 코막힘 해소',ing:'옥시메타졸린 0.05%, 하루 2번까지',w:'7일 넘게 연속 사용, 7세 미만, MAO 억제제',t:['topdec'],cover:['stuffy','stuffyMild'],min:7,shape:'spray',c:'#0F4F8C'},
   otrik: {k:'spray',n:'오트리빈0.05%',s:'코막힘, 콧물, 재채기 / 소아용 2~11세',ing:'자일로메타졸린 0.05%, 2세 이상 12세 미만',w:'7일 넘게 연속 사용, 2세 미만',t:['topdec'],cover:['stuffy','stuffyMild'],min:2,max:12,shape:'spray',c:'#F0A73A'},
-  pess:  {k:'spray',n:'페스내추럴',s:'코막힘 / 3% 고농도, 지속사용 가능, 보존제 무첨가',ing:'염화나트륨 3% (고장액)',w:'조금 따가울 수 있음',e:'비강은 씻어 내지만 부비동까지는 닿기 어려움',t:['salt'],cover:['stuffyMild'],min:2,shape:'spray',c:'#2A8C8C'},
-  noz:   {k:'spray',n:'노즈스위퍼스프레이',s:'코안세척, 코막힘 완화',ing:'염화나트륨 0.7%, 영아부터 사용',w:'',e:'코를 적시는 약. 뿌리는 양이 적어 코 세척을 대신하지 못함',t:['salt'],cover:['stuffyMild'],min:0,shape:'spray',c:'#8FB9C4'},
-  koen:  {k:'spray',n:'코앤나잘',s:'건조한 코를 촉촉하게 / 보습력 강화, 영유아 사용 가능',ing:'덱스판테놀 2%, 히알루론산 0.025%',w:'방부제가 있어 정해진 횟수만 사용',t:['dexp'],cover:['dryNose','stuffyMild'],min:2,shape:'spray',c:'#E58FB0'},
+  pess:  {k:'spray',n:'페스내추럴',s:'코막힘 / 3% 고농도, 지속사용 가능, 보존제 무첨가',ing:'염화나트륨 3% (고장액)',w:'조금 따가울 수 있음',e:'비강은 씻어 내지만 부비동까지는 닿기 어려움. 코가 완전히 막혔거나 귀에 염증이 있으면 쓰지 않음',y:'제조사가 만 3세 이상에게 쓰는 약으로 안내합니다. 코가 완전히 막힌 사람에게는 쓰지 말라는 금기도 있습니다.',t:['salt'],cover:['stuffyMild'],min:3,shape:'spray',c:'#2A8C8C'},
+  noz:   {k:'spray',n:'래피코나잘',s:'비강세척, 코막힘 완화',ing:'염화나트륨 0.7%',w:'',e:'코를 적시는 약. 영아 용량이 있음. 뿌리는 양이 적어 코 세척을 대신하지 못함. 벤잘코늄에 과민하면 쓰지 않음',t:['salt'],cover:['stuffyMild'],min:0,shape:'spray',c:'#8FB9C4'},
+  koen:  {k:'spray',n:'코앤나잘',s:'건조한 코를 촉촉하게 / 보습력 강화, 영유아 사용 가능',ing:'덱스판테놀 2%, 히알루론산 0.025%',w:'방부제가 있어 정해진 횟수만 사용',t:['dexp'],cover:['dryNose','stuffyMild'],min:0,shape:'spray',c:'#E58FB0'},
   koone: {k:'spray',n:'코앤원큐나잘',s:'코막힘, 코손상 케어 / D-판테놀 함유',ing:'자일로메타졸린 0.1%, 덱스판테놀 5%, 하루 3번까지',w:'7일 넘게 연속 사용, 12세 미만, 건조한 코, MAO 억제제',t:['topdec','dexp'],cover:['stuffy','stuffyMild'],min:12,shape:'spray',c:'#3FA96B'},
   wash:  {k:'spray',n:'코 세척기',s:'용기와 분말',ing:'염화나트륨 분말. 물의 양에 따라 0.9% 또는 약 2.7%',w:'한 번에 200mL 이상. 정제수나 1분 넘게 끓여 식힌 물만 사용',t:['wash','salt'],cover:['stuffyMild','sinusC'],min:0,shape:'bottle',c:'#5FA8D3'},
-  visa:  {k:'spray',n:'비사진나잘',s:'건조한 콧속을 촉촉하게 / 코 점막 보호, 건조한 코 보습',ing:'덱스판테놀 5%',w:'방부제가 있어 정해진 횟수만 사용',t:['dexp'],cover:['dryNose','stuffyMild'],min:2,shape:'spray',c:'#9B7FD0'},
+  visa:  {k:'spray',n:'비사진나잘',s:'건조한 콧속을 촉촉하게 / 코 점막 보호, 건조한 코 보습',ing:'덱스판테놀 5%',w:'방부제가 있어 정해진 횟수만 사용',y:'"소아 및 성인"으로 허가된 약이라 영아 용량이 없습니다.',t:['dexp'],cover:['dryNose','stuffyMild'],min:2,shape:'spray',c:'#9B7FD0'},
   // 알레르기약
-  alleg: {k:'allergy',n:'알레그라정 120mg',s:'코막힘, 맑은 콧물, 재채기, 눈, 코 가려움증',ing:'펙소페나딘 120mg (2세대 항히스타민)',w:'주스와 먹으면 흡수가 크게 줄어듦',t:['anti2','fexo'],cover:['allergy'],min:12,shape:'box',c:'#6A55B5'},
-  zyr:   {k:'allergy',n:'지르텍정',s:'콧물, 코막힘, 재채기, 가려움증',ing:'세티리진 10mg (2세대 항히스타민)',w:'2세대 가운데 졸린 편. 운전, 기계 작업, 음주',t:['anti2','ceti'],cover:['allergy'],min:6,shape:'box',c:'#3C9A46'},
-  clari: {k:'allergy',n:'클라리틴정',s:'졸음 부담 적은 항히스타민제',ing:'로라타딘 10mg (2세대 항히스타민)',w:'',e:'효과는 약한 편',t:['anti2'],cover:['allergy'],min:6,shape:'box',c:'#2F7FD1'},
+  alleg: {k:'allergy',n:'알레그라정 120mg',s:'코막힘, 맑은 콧물, 재채기, 눈, 코 가려움증',ing:'1정: 펙소페나딘 120mg, 2세대 항히스타민 (성인 1회 1정)',w:'주스와 먹으면 흡수가 크게 줄어듦',t:['anti2','fexo'],cover:['allergy'],min:12,shape:'box',c:'#6A55B5'},
+  zyr:   {k:'allergy',n:'지르텍정',s:'콧물, 코막힘, 재채기, 가려움증',ing:'1정: 세티리진 10mg, 2세대 항히스타민 (성인 1회 1정)',w:'2세대 가운데 졸린 편. 운전, 기계 작업, 음주',t:['anti2','ceti'],cover:['allergy'],min:6,shape:'box',c:'#3C9A46'},
+  clari: {k:'allergy',n:'클라리틴정',s:'졸음 부담 적은 항히스타민제',ing:'1정: 로라타딘 10mg, 2세대 항히스타민 (성인 1회 1정)',w:'',e:'효과는 약한 편',t:['anti2'],cover:['allergy'],min:6,shape:'box',c:'#2F7FD1'},
   kocool:{k:'allergy',n:'코앤쿨나잘',s:'코감기가 싹 / 코막힘, 비염, 코감기',ing:'자일로메타졸린 0.1%, 클로르페니라민 0.25%',w:'7일 넘게 연속 사용, 12세 미만, MAO 억제제',e:'감기 콧물에는 효과 없음',t:['topdec'],cover:['allergy','stuffy','stuffyMild'],min:12,shape:'spray',c:'#1FA3A0'},
   // 기침약
   privi: {k:'cough',n:'프리비투스 현탁액',s:'기침엔 / 비마약성 기침완화제',ing:'1포 5mL: 레보클로페라스틴펜디조산염 35.4mg',w:'성인 1포씩 하루 3번. 2세부터 나이별로 덜어서 하루 2번. 임신',t:['clope'],cover:['cough','dry'],min:2,shape:'stick',c:'#4C8C3B'},
-  pcof:  {k:'cough',n:'팜콜드 코프',s:'목감기약 / 기침, 인후통, 가래',ing:'성인 1회 2캡슐: 아세트아미노펜 500mg, 클로페라스틴 16mg, 구아이페네신 83.32mg, 브롬헥신 4mg, 카르보시스테인 250mg',w:'MAO 억제제, 음주',e:'항히스타민이 없음',t:['clope','apap','muc','sh','maoi'],cover:['cough','dry','fever','ache','throat'],min:8,shape:'box',c:'#B0488F'},
+  pcof:  {k:'cough',n:'팜콜드 코프',s:'목감기약 / 기침, 인후통, 가래',ing:'1캡슐: 아세트아미노펜 250mg, 클로페라스틴 8mg, 구아이페네신 41.66mg, 브롬헥신 2mg, 카르보시스테인 125mg (성인 1회 2캡슐)',w:'MAO 억제제, 음주',e:'항히스타민이 없음',t:['clope','apap','muc','sh','maoi'],cover:['cough','dry','fever','ache','throat'],min:8,shape:'box',c:'#B0488F'},
   kopu:  {k:'cough',n:'코푸시럽에스',s:'기침, 가래에',ing:'20mL: 덱스트로메토르판 15mg, 메틸에페드린 26.25mg, 클로르페니라민 3mg, 염화암모늄 200mg',w:'졸음, 가래, 배뇨장애, 고혈압, MAO 억제제',t:['dxm','anti1','me'],cover:['cough','dry','runny'],min:2,shape:'bottle',c:'#8A4B2A'},
-  koput: {k:'cough',n:'코푸정에스',s:'기침, 가래 해소',ing:'덱스트로메토르판 15mg, 메틸에페드린 26.25mg, 클로르페니라민 3mg, 염화암모늄 200mg',w:'15세부터. 졸음, 가래, 배뇨장애, 고혈압, MAO 억제제',t:['dxm','anti1','me'],cover:['cough','dry','runny'],min:15,shape:'box',c:'#A8643A'},
+  koput: {k:'cough',n:'코푸정에스',s:'기침, 가래 해소',ing:'1정: 덱스트로메토르판 15mg, 메틸에페드린 26.25mg, 클로르페니라민 3mg, 염화암모늄 200mg (성인 1회 1정)',w:'15세부터. 졸음, 가래, 배뇨장애, 고혈압, MAO 억제제',t:['dxm','anti1','me'],cover:['cough','dry','runny'],min:15,shape:'box',c:'#A8643A'},
   cdcof: {k:'cough',n:'콜대원코프큐',s:'기침감기약 / 기침, 인후통, 가래',ing:'1포: 덱스트로메토르판 16mg, 아세트아미노펜 325mg, 메틸에페드린 21mg, 구아이페네신 83mg',w:'가래, 배뇨장애, 고혈압, MAO 억제제, 음주',t:['dxm','apap','me'],cover:['cough','dry','fever','ache'],min:3,shape:'stick',c:'#2E7FBF'},
-  cpcof: {k:'cough',n:'콜드프로펜코프',s:'이부프로펜 목감기약 / 인후(목구멍)통, 기침, 가래',ing:'성인 1회 2캡슐: 이부프로펜 150mg, 덱스트로메토르판 16mg, 메틸에페드린 25mg, 브롬헥신 4mg, 구아이페네신 83.32mg',w:'위궤양, 천식, 고혈압, MAO 억제제',t:['nsaid','oral','dxm','me','muc'],cover:['cough','dry','fever','ache','throat'],min:8,shape:'box',c:'#4F7F3A'},
-  giga:  {k:'cough',n:'기가에이',s:'기침, 가래',ing:'덱스트로메토르판 15mg, 노스카핀 20mg, 트리메토퀴놀 2mg, d-클로르페니라민 2mg',w:'졸음, 임신, MAO 억제제',e:'노스카핀을 더한 효과는 미확인',t:['dxm','nos','anti1','heavy'],cover:['cough','dry'],min:15,shape:'box',c:'#8E2F2F'},
-  basc:  {k:'cough',n:'바스크롱에프',s:'기침, 가래 치료제',ing:'성인 1회 2캡슐: 덱스트로메토르판 20mg, 노스카핀 20mg, 카르비녹사민 4mg, 메틸에페드린 25mg',w:'졸음, 임신, 고혈압, MAO 억제제',e:'노스카핀을 더한 효과는 미확인',t:['dxm','nos','anti1','me','heavy'],cover:['cough','dry'],min:15,shape:'box',c:'#50406E'},
-  sino:  {k:'cough',n:'시노코프캡슐',s:'기침감기 증상에 꼭 맞춘 처방 / 기침, 가래',ing:'성인 1회 2캡슐: 덱스트로메토르판 20mg, 디프로필린 75mg, 디펜히드라민 15mg, 메틸에페드린 6.2mg',w:'졸음, 배뇨장애, 고혈압, MAO 억제제',t:['dxm','anti1','me'],cover:['cough','dry'],min:8,shape:'box',c:'#3A8FA8'},
+  cpcof: {k:'cough',n:'콜드프로펜코프',s:'이부프로펜 목감기약 / 인후(목구멍)통, 기침, 가래',ing:'1캡슐: 이부프로펜 75mg, 덱스트로메토르판 8mg, 메틸에페드린 12.5mg, 브롬헥신 2mg, 구아이페네신 41.66mg (성인 1회 2캡슐)',w:'위궤양, 천식, 고혈압, MAO 억제제',t:['nsaid','oral','dxm','me','muc'],cover:['cough','dry','fever','ache','throat'],min:8,shape:'box',c:'#4F7F3A'},
+  giga:  {k:'cough',n:'기가에이',s:'기침, 가래',ing:'1캡슐: 덱스트로메토르판 15mg, 노스카핀 20mg, 트리메토퀴놀 2mg, d-클로르페니라민 2mg, 구아이페네신 75mg (성인 1회 1캡슐)',w:'졸음, 임신, MAO 억제제',e:'노스카핀을 더한 효과는 미확인',t:['dxm','nos','anti1','heavy'],cover:['cough','dry'],min:15,shape:'box',c:'#8E2F2F'},
+  basc:  {k:'cough',n:'바스크롱에프',s:'기침, 가래 치료제',ing:'1캡슐: 덱스트로메토르판 10mg, 노스카핀 10mg, 카르비녹사민 2mg, 메틸에페드린 12.5mg, 구아야콜설폰산칼륨 45mg (성인 1회 2캡슐)',w:'졸음, 임신, 고혈압, MAO 억제제',e:'노스카핀을 더한 효과는 미확인',t:['dxm','nos','anti1','me','heavy'],cover:['cough','dry'],min:15,shape:'box',c:'#50406E'},
+  sino:  {k:'cough',n:'시노코프캡슐',s:'기침감기 증상에 꼭 맞춘 처방 / 기침, 가래',ing:'1캡슐: 덱스트로메토르판 10mg, 디프로필린 37.5mg, 디펜히드라민 7.5mg, 메틸에페드린 3.1mg (성인 1회 2캡슐)',w:'졸음, 배뇨장애, 고혈압, MAO 억제제',t:['dxm','anti1','me'],cover:['cough','dry'],min:8,shape:'box',c:'#3A8FA8'},
   // 가래약
-  muco:  {k:'phlegm',n:'뮤코로솔정',s:'기침가래 치료제 / 가래, 기관지염, 부비강염',ing:'암브록솔 30mg',w:'성인용. 심한 간장애와 신장애',t:['muc'],cover:['phlegm','wet','sticky'],min:19,shape:'box',c:'#D9772B'},
-  elbo:  {k:'phlegm',n:'엘보스캡슐',s:'객담배출 개선',ing:'에르도스테인 300mg',w:'성인용. 소화성궤양, 간경변, 급성에는 10일까지',t:['muc','sh'],cover:['phlegm','wet','sticky'],min:19,shape:'box',c:'#B8383F'},
+  muco:  {k:'phlegm',n:'뮤코로솔정',s:'기침가래 치료제 / 가래, 기관지염, 부비강염',ing:'1정: 암브록솔 30mg (성인 1회 1정)',w:'성인용. 심한 간장애와 신장애',t:['muc'],cover:['phlegm','wet','sticky'],min:19,shape:'box',c:'#D9772B'},
+  elbo:  {k:'phlegm',n:'엘보스캡슐',s:'객담배출 개선',ing:'1캡슐: 에르도스테인 300mg (성인 1회 1캡슐)',w:'성인용. 소화성궤양, 간경변, 급성에는 10일까지',t:['muc','sh'],cover:['phlegm','wet','sticky'],min:19,shape:'box',c:'#B8383F'},
   hede:  {k:'phlegm',n:'헤데릭스아이비시럽',s:'생약성분 기침가래약 / 항균, 항염, 거담',ing:'1mL: 아이비엽 30% 에탄올 건조엑스 7mg',w:'2세부터 나이별 용량, 임신, 수유',e:'열과 콧물에는 효과 없음',t:['ivy'],cover:['phlegm','wet'],min:2,shape:'bottle',c:'#3D8A5A'},
-  huru:  {k:'phlegm',n:'후루케어캡슐',s:'가래배출 곤란에',ing:'아세틸시스테인(NAC) 200mg',w:'위궤양',e:'급성 기침에는 효과가 약함',t:['muc','sh'],cover:['phlegm','sticky'],min:6,shape:'box',c:'#4A77C0'},
-  lina:  {k:'phlegm',n:'리나치올캡슐',s:'급성, 만성 기관지염',ing:'카르보시스테인 375mg',w:'위궤양',e:'급성 기침에는 효과가 약함',t:['muc','sh'],cover:['phlegm','sticky'],min:12,shape:'box',c:'#C7A21C'},
-  girex: {k:'phlegm',n:'기가렉스',s:'액상이라 효과빠른 진해거담제 / 기침, 가래',ing:'성인 1회 2캡슐: 브롬헥신 4mg, 카르보시스테인 250mg',w:'위궤양',t:['muc','sh'],cover:['phlegm','sticky'],min:8,shape:'box',c:'#6F8F2E'},
-  pensak:{k:'phlegm',n:'펜싹프레쉬',s:'효과 빠른 진해거담제 / 기침, 가래',ing:'성인 1회 2캡슐: 브롬헥신 4mg, 카르보시스테인 250mg',w:'위궤양',t:['muc','sh'],cover:['phlegm','sticky'],min:8,shape:'box',c:'#2F7F9E'},
+  huru:  {k:'phlegm',n:'후루케어캡슐',s:'가래배출 곤란에',ing:'1캡슐: 아세틸시스테인(NAC) 200mg (성인 1회 1캡슐)',w:'위궤양',e:'급성 기침에는 효과가 약함',t:['muc','sh'],cover:['phlegm','sticky'],min:6,shape:'box',c:'#4A77C0'},
+  lina:  {k:'phlegm',n:'리나치올캡슐',s:'급성, 만성 기관지염',ing:'1캡슐: 카르보시스테인 375mg (성인 1회 2캡슐, 나아지면 1캡슐)',w:'위궤양',e:'급성 기침에는 효과가 약함',t:['muc','sh'],cover:['phlegm','sticky'],min:12,shape:'box',c:'#C7A21C'},
+  girex: {k:'phlegm',n:'기가렉스',s:'액상이라 효과빠른 진해거담제 / 기침, 가래',ing:'1캡슐: 브롬헥신 2mg, 카르보시스테인 125mg (성인 1회 2캡슐)',w:'위궤양',t:['muc','sh'],cover:['phlegm','sticky'],min:8,shape:'box',c:'#6F8F2E'},
+  pensak:{k:'phlegm',n:'펜싹프레쉬',s:'효과 빠른 진해거담제 / 기침, 가래',ing:'1캡슐: 브롬헥신 2mg, 카르보시스테인 125mg (성인 1회 2캡슐)',w:'위궤양',t:['muc','sh'],cover:['phlegm','sticky'],min:8,shape:'box',c:'#2F7F9E'},
   // 종합감기약
   cdcold:{k:'combo',n:'콜대원콜드큐',s:'종합감기약 / 두통, 오한, 감기',ing:'1포: 아세트아미노펜 325mg, 덱스트로메토르판 16mg, 클로르페니라민 2.5mg, 메틸에페드린 21mg, 구아이페네신 83mg, 카페인 25mg',w:'졸음, 가래, 배뇨장애, 고혈압, MAO 억제제, 음주',t:['apap','dxm','anti1','me','split'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:3,shape:'stick',c:'#D8402F'},
   pans:  {k:'combo',n:'판콜에스내복액',s:'오한, 콧물, 재채기, 기침, 인후통, 두통',ing:'1병: 아세트아미노펜 300mg, 클로르페니라민 2.5mg, 메틸에페드린 17.5mg, 구아이페네신 83.3mg, 카페인 30mg',w:'졸음, 가래, 배뇨장애, 고혈압, MAO 억제제, 음주',t:['apap','anti1','me'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:15,shape:'drink',c:'#2F9C57'},
   panp:  {k:'combo',n:'판피린큐액',s:'감기, 몸살, 두통',ing:'1병: 아세트아미노펜 300mg, 클로르페니라민 2.5mg, 티페피딘 10mg, 메틸에페드린 18mg, 구아이페네신 42mg, 카페인 30mg',w:'졸음, 가래, 고혈압, 음주',e:'두통약이 아님',t:['apap','anti1','me'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:15,shape:'drink',c:'#7A4A1E'},
-  hcold: {k:'combo',n:'화콜씨콜드',s:'복잡한 감기엔 확! 종합감기약 / 몸살, 목감기, 코감기',ing:'성인 1회 2캡슐: 아세트아미노펜 400mg, 덱스트로메토르판 16mg, 슈도에페드린 30mg, 브롬페니라민 5.32mg, 구아이페네신 83.32mg',w:'졸음, 가래, 배뇨장애, 고혈압, MAO 억제제, 음주',t:['apap','dxm','anti1','pse','low'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:8,shape:'box',c:'#E98A15'},
-  pall:  {k:'combo',n:'팜콜드 종합',s:'종합감기약',ing:'성인 1회 2캡슐: 아세트아미노펜 500mg, 클로페라스틴 16mg, 슈도에페드린 30mg, 클로르페니라민 2.5mg, 브롬헥신 4mg, 구아이페네신 83.32mg',w:'졸음, 배뇨장애, 고혈압, MAO 억제제, 음주',t:['apap','clope','anti1','pse','low','muc','maoi'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:8,shape:'box',c:'#1F6F8B'},
-  cprof: {k:'combo',n:'콜드프로펜',s:'이부프로펜 종합 감기약 / 발열, 관절통, 기침, 콧물',ing:'성인 1회 2캡슐: 이부프로펜 150mg, 덱스트로메토르판 10.68mg, 슈도에페드린 30mg, 메틸에페드린 25mg, 클로르페니라민 2.5mg, 브롬헥신 4mg, 구아이페네신 55.56mg',w:'졸음, 위궤양, 천식, 배뇨장애, 고혈압, MAO 억제제',t:['nsaid','oral','dxm','anti1','pse','me','muc'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:8,shape:'box',c:'#C2478A'},
+  hcold: {k:'combo',n:'화콜씨콜드',s:'복잡한 감기엔 확! 종합감기약 / 몸살, 목감기, 코감기',ing:'1캡슐: 아세트아미노펜 200mg, 덱스트로메토르판 8mg, 슈도에페드린 15mg, 브롬페니라민 2.66mg, 구아이페네신 41.66mg (성인 1회 2캡슐)',w:'졸음, 가래, 배뇨장애, 고혈압, MAO 억제제, 음주',t:['apap','dxm','anti1','pse','low'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:8,shape:'box',c:'#E98A15'},
+  pall:  {k:'combo',n:'팜콜드 종합',s:'종합감기약',ing:'1캡슐: 아세트아미노펜 250mg, 클로페라스틴 8mg, 슈도에페드린 15mg, 클로르페니라민 1.25mg, 브롬헥신 2mg, 구아이페네신 41.66mg (성인 1회 2캡슐)',w:'졸음, 배뇨장애, 고혈압, MAO 억제제, 음주',t:['apap','clope','anti1','pse','low','muc','maoi'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:8,shape:'box',c:'#1F6F8B'},
+  cprof: {k:'combo',n:'콜드프로펜',s:'이부프로펜 종합 감기약 / 발열, 관절통, 기침, 콧물',ing:'1캡슐: 이부프로펜 75mg, 덱스트로메토르판 5.34mg, 슈도에페드린 15mg, 메틸에페드린 12.5mg, 클로르페니라민 1.25mg, 브롬헥신 2mg, 구아이페네신 27.78mg (성인 1회 2캡슐)',w:'졸음, 위궤양, 천식, 배뇨장애, 고혈압, MAO 억제제',t:['nsaid','oral','dxm','anti1','pse','me','muc'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:8,shape:'box',c:'#C2478A'},
   cdnite:{k:'combo',n:'콜대원나이트',s:'밤에 먹는 감기약 / 기침, 코막힘, 오한',ing:'1포: 아세트아미노펜 325mg, 덱스트로메토르판 16mg, 슈도에페드린 30mg, 독시라민 12.5mg',w:'강한 졸음, 배뇨장애, 고혈압, MAO 억제제, 음주',t:['apap','dxm','anti1','pse','low'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:15,shape:'stick',c:'#2B2F6B'},
   champc:{k:'combo',n:'챔프콜드펜시럽',s:'어린이 종합 감기 / 콧물, 기침, 발열',ing:'1포 5mL: 아세트아미노펜 70mg, 티페피딘 5mg, 클로르페니라민 0.625mg, 메틸에페드린 6.25mg, 구아이페네신 20.83mg',w:'한 포가 만 3~6세의 1회량. 만 2세 미만, 졸음, 다른 아세트아미노펜과 중복',t:['apap','anti1','me'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:2,max:12,shape:'stick',c:'#7FB23A'},
   cdkid: {k:'combo',n:'콜대원키즈콜드',s:'어린이 종합감기약 / 발열, 기침, 콧물',ing:'콜대원키즈콜드에스시럽 1포 10mL: 아세트아미노펜 150mg, 덱스트로메토르판 6mg, 클로르페니라민 1mg, 메틸에페드린 10mg, 구아이페네신 32mg',w:'한 포가 만 7~10세의 1회량. 만 2세 미만, 졸음, 다른 아세트아미노펜과 중복',t:['apap','dxm','anti1','me','split'],cover:['fever','ache','throat','runny','allergy','cough','mixed'],min:2,max:12,shape:'stick',c:'#E8739A'},
@@ -292,8 +292,8 @@ const DRUGS = {
   care:  {k:'gargle',n:'케어가글액',s:'입속 살균 / 입속세균 살균효과',ing:'벤제토늄 0.01%',w:'삼키지 않기',e:'목 통증을 줄이는 약이 아님',t:[],cover:['mouth'],min:3,shape:'bottle',c:'#35A7B8'},
   hexa:  {k:'gargle',n:'헥사메딘액0.12%',s:'가글형 구강인후 항균제',ing:'클로르헥시딘 0.12%',w:'삼키지 않기',e:'바이러스에는 효과가 약함',t:[],cover:['mouth'],min:12,shape:'bottle',c:'#8A5FB0'},
   hyang: {k:'gargle',n:'향성파적환과립',s:'쉰목소리, 인후불쾌감',ing:'감초, 길경, 연교, 박하, 대황, 천궁, 가자, 사인, 아선약',w:'임신, 수유 (대황)',t:['dae','gam'],cover:['hoarse'],min:12,shape:'sachet',c:'#C0672F'},
-  echi:  {k:'gargle',n:'에키나포스',s:'유럽에서 온 천연물 유래 감기 증상 치료제',ing:'에키나시아 푸르푸레아 팅크 1,200mg',w:'자가면역질환, 12세 미만',e:'증상을 바로 줄이지는 않음',t:[],cover:['prevent'],min:12,shape:'box',c:'#A8457F'},
-  infla: {k:'gargle',n:'인플라정',s:'염증완화제 / 염증성 부종(부기)의 완화, 수술 및 외상 후 염증완화, 유즙울체(젖고임)',ing:'브로멜라인 40mg, 결정트립신 1mg',w:'',e:'부기를 빼는 보조 약',t:[],cover:['swell'],min:12,shape:'box',c:'#D6A52A'},
+  echi:  {k:'gargle',n:'에키나포스',s:'유럽에서 온 천연물 유래 감기 증상 치료제',ing:'1정: 에키나시아 푸르푸레아 팅크 1,200mg (성인 1회 1정)',w:'자가면역질환, 12세 미만',e:'증상을 바로 줄이지는 않음',t:[],cover:['prevent'],min:12,shape:'box',c:'#A8457F'},
+  infla: {k:'gargle',n:'인플라정',s:'염증완화제 / 염증성 부종(부기)의 완화, 수술 및 외상 후 염증완화, 유즙울체(젖고임)',ing:'1정: 브로멜라인 40mg, 결정트립신 1mg (성인 첫날 1회 2정, 이후 1회 1정)',w:'',e:'부기를 빼는 보조 약',t:[],cover:['swell'],min:12,shape:'box',c:'#D6A52A'},
   // 한약
   gal:   {k:'herb',n:'갈근탕액',s:'종합감기약 / 감기, 두통, 코감기, 몸살(근육통, 어깨결림)',ing:'갈근, 마황, 계지, 작약, 대추, 건강, 감초',w:'고혈압, 배뇨장애, MAO 억제제',t:['maw','gam'],cover:['ache','chill'],min:12,shape:'sachet',c:'#7B5B2E'},
   shin:  {k:'herb',n:'갈근탕가천궁신이',s:'코막힘, 축농증, 만성비염',ing:'갈근탕에 천궁과 신이를 더한 과립',w:'고혈압, 배뇨장애, MAO 억제제, 땀이 많은 사람',t:['maw','gam'],cover:['stuffyMild'],min:12,shape:'sachet',c:'#8E4E7A'},
@@ -323,7 +323,7 @@ const PAIR = [
   [['muco'],['elbo'],['wet','phlegm','sticky']], [['pnose'],['muco','elbo','wash','pess'],['sticky']], [['pnose'],['pall'],['ache']],
   [['sokco'],['pcof'],['ache']], [['apap'],['ezn','taksen'],['fever','ache']], [['strep'],['tyl'],['throat']],
   [['gal'],['pall','pcof','tyl'],['chill']], [['pall'],['muco','elbo'],['phlegm']], [['strep','tantum','chamfu','mucot'],['beta','hexa','mokn','care'],['gargle']],
-  [['otri','otris','otrik'],['wash','pess','noz','koen','visa'],['stuffy','stuffyMild']], [['koone'],['wash','pess','noz'],['stuffy','stuffyMild']], [['kocool'],['alleg','clari'],['allergy']], [['ezn','taksen'],['mucot'],['troche']], [['pnose'],['shin'],['stuffyMild']],
+  [['otri','otris','otrik'],['wash','pess','noz','koen','visa'],['stuffy','stuffyMild']], [['koone'],['wash','pess','noz'],['stuffy','stuffyMild']], [['kocool'],['alleg','clari'],['allergy']], [['ezn','taksen'],['mucot'],['troche']], [['pnose'],['shin'],['stuffyMild']], [['salt'],['dexp'],['baby']],
 ];
 /* 강의록이 견준 연구의 1회 용량(mg). 43, 52, 69, 162, 194쪽 */
 const TRIAL = {'슈도에페드린':60,'이부프로펜':400,'아세트아미노펜':500,'덱스트로메토르판':30,'구아이페네신':200,'브롬헥신':5,'클로르페니라민':4,'트리프롤리딘':2.5};
@@ -362,7 +362,7 @@ const FACTS = {
   pse30:{warn:['apap','low','me'],why:'지금 먹는 코감기약과 성분이 겹치거나 슈도에페드린이 여전히 모자랍니다. 몸살이 없으니 해열진통제도 필요 없습니다.'},
   onCombo:{warn:['apap','anti1',...SYMP],why:'이미 먹고 있는 종합감기약과 성분이 겹칩니다.'},
   onAnti:{warn:['anti1','anti2'],why:'이미 항히스타민제를 먹고 있습니다. 히스타민을 더 막아도 남은 코막힘은 풀리지 않습니다.'},
-  infant:{warn:['wash'],why:'젖먹이는 많은 양의 물로 하는 코 세척을 견디기 어렵습니다. 조금씩 적시는 식염수가 맞습니다.'},
+  infant:{warn:['wash'],why:'제조사가 8세 이상에게 권합니다. 소아는 세척액이 어른보다 귀로 더 쉽게 넘어갈 수 있습니다.'},
   strong:{warn:['heavy'],why:'덱스트로메토르판에 노스카핀까지 넣은 약입니다. 노스카핀을 더했을 때의 효과는 확인되지 않았고 성분만 늘어납니다. 더 센 기침약이라고 볼 근거가 없습니다.'},
   onProf:{warn:['nsaid','benz','apap','anti1','dxm',...SYMP],why:'이미 이부프로펜이 든 종합감기약을 먹고 있습니다. 소염진통제나 감기약 성분이 겹치면 안 되고, 아세트아미노펜은 목 통증 연구의 결과가 엇갈려서 먼저 고르지 않습니다.'},
   kidney:{warn:['nsaid'],why:'신장 기능이 떨어진 어르신에게는 소염진통제를 더하지 않습니다. 목에는 벤지다민 가글이 있습니다.'},
@@ -522,7 +522,7 @@ const PEOPLE = [
      {item:'heatpack',cap:'따뜻한 찜질팩',u:[2],facts:[],need:['ache','stuffyMild','runny'],key:['when','sym'],
       a:{sym:'맑은 콧물에 코가 막히고 머리가 띵해요. 열은 없어요.',when:'그저께 목부터 아프더니 어제부터 이래요.',took:'아직 안 먹었어요.'},
       good:'머리도 코도 가벼워져서 푹 잤답니다.',
-      note:'감기 초반의 얼굴 통증과 두통은 부비동 입구가 막혀서 생깁니다. 통증, 코막힘, 콧물이 함께 있으면 슈도에페드린 60mg이 든 속코가 알맞습니다. 30mg 이하인 페리나나 화콜씨노즈라면 갈근탕을 더해 모자란 양을 일부 채웁니다.',src:'강의록 51, 53, 58, 354쪽. 강의 정리본 감기 2강'}]},
+      note:'감기 초반의 얼굴 통증과 두통은 부비동 입구가 막혀서 생깁니다. 통증, 코막힘, 콧물이 함께 있으면 슈도에페드린 60mg이 든 속코가 알맞습니다. 1회 30mg 이하인 페리나나 화콜씨노즈라면 갈근탕을 더해 모자란 양을 일부 채웁니다.',src:'강의록 51, 53, 58, 354쪽. 강의 정리본 감기 2강'}]},
  {n:'배성호',gs:1,job:'요리사, 44세',look:{skin:'#DFA47F',hair:'short',hc:'#231F20',cloth:'#C9CFCE',wear:'jacket',nose:1},pat:4,
   open:'코가 맥히가 간을 못 본다. 코 뚫는 한약도 하나 더 주이소.',
   a:{sym:'코가 맥힌다. 콧물은 쪼매고 열은 없다.',when:'나흘째다 아이가.',who:'내가 묵지. 마흔넷이다.',cond:'없다. 혈압도 정상이다.',day:'주방 정리하고 걸어서 퇴근한다. 술은 안 마신다.',alg:'없심더.'},
@@ -541,10 +541,10 @@ const PEOPLE = [
       a:{who:'네 살이라예. 어린이집 다녀예.',took:'우리 영감이 쓰던 코약이 있는데 안 뿌맀어예.'},
       good:'코가 뚫려 아침까지 푹 잤답니다. 일주일 안에 끊으라는 말도 잘 지켰습니다.',
       note:'자일로메타졸린 0.1%는 12세 이상용입니다. 2세 이상 12세 미만은 0.05%를 씁니다. 옥시메타졸린은 7세 미만에게 쓰지 않습니다. 어른 약을 나누어 쓰지 않도록 알려 주고, 아이도 일주일 넘게 이어서 뿌리지 않게 합니다.',src:'강의록 65쪽, 허가사항'},
-     {item:'rattle',cap:'딸랑이',u:[3],age:.7,facts:['infant'],need:['stuffyMild'],key:['who'],
+     {item:'rattle',cap:'딸랑이',u:[3],age:.7,facts:['infant'],need:['stuffyMild'],also:['baby'],key:['who'],
       a:{who:'여덟 달 됐어예. 인자 막 기어댕겨예.',took:'아무것도 안 뿌맀어예.'},
-      good:'식염수로 코를 적셔 주니 젖병도 잘 빨고 잠도 잘 잔답니다.',
-      note:'혈관을 조이는 코 스프레이는 어린이용도 만 2세부터입니다. 돌 전 아기에게는 영아부터 쓸 수 있는 식염수 스프레이로 코를 적셔 줍니다. 열이 나거나 잘 먹지 못하면 병원으로 보냅니다.',src:'강의록 65, 73쪽, 허가사항'}]},
+      good:'코를 적셔 주니 젖병도 잘 빨고 잠도 잘 잔답니다.',
+      note:'혈관을 조이는 코 스프레이는 어린이용도 만 2세부터입니다. 돌 전 아기에게는 영아 용량이 있는 식염수 스프레이나 영유아에게 쓸 수 있는 덱스판테놀 스프레이로 코를 적셔 줍니다. 둘 다 쓰면 30분 이상 띄우고 덱스판테놀을 마지막에 뿌립니다. 열이 나거나 잘 먹지 못하면 병원으로 보냅니다.',src:'강의록 58, 65, 73쪽, 강의 정리본, 허가사항, 제품 상자, 제조사 안내'}]},
  {n:'권미라',gs:1,at:[0,4],job:'도서관 사서, 51세',look:{skin:'#F0C9A8',hair:'bob',hc:'#5A3A2C',cloth:'#8A5A44',wear:'scarf',glasses:1},pat:4,
   open:'코가 답답하고 꽉 찬 느낌이라예. 뿌리는 거 주이소.',
   a:{who:'제가 쓸 거라예.',day:'도서관에 있다가 집에 가예. 버스로예.',alg:'없어예.'},
@@ -672,7 +672,7 @@ const PEOPLE = [
   v:[{item:'tangerine',cap:'귤 한 봉지',u:[5],facts:[],need:['mixed'],also:['runny','cough','throat'],key:['sym'],
       a:{sym:'콧물, 기침, 몸살, 목 통증이 다 조금씩 있어요.',when:'이틀째요.'},
       good:'약 하나로 모든 증상이 한결 가벼워졌답니다.',
-      note:'증상이 여러 가지이고 하나하나가 가벼우면 종합감기약 하나로 충분합니다. 강의록은 아세트아미노펜 500mg과 클로페라스틴 16mg이 든 제품을 먼저 권하므로 팜콜드 종합을 먼저 고릅니다. 약을 두세 가지 겹치지 않습니다.',src:'강의록 194, 196쪽'},
+      note:'증상이 여러 가지이고 하나하나가 가벼우면 종합감기약 하나로 충분합니다. 강의록은 1회에 아세트아미노펜 500mg과 클로페라스틴 16mg을 먹는 제품을 먼저 권하므로 팜콜드 종합을 먼저 고릅니다. 약을 두세 가지 겹치지 않습니다.',src:'강의록 194, 196쪽'},
      {item:'patch',cap:'어깨에 붙이던 파스',u:[5],facts:[],need:['mixed','acheBad','phlegm'],also:['runny','cough','ache'],key:['sym'],
       a:{sym:'온몸이 심하게 쑤셔요. 가래도 끈적하고 콧물도 나요.',when:'사흘째요. 가래가 도무지 안 나와요.'},
       good:'몸살이 풀리고 가래도 잘 나와서 이틀 만에 가게 문을 열었답니다.',
@@ -829,7 +829,10 @@ function judge(c, asked, bag, stk, refer){
   const wants = (...s)=>s.some(x=>feel.includes(x));
   const broad = bag.filter(d=>(has(d,'apap','nsaid')&&!sting.includes(d)&&!(d==='pnose'&&wants('sticky'))&&!wants('fever','ache','throat')) || (has(d,'anti1')&&!wants('runny','allergy','cough','dry')&&!c.facts.includes('pse30')) || (has(d,'dxm','clope')&&!wants('cough','dry','wet')) || (has(d,'pse')&&!wants('runny','allergy','sticky','stuffy','stuffyMild')));
   for(const f of uniq(warn.map(w=>w[1]))) say(0,`${names(warn.filter(w=>w[1]===f).map(w=>w[0]))}: ${FACTS[f].why}`);
-  if(young.length) say(0,`${names(young)}: 허가사항에서 만 ${DRUGS[young[0]].min}세부터 쓰는 약입니다.`);
+  for(const d of young.filter(d=>DRUGS[d].y)) say(0,`${DRUGS[d].n}: ${DRUGS[d].y}`);
+  const under = young.filter(d=>!DRUGS[d].y);
+  if(under.length) say(0,`${names(under)}: 허가사항에서 만 ${DRUGS[under[0]].min}세부터 쓰는 약입니다.`);
+  r.wrong = young.length>0 || warn.some(w=>w[1]==='infant');
   if(small.length) say(0,`${names(small)}: 어린이용이라 이 손님에게는 양이 모자랍니다.`);
   if(c.need.includes('runny') && bag.some(d=>has(d,'anti2'))) say(0,`${names(bag.filter(d=>has(d,'anti2')))}: 2세대는 히스타민만 막기 때문에 감기 콧물에는 거의 듣지 않습니다.`);
   if(c.need.includes('wet') && bag.some(d=>DRUGS[d].k==='phlegm'&&has(d,'sh')&&d!=='elbo')) say(0,`${names(bag.filter(d=>DRUGS[d].k==='phlegm'&&has(d,'sh')&&d!=='elbo'))}: 급성 가래 기침에는 효과가 약합니다.`);
@@ -1171,7 +1174,7 @@ function render(){
     const r=S.res[S.i], T={good:'잘 나았습니다',meh:'조금 아쉽습니다',trip:'헛걸음이었습니다',bad:'사고가 났습니다'};
     html=`<section class="env result ${r.kind}">${head}
       <div class="stamps">${[['질문',r.ask],['선택',r.pick],['안내',r.tell]].map(([t,ok],k)=>`<div class="stamp ${ok?'ok':''}" style="animation-delay:${k*.17}s" role="img" aria-label="${t} 도장 ${ok?'받음':'못 받음'}">${t}</div>`).join('')}</div>
-      <h2>${T[r.kind]}</h2><p class="story">${r.story}</p>
+      <h2>${r.wrong?'틀렸습니다':T[r.kind]}</h2><p class="story">${r.story}</p>
       <ul class="fb">${r.notes.map(([ok,t])=>`<li class="${ok?'':'no'}">${t}</li>`).join('')}</ul>
       <div class="memo"><b>약사의 메모</b>${c.note}<small>근거: ${c.src}</small></div>
       ${c.refer||!S.bag.length?'':doses(c)}
@@ -1183,9 +1186,9 @@ function render(){
 const labelText=d=>`<b>${DRUGS[d].n}</b> ${DRUGS[d].ing}${DRUGS[d].w?`<br><b>주의</b> ${DRUGS[d].w}`:''}`;
 // 결과 화면: 먹은 약의 1회 복용량과 연구 용량 (연구 용량은 성인 기준)
 function doses(c){
-  const adult=(c.age??30)>=15, amt=d=>!adult||DRUGS[d].k==='pain'?[]:Object.keys(TRIAL).map(k=>[k,DRUGS[d].ing.match(new RegExp(`(?:^|[ ])${k} ([\\d.]+)mg(?!/)`))?.[1]]).filter(x=>x[1]);
+  const adult=(c.age??30)>=15, per=d=>+(DRUGS[d].ing.match(/성인 1회 (\d)(?:정|캡슐)/)?.[1]??1), amt=d=>!adult||DRUGS[d].k==='pain'?[]:Object.keys(TRIAL).map(k=>[k,DRUGS[d].ing.match(new RegExp(`(?:^|[ ])${k} ([\\d.]+)mg(?!/)`))?.[1]]).filter(x=>x[1]).map(([k,m])=>[k,+(m*per(d)).toFixed(3)]);
   const maw=S.bag.some(d=>['gal','shin'].includes(d))&&S.bag.some(d=>DRUGS[d].t.includes('low'));
-  return `<div class="dose"><b>고른 약 살펴보기</b>${S.bag.map(d=>`<h3>${DRUGS[d].n}</h3><p>쓰임: ${DRUGS[d].cover.map(s=>SYM[s]).join(', ')}${DRUGS[d].e?`<br>참고: ${DRUGS[d].e}`:''}</p><ul>${amt(d).map(([k,m])=>`<li class="${m<TRIAL[k]?'low':''}">${k} <b>${m}mg</b> (연구 용량 ${TRIAL[k]}mg)</li>`).join('')}</ul>`).join('')}${maw&&adult?'<p>마황이 든 한약은 모자란 슈도에페드린을 일부만 채웁니다. 30mg에 더해도 35~46mg쯤입니다.</p>':''}</div>`;
+  return `<div class="dose"><b>고른 약 살펴보기</b>${S.bag.map(d=>`<h3>${DRUGS[d].n}</h3><p>쓰임: ${DRUGS[d].cover.map(s=>SYM[s]).join(', ')}${DRUGS[d].e?`<br>참고: ${DRUGS[d].e}`:''}</p><ul>${amt(d).map(([k,m])=>`<li class="${m<TRIAL[k]?'low':''}">${k} 1회 <b>${m}mg</b> (연구 용량 ${TRIAL[k]}mg)</li>`).join('')}</ul>`).join('')}${maw&&adult?'<p>마황이 든 한약은 모자란 슈도에페드린을 일부만 채웁니다. 30mg에 더해도 35~46mg쯤입니다.</p>':''}</div>`;
 }
 function peek(d){ const l=$('#label'); if(l&&!S.full) l.innerHTML=labelText(d); }
 
