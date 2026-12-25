@@ -358,9 +358,12 @@ const PAIR = [
   [['gal'],['pall','pcof','tyl'],['chill']], [['pall'],['muco','elbo'],['phlegm']], [['strep','tantum','chamfu','mucot'],['beta','hexa','mokn','care'],['gargle']],
   [['otri','otris','otrik'],['wash','pess','noz','koen','visa'],['stuffy','stuffyMild']], [['koone'],['wash','pess','noz'],['stuffy','stuffyMild']], [['kocool'],['alleg','clari'],['allergy']], [['ezn','taksen'],['mucot'],['troche']], [['pnose'],['shin'],['stuffyMild']], [['salt'],['dexp'],['baby']],
   [['shin','acti','conta'],['topdec','wash','pess','noz','koen','visa'],['pse30']], [['kocool'],['wash','pess','noz','koen','visa'],['pse30']],
+  [['low'],['topdec'],['nose60']], [['pse'],['wash','pess'],['nose60']],
 ];
 /* 강의록이 견준 연구의 1회 용량(mg). 43, 52, 69, 162, 194쪽 */
 const TRIAL = {'슈도에페드린':60,'이부프로펜':400,'아세트아미노펜':500,'덱스트로메토르판':30,'구아이페네신':200,'브롬헥신':5,'클로르페니라민':4,'트리프롤리딘':2.5};
+// 성인 1회 복용량에 든 성분의 양(mg)
+const mgOf = (d,k)=>{ const g=DRUGS[d].ing, m=g.match(new RegExp(`(?:^|[ ])${k} ([\\d.]+)mg(?!/)`)); return m ? +(m[1]*(g.match(/성인 1회 (?:\d~)?(\d)(?:정|캡슐)/)?.[1]??1)).toFixed(3) : 0; };
 const STK = {
   drowsy:'졸음 주의! 운전 금지', alcohol:'술과 함께 먹지 않기', dup:'다른 감기약과 겹쳐 먹지 않기',
   spray:'일주일 넘게 뿌리지 않기', meal:'식사하고 나서 먹기', water:'주스 말고 물과 먹기',
@@ -505,10 +508,10 @@ const PEOPLE = [
  {n:'서은경',job:'초등학교 교사, 46세',look:{skin:'#F1C6A2',hair:'bun',hc:'#3A2A26',cloth:'#7D5A8C',wear:'cardi',glasses:1,nose:1},pat:4,
   open:'콧물이 계속 나요. 코감기약 하나 주세요.',
   a:{who:'제가요. 임신은 아니에요.',cond:'없어요. 건강한 편이에요.',day:'지하철로 집에 가서 쉴 거예요. 술도 안 마셔요.',alg:'없어요.'},
-  v:[{item:'tissue',cap:'새로 뜯은 휴지',u:[2],facts:[],also:['chill','sting'],need:['runny','cough','ache'],key:['sym','when'],
+  v:[{item:'tissue',cap:'새로 뜯은 휴지',u:[2],facts:[],also:['chill','sting','dose'],need:['runny','cough','ache'],key:['sym','when'],
       a:{sym:'물 같은 콧물에 마른기침, 몸도 으슬으슬해요.',when:'어제 목이 칼칼하더니 오늘부터 콧물이 나요.',took:'아직 안 먹었어요.'},
       good:'제일 심한 이틀을 잘 넘기고 웃으며 출근했답니다.',
-      note:'초반의 맑은 콧물에는 졸리더라도 1세대 항히스타민이 맞습니다. 효과는 첫 1~2일에 나타나고 크지는 않습니다. 기침까지 줄인다는 근거는 약해서, 기침이 불편하면 프리비투스를 더할 수 있습니다.\n몸살에는 해열진통제를 함께 씁니다.',src:'강의록 16, 44, 349, 356쪽'},
+      note:'초반의 맑은 콧물에는 졸리더라도 1세대 항히스타민이 맞습니다. 효과는 첫 1~2일에 나타나고 크지는 않습니다. 기침까지 줄인다는 근거는 약해서, 기침이 불편하면 프리비투스를 더할 수 있습니다.\n졸음이 걱정되면 소청룡탕을 대신 쓸 수 있습니다. 맑은 콧물과 기침에 으슬으슬한 오한이 있는 감기에 맞습니다. 다만 콧물만 따로 본 연구는 없습니다.\n몸살에는 아세트아미노펜 500mg, 이부프로펜 400mg, 덱시부프로펜 300mg 중 하나가 필요합니다.\n목이 칼칼하면 암브록솔 트로키를 더할 수 있습니다. 먹는 소염진통제를 이미 고른 손님에게도 쓸 수 있습니다. 목 통증을 줄이는 효과는 작고, 최근 연구에서는 위약과 차이가 없었습니다.',src:'강의록 15, 16, 44, 67, 68, 69, 109, 162, 199, 201, 204, 246, 247, 349, 356쪽'},
      {item:'coldbox',cap:'거의 다 먹은 코감기약',u:[3],facts:['late'],need:['sticky','stuffyMild'],key:['sym','when','took'],
       a:{sym:'누렇고 끈적해요. 목 뒤로 넘어가고요. 열은 없어요.',when:'닷새째요. 처음엔 물 같았는데 끈적해졌어요.',took:'코감기약을 닷새 먹었는데 더 답답해요.'},
       good:'코가 묽어져 시원하게 풀리고, 목 뒤로 넘어가는 것도 줄었답니다.',
@@ -553,10 +556,10 @@ const PEOPLE = [
       a:{sym:'누런 콧물이 확 늘고 윗니가 아파요. 열도 다시 나요.',when:'열흘 됐어요. 거의 나았다가 그제부터 심해졌어요.',took:'지난주에 코감기약을 먹었어요.'},
       good:'이비인후과에서 세균성 부비동염 진단을 받고 치료를 시작했습니다. 윗니도 더는 아프지 않답니다.',late:'코감기약으로 일주일을 더 버텼습니다. 눈 주위까지 부어올라 입원 치료를 받았습니다.',
       note:'감기가 좋아지다가 다시 나빠지거나 10일이 넘도록 낫지 않으면 세균성 부비동염을 의심합니다. 윗니 통증도 중요한 단서입니다.\n감기 초반의 얼굴 통증만으로는 의심하지 않으므로 순서를 물어야 합니다.',src:'강의록 81, 82쪽'},
-     {item:'heatpack',cap:'따뜻한 찜질팩',u:[2],facts:[],need:['ache','stuffyMild','runny'],key:['when','sym'],
+     {item:'heatpack',cap:'따뜻한 찜질팩',u:[2],facts:[],need:['ache','stuffyMild','runny'],also:['nose60'],key:['when','sym'],
       a:{sym:'맑은 콧물에 코가 막히고 머리가 띵해요. 열은 없어요.',when:'그저께 목부터 아프더니 어제부터 이래요.',took:'아직 안 먹었어요.'},
       good:'머리도 코도 가벼워져서 푹 잤답니다.',
-      note:'감기 초반의 얼굴 통증과 두통은 부비동 입구가 막혀서 생깁니다.\n통증, 코막힘, 콧물이 함께 있으면 슈도에페드린 60mg이 든 속코가 알맞습니다.\n1회 30mg 이하인 페리나나 화콜씨노즈라면 갈근탕을 더해 모자란 양을 일부 채웁니다.',src:'강의록 51, 53, 58, 354쪽. 강의 정리본 감기 2강'}]},
+      note:'통증에는 아세트아미노펜 500mg이나 이부프로펜 400mg, 코막힘에는 슈도에페드린 60mg, 감기 초반의 맑은 콧물에는 1세대 항히스타민제가 필요합니다. 속코정에는 세 가지가 모두 들어 있습니다.\n슈도에페드린이 1회 30mg 이하인 제품은 마황이 든 한약이나 비충혈제거 스프레이로 보충합니다.\n코 세척은 더해도 되고 빼도 됩니다.',src:'강의록 52, 53, 60, 67, 68, 69, 78, 95, 162, 354쪽. 강의 정리본 감기 2강, 3강'}]},
  {n:'배성호',gs:1,job:'요리사, 44세',look:{skin:'#DFA47F',hair:'short',hc:'#231F20',cloth:'#C9CFCE',wear:'jacket',nose:1},pat:4,
   open:'코가 맥히가 간을 못 본다. 코 뚫는 한약도 하나 더 주이소.',
   a:{sym:'코가 맥힌다. 콧물은 쪼매고 열은 없다.',when:'나흘째다 아이가.',who:'내가 묵지. 마흔넷이다.',cond:'없다. 혈압도 정상이다.',day:'주방 정리하고 걸어서 퇴근한다. 술은 안 마신다.',alg:'없심더.'},
@@ -863,7 +866,16 @@ function judge(c, asked, bag, stk, refer){
     return r;
   }
   // 심한 몸살은 아세트아미노펜과 제 용량의 소염진통제를 함께 써야 덜어진다. PSE 1회 30mg 이하 제품은 갈근탕을 더하면 코막힘에도 쓴다
-  const covers = (b,only) => c.need.filter(s=>s==='acheBad' ? b.some(d=>has(d,'apap'))&&b.some(d=>['ezn','taksen'].includes(d)) : b.some(d=>DRUGS[d].cover.includes(s)) || (!only&&s==='stuffyMild'&&b.includes('gal')&&b.some(d=>has(d,'low'))));
+  // 감기 초반의 통증, 코막힘, 맑은 콧물(nose60)은 약의 쓰임이 아니라 성분과 1회 용량으로 본다
+  const nose60 = feel.includes('nose60'), PAIN = {'아세트아미노펜':500,'이부프로펜':400,'덱시부프로펜':300};
+  const dosed = {
+    ache:b=>b.filter(d=>Object.keys(PAIN).some(k=>mgOf(d,k)>=PAIN[k])),
+    stuffyMild:b=>b.filter(d=>has(d,'topdec') || mgOf(d,'슈도에페드린')>=60 || (has(d,'pse')&&b.some(x=>has(x,'maw'))) || (has(d,'maw')&&b.some(x=>has(x,'pse')))),
+    runny:b=>b.filter(d=>has(d,'anti1')),
+  };
+  // 표지가 dose인 손님은 통증과 종합감기약만 1회 용량으로 본다
+  const byDose = nose60 ? dosed : feel.includes('dose') ? {ache:dosed.ache, mixed:b=>b.filter(d=>DRUGS[d].cover.includes('mixed')&&mgOf(d,'아세트아미노펜')>=500)} : {};
+  const covers = (b,only) => c.need.filter(s=>byDose[s] ? byDose[s](b).length : s==='acheBad' ? b.some(d=>has(d,'apap'))&&b.some(d=>['ezn','taksen'].includes(d)) : b.some(d=>DRUGS[d].cover.includes(s)) || (!only&&s==='stuffyMild'&&b.includes('gal')&&b.some(d=>has(d,'low'))));
   const miss = c.need.filter(s=>!covers(bag).includes(s));
   // 목이 가장 아프면 목에 쓸 약 하나가 중심이고, 함께 있는 증상의 약은 더해도 된다. 타이레놀이나 복합감기약만으로는 목에 약하다
   const sore = feel.includes('sore'), eases = d=>DRUGS[d].cover.some(s=>(c.also||[]).includes(s)), forThroat = d=>DRUGS[d].cover.includes('throat');
@@ -892,10 +904,25 @@ function judge(c, asked, bag, stk, refer){
   if(small.length) say(0,`${names(small)}: 어린이용이라 이 손님에게는 양이 모자랍니다.`);
   if(c.need.includes('runny') && bag.some(d=>has(d,'anti2'))) say(0,`${names(bag.filter(d=>has(d,'anti2')))}: 2세대는 히스타민만 막기 때문에 감기 콧물에는 거의 듣지 않습니다.`);
   if(c.need.includes('wet') && bag.some(d=>DRUGS[d].k==='phlegm'&&has(d,'sh')&&d!=='elbo')) say(0,`${names(bag.filter(d=>DRUGS[d].k==='phlegm'&&has(d,'sh')&&d!=='elbo'))}: 급성 가래 기침에는 효과가 약합니다.`);
-  if(miss.length) say(0,`덜어 주지 못한 증상: ${miss.map(s=>SYM[s]).join(', ')}`);
+  const part = {
+    ache:['통증',Object.keys(PAIN),'아세트아미노펜은 1회 500mg, 이부프로펜은 1회 400mg이 있어야 합니다. (강의록 67, 68, 69, 162쪽)'],
+    stuffyMild:['코막힘',['슈도에페드린'],`슈도에페드린 1회 60mg이나 비충혈제거 스프레이를 쓰고, 30mg 이하인 제품은 마황이 든 한약이나 스프레이로 보충합니다.${bag.some(d=>has(d,'wash','salt'))?' 코 세척이나 식염수로 대신하지 않습니다.':''} (강의록 52, 53, 95쪽)`],
+    runny:['맑은 콧물',[],'감기 초반의 맑은 콧물에는 1세대 항히스타민제를 씁니다. (강의록 95쪽)'],
+    mixed:['종합감기약',Object.keys(PAIN),'아세트아미노펜이 1회 500mg 든 종합감기약을 고릅니다. (강의록 68, 69, 196쪽)'],
+  };
+  for(const s of c.need.filter(s=>byDose[s])){
+    const [name,ks,why]=part[s], ok=byDose[s](bag), few=bag.filter(d=>s!=='mixed'||DRUGS[d].cover.includes(s)).flatMap(d=>ks.filter(k=>mgOf(d,k)).map(k=>`${DRUGS[d].n}의 ${k} 1회 ${mgOf(d,k)}mg`));
+    say(ok.length?1:0, ok.length?`${name}: 충족 (${names(ok)})`:`${name}: ${few.length?`용량 부족 (${few.join(', ')})`:'필요한 성분이 빠짐'}. ${why}`);
+  }
+  const left = miss.filter(s=>!byDose[s]);
+  if(left.length) say(0,`덜어 주지 못한 증상: ${left.map(s=>SYM[s]).join(', ')}`);
   for(const [t,why] of [['nsaid',`이부프로펜이 1회 ${age<15?75:150}mg뿐입니다. 목 통증을 줄인 연구는 400mg을 썼습니다.`],['apap','아세트아미노펜이 목 통증을 위약보다 더 줄였는지는 연구마다 엇갈리고, 이부프로펜 400mg보다는 약했습니다. 목에 쓰는 약을 먼저 고르고 모자랄 때 더합니다.']]){
     const b=weak.filter(d=>has(d,t)); if(b.length) say(0,`${names(b)}: 가장 아픈 목에는 약합니다. ${why}`);
   }
+  // 이부프로펜과 덱시부프로펜을 함께 고르면 틀린 답으로 본다
+  if(bag.includes('taksen') && bag.some(d=>/(^|[ ])이부프로펜/.test(DRUGS[d].ing))){ r.wrong=true; say(0,'이부프로펜과 덱시부프로펜은 함께 쓰지 않습니다. 소염진통제는 하나만 고릅니다.'); }
+  if(bag.includes('strep') && bag.some(d=>d!=='strep'&&has(d,'nsaid'))){ r.wrong=true; say(0,'플루르비프로펜 트로키는 먹는 소염진통제와 함께 쓰지 않습니다. 진통이 더 필요하면 아세트아미노펜을 더합니다. (강의록 201쪽)'); }
+  if(clash.includes('아세트아미노펜')) say(0,'아세트아미노펜은 한 제품에만 들어 있게 고릅니다. 여러 제품에 들어 있으면 환자가 모르고 하루 최대량 4,000mg을 넘길 수 있습니다.');
   if(clash.length) say(0,`여러 약에 겹친 계열: ${clash.join(', ')}`);
   else if(extra.length && !miss.length && !warn.length) say(0,`${covers(bag.filter(d=>!extra.includes(d))).length<c.need.length?'같은 증상에 쓰는 약이 겹쳤습니다. 하나면 됩니다':'없어도 되는 약이 있습니다'}: ${extra.map(d=>DRUGS[d].n).join(', ')}`);
   else if(broad.length && !warn.length) say(0,`${names(broad)}: 이 손님에게 필요 없는 성분까지 먹게 됩니다.`);
@@ -1294,7 +1321,7 @@ const labelText=d=>{
 const memo=c=>c.note.split('\n').map(t=>`<p>${t}</p>`).join('');
 // 결과 화면: 먹은 약의 1회 복용량과 연구 용량 (연구 용량은 성인 기준)
 function doses(c){
-  const adult=(c.age??30)>=15, per=d=>+(DRUGS[d].ing.match(/성인 1회 (\d)(?:정|캡슐)/)?.[1]??1), amt=d=>!adult||DRUGS[d].k==='pain'?[]:Object.keys(TRIAL).map(k=>[k,DRUGS[d].ing.match(new RegExp(`(?:^|[ ])${k} ([\\d.]+)mg(?!/)`))?.[1]]).filter(x=>x[1]).map(([k,m])=>[k,+(m*per(d)).toFixed(3)]);
+  const adult=(c.age??30)>=15, amt=d=>!adult||DRUGS[d].k==='pain'?[]:Object.keys(TRIAL).map(k=>[k,mgOf(d,k)]).filter(x=>x[1]);
   const maw=S.bag.some(d=>['gal','shin'].includes(d))&&S.bag.some(d=>DRUGS[d].t.includes('low'));
   return `<div class="dose"><b>고른 약 살펴보기</b>${S.bag.map(d=>`<h3>${HEALTH[d]?`<a href="https://www.health.kr/drug/${HEALTH[d]}" target="_blank" rel="noopener" title="약학정보원에서 보기 (새 창)">${DRUGS[d].n}</a>`:DRUGS[d].n}</h3><p>쓰임: ${DRUGS[d].cover.map(s=>SYM[s]).join(', ')}${DRUGS[d].e?`<br>참고: ${DRUGS[d].e}`:''}</p><ul>${amt(d).map(([k,m])=>`<li class="${m<TRIAL[k]?'low':''}">${k} 1회 <b>${m}mg</b> (연구 용량 ${TRIAL[k]}mg)</li>`).join('')}</ul>`).join('')}${maw&&adult?'<p>마황이 든 한약은 모자란 슈도에페드린을 일부만 채웁니다. 30mg에 더해도 35~46mg쯤입니다.</p>':''}</div>`;
 }
