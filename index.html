@@ -137,7 +137,7 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 .fb li::before{content:"";position:absolute;left:3px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--green)}
 .fb li.no::before{background:none;border:3px solid #B32A17}
 .memo{background:#E4F1EC;border-radius:8px;padding:11px 14px;font-size:15px;margin-bottom:14px}
-.dose{font-size:14px;margin-bottom:14px;padding:0 14px}.dose>b{display:block;color:var(--green)}.dose h3{font-size:15px;margin:6px 0 0}.dose ul{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:0 12px}.dose .low b{color:#B32A17}.dose p{margin:0}
+.dose{font-size:14px;margin-bottom:14px;padding:0 14px}.dose>b{display:block;color:var(--green)}.dose h3{font-size:15px;margin:6px 0 0}.dose h3 a{color:var(--green);text-decoration:none}.dose ul{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:0 12px}.dose .low b{color:#B32A17}.dose p{margin:0}
 .memo b{display:block;color:var(--green);font-size:14px}.memo small{display:block;margin-top:5px;font-size:13px;color:var(--ink2)}
 .result .btn{margin-top:auto;flex:0 0 auto;position:sticky;bottom:0;box-shadow:0 0 0 10px var(--paper)}
 
@@ -316,6 +316,22 @@ const DRUGS = {
   eun:   {k:'herb',n:'은교산',s:'편도염, 인후염, 기관지염, 기타염증',ing:'금은화, 연교, 길경, 박하, 우방자, 두시, 형개, 담죽엽, 영양각, 감초',w:'',e:'목 통증만 따로 본 연구는 없음',t:['gam'],cover:['heat'],min:7,shape:'sachet',c:'#D08B2C'},
   soho:  {k:'herb',n:'소시호탕과립',s:'감기증상, 식욕감퇴, 위장허약',ing:'시호, 반하, 황금, 인삼, 대추, 생강, 감초',w:'한약을 먹고 간이 나빠진 적이 있으면 상담 (황금)',t:['gam'],cover:['bitter'],min:12,shape:'sachet',c:'#6E8B3D'},
   bojung:{k:'herb',n:'보중익기탕과립',s:'식욕부진, 피로, 권태',ing:'황기, 인삼, 백출, 당귀, 진피, 시호, 승마, 감초, 대추, 생강',w:'',e:'급성 증상이 남아 있으면 먼저 그 증상을 확인',t:['gam'],cover:['weak'],min:12,shape:'sachet',c:'#B07A3C'},
+};
+// 약학정보원 약 페이지 번호 (https://www.health.kr/drug/번호). 코 세척기는 약이 아니라서 없다
+const HEALTH = {
+  tyl:'2021082400002',ezn:'A11APPPPP2807',taksen:'2020030400008',champ:'2012091000002',ktyl:'2022020400007',kbru:'A11A0500A0154',
+  acti:'A11A0500A0068',peri:'A11A1270A0036',conta:'2025080700007',hnose:'2016012700013',sokco:'A11AOOOOO4161',cpnose:'2025111700004',
+  green:'2024071800002',pnose:'2026062900002',otri:'A11ALLLLL0153',otris:'2019052200054',otrik:'A11AOOOOO2696',pess:'2009091800101',
+  noz:'2026012900005',koen:'2012030700009',koone:'2021022300014',visa:'2012030200007',alleg:'A11ABBBBB1393',zyr:'A11ABBBBB2527',
+  clari:'2009091800015',kocool:'2015072900002',privi:'2026092900008',pcof:'2026061200002',kopu:'A11A0450A0177',koput:'A11AHHHHH0240',
+  cdcof:'2021061700005',cpcof:'2025111800005',giga:'A11AKP07L0069',basc:'2019072300058',sino:'A11AOOOOO9466',muco:'2015060300171',
+  elbo:'2019073000026',hede:'2023051700004',huru:'A11ACCCCC0208',lina:'A11A3060A0189',girex:'2012040200010',pensak:'2019040500086',
+  cdcold:'2021070200002',pans:'A11A0570A0353',panp:'A11AKP08F0397',hcold:'2016020400015',pall:'2026061200004',cprof:'2025111800004',
+  cdnite:'2023100400003',champc:'2023111600008',cdkid:'2025070400003',strep:'2009092800048',chamfu:'2021102900001',mucot:'2012072600003',
+  mokn:'2015011500012',beta:'2014042400002',kolkol:'2020101500001',minol:'2011110900003',tantum:'A11A0610A0166',care:'A11A2140A0279',
+  hexa:'2017121200005',hyang:'A11AKP08G1351',echi:'2009101300005',infla:'A11APPPPP2397',gal:'A11AKP08G1151',shin:'A11A0090A0165',
+  sc:'2015021700037',maek:'A11AJJJJJ0598',cheong:'A11A0090A0181',hyeong:'A11A1830A0012',eun:'A11AKP08G1443',soho:'A11A0090A0030',
+  bojung:'A11A0410B0139'
 };
 const SYM = {fever:'열',ache:'몸살과 두통',throat:'목 통증',hoarse:'쉰 목소리',runny:'감기 초반의 맑은 콧물',allergy:'알레르기 콧물과 재채기',stuffy:'심한 코막힘',stuffyMild:'코막힘',dryNose:'코 건조',sinusC:'만성 축농증',cough:'기침',dry:'오래 남은 마른기침',wet:'급성 가래 기침',phlegm:'가래',sticky:'끈적한 콧물',mouth:'입안 소독',prevent:'감기 예방',swell:'염증으로 생긴 부기',
   mixed:'한꺼번에 온 여러 감기 증상',acheBad:'심한 몸살(아세트아미노펜과 소염진통제를 함께)',throatBad:'심한 목 통증',chill:'오한과 목덜미 결림',parched:'바싹 마른 입과 목',thick:'오래가고 끈끈한 가래',heatNose:'열이 많은 사람의 오래된 콧물',heat:'열감과 갈증이 있는 목 통증',bitter:'입안의 쓴맛과 메스꺼움',weak:'감기 뒤에 떨어진 기력과 식욕'};
@@ -1265,7 +1281,7 @@ const labelText=d=>`<b>${DRUGS[d].n}</b> ${DRUGS[d].ing}${DRUGS[d].w?`<br><b>주
 function doses(c){
   const adult=(c.age??30)>=15, per=d=>+(DRUGS[d].ing.match(/성인 1회 (\d)(?:정|캡슐)/)?.[1]??1), amt=d=>!adult||DRUGS[d].k==='pain'?[]:Object.keys(TRIAL).map(k=>[k,DRUGS[d].ing.match(new RegExp(`(?:^|[ ])${k} ([\\d.]+)mg(?!/)`))?.[1]]).filter(x=>x[1]).map(([k,m])=>[k,+(m*per(d)).toFixed(3)]);
   const maw=S.bag.some(d=>['gal','shin'].includes(d))&&S.bag.some(d=>DRUGS[d].t.includes('low'));
-  return `<div class="dose"><b>고른 약 살펴보기</b>${S.bag.map(d=>`<h3>${DRUGS[d].n}</h3><p>쓰임: ${DRUGS[d].cover.map(s=>SYM[s]).join(', ')}${DRUGS[d].e?`<br>참고: ${DRUGS[d].e}`:''}</p><ul>${amt(d).map(([k,m])=>`<li class="${m<TRIAL[k]?'low':''}">${k} 1회 <b>${m}mg</b> (연구 용량 ${TRIAL[k]}mg)</li>`).join('')}</ul>`).join('')}${maw&&adult?'<p>마황이 든 한약은 모자란 슈도에페드린을 일부만 채웁니다. 30mg에 더해도 35~46mg쯤입니다.</p>':''}</div>`;
+  return `<div class="dose"><b>고른 약 살펴보기</b>${S.bag.map(d=>`<h3>${HEALTH[d]?`<a href="https://www.health.kr/drug/${HEALTH[d]}" target="_blank" rel="noopener" title="약학정보원에서 보기 (새 창)">${DRUGS[d].n}</a>`:DRUGS[d].n}</h3><p>쓰임: ${DRUGS[d].cover.map(s=>SYM[s]).join(', ')}${DRUGS[d].e?`<br>참고: ${DRUGS[d].e}`:''}</p><ul>${amt(d).map(([k,m])=>`<li class="${m<TRIAL[k]?'low':''}">${k} 1회 <b>${m}mg</b> (연구 용량 ${TRIAL[k]}mg)</li>`).join('')}</ul>`).join('')}${maw&&adult?'<p>마황이 든 한약은 모자란 슈도에페드린을 일부만 채웁니다. 30mg에 더해도 35~46mg쯤입니다.</p>':''}</div>`;
 }
 function peek(d){ const l=$('#label'); if(l&&!S.full) l.innerHTML=labelText(d); }
 
