@@ -126,7 +126,8 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 
 /* 결과 */
 .result{flex:1;display:flex;flex-direction:column;overflow:auto;padding:34px 24px 18px;margin:0}
-.stamps{display:flex;gap:18px;margin:16px 0 12px}
+.stamps{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 12px}
+.picked{flex:1 1 200px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
 .stamp{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:400 23px PhSign,"Malgun Gothic";border:3px dashed #A9C6BE;color:#6B857F}
 .stamp.ok{border:5px double var(--sign);color:var(--sign);transform:rotate(-9deg);animation:thunk .32s backwards cubic-bezier(.3,0,.2,1)}
 .stamp.ok:nth-child(2){transform:rotate(6deg)}
@@ -185,7 +186,7 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 @media (min-width:901px) and (max-height:760px){
   .ask{min-height:78px;padding:7px 10px}.drug{min-height:0}.shelf{padding:9px 11px;gap:6px}.shelf h2{font-size:18px}.drugs{gap:6px}.env{padding:22px 14px 10px;margin-top:0}.result{padding:26px 22px 12px}.stamps{margin:10px 0 8px}.stamp{width:68px;height:68px;font-size:19px}.story{margin-bottom:8px}.fb,.memo{margin-bottom:9px}.envlist{min-height:48px}#label{min-height:88px}
 }
-@media (min-width:901px) and (max-height:640px){#scene{min-height:200px}.ask{min-height:70px;font-size:14px}.ask.done{font-size:13px}.pic{padding-top:4px}.pic svg{min-height:0}.nm{padding-bottom:3px;line-height:1.1}.say{line-height:1.12;gap:1px;padding-block:3px}.say b{line-height:1.1}.btn{min-height:42px;padding:7px 16px}.cats{gap:2px}.cat{min-height:0}.stks{gap:8px;padding:4px 8px}.stk{min-height:0;padding:9px 12px;font-size:19px}.result h2{font-size:23px;margin-bottom:3px}.fb,.memo{font-size:14px;gap:4px}.stamp{width:56px;height:56px;font-size:16px}}
+@media (min-width:901px) and (max-height:640px){#scene{min-height:200px}.ask{min-height:70px;font-size:14px}.ask.done{font-size:13px}.pic{padding-top:4px}.pic svg{min-height:0}.nm{padding-bottom:3px;line-height:1.1}.say{line-height:1.12;gap:1px;padding-block:3px}.say b{line-height:1.1}.btn{min-height:42px;padding:7px 16px}.cats{gap:2px}.cat{min-height:0}.stks{gap:8px;padding:4px 8px}.stk{min-height:0;padding:9px 12px;font-size:19px}.result h2{font-size:23px;margin-bottom:3px}.fb,.memo{font-size:14px;gap:4px}.stamp{width:56px;height:56px;font-size:16px}.picked .mini{padding:3px 9px;font-size:13.5px}}
 /* 넓은 PC 창: 성분 설명을 약장 제목 옆에 놓고, 약 카드는 칸마다 같은 3열 3줄 */
 @media (min-width:1180.01px){
   .drug{min-height:0}.shelf:has(.cab){display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr);column-gap:14px}.shelf:has(.cab) h2{align-self:center}
@@ -1233,7 +1234,7 @@ function toggleStk(s){
 }
 function finish(refer){
   const {p,c}=cur(), r=judge(c,S.asked,refer?[]:S.bag,S.stk,refer);
-  r.n=[r.ask,r.pick,r.tell].filter(Boolean).length; S.res.push(r); S.step='done';
+  r.n=[r.ask,r.pick,r.tell].filter(Boolean).length; S.res.push(r); S.step='done'; if(refer) S.stk=[];
   const o=store.get(), {p:pi,v}=S.day[S.i]; o.seen=uniq([...(o.seen||[]),pi+''+v]);
   o.wrong=(o.wrong||[]).filter(x=>x.p!==pi||x.v!==v); if(!r.pick) o.wrong.unshift({p:pi,v,bag:refer?[]:S.bag,refer}); store.set(o);
   face({good:'happy',bad:'bad',meh:'annoyed',trip:'annoyed'}[r.kind]);
@@ -1271,7 +1272,7 @@ function render(){
   }else{
     const r=S.res[S.i], T={good:'잘 나았습니다',meh:'조금 아쉽습니다',trip:'헛걸음이었습니다',bad:'사고가 났습니다'};
     html=`<section class="env result ${r.kind}">${head}
-      <div class="stamps">${[['질문',r.ask],['선택',r.pick],['안내',r.tell]].map(([t,ok],k)=>`<div class="stamp ${ok?'ok':''}" style="animation-delay:${k*.17}s" role="img" aria-label="${t} 도장 ${ok?'받음':'못 받음'}">${t}</div>`).join('')}</div>
+      <div class="stamps">${[['질문',r.ask],['선택',r.pick],['안내',r.tell]].map(([t,ok],k)=>`<div class="stamp ${ok?'ok':''}" style="animation-delay:${k*.17}s" role="img" aria-label="${t} 도장 ${ok?'받음':'못 받음'}">${t}</div>`).join('')}${S.stk.length?`<div class="picked" role="group" aria-label="고른 스티커">${S.stk.map(s=>`<span class="mini s-${s}">${STK[s]}</span>`).join('')}</div>`:''}</div>
       <h2>${r.wrong?'틀렸습니다':T[r.kind]}</h2><p class="story">${r.story}</p>
       <ul class="fb">${r.notes.map(([ok,t])=>`<li class="${ok?'':'no'}">${t}</li>`).join('')}</ul>
       <div class="memo"><b>약사의 메모</b>${c.note}<small>근거: ${c.src}</small></div>
