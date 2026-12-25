@@ -76,7 +76,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
 .shelf h2{color:#fff;font-size:20px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .shelf h2 span{font:400 14px PhBody,"Malgun Gothic",sans-serif;color:#D5EEE5}
 .drugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;min-height:0}
-/* 약 카드: 왼쪽 위 그림, 왼쪽 아래 이름, 오른쪽 절반은 포장 색(--pk) 바탕의 포장 문구. 글자 크기(--fs)는 fit()이 카드 크기에 맞춘다 */
+/* 약 카드: 왼쪽 위 그림, 왼쪽 아래 이름, 오른쪽 절반은 포장 색(--pk) 바탕의 포장 문구. 글자 크기(--fs)는 fit()이 모든 칸에 같게 정한다 */
 .drug{background:var(--glass);border-radius:8px;padding:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr);overflow:hidden;text-align:center;font-size:calc(var(--fs,12px)*1.12);font-weight:800;line-height:1.15;letter-spacing:-.02em;border-bottom:4px solid #9CC4B8;min-height:84px}
 .pic{min-height:0;display:grid;place-items:center;padding:7px 6px 2px}
 .pic svg{width:100%;height:100%;min-height:30px;max-height:calc(var(--fs,12px)*5.2);transition:transform .15s}
@@ -174,16 +174,21 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 .book .foot{display:flex;gap:20px;align-items:center;margin-top:16px;justify-content:space-between;font-size:14px;color:var(--ink2)}
 .sr{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-@media (min-width:901px){#app{height:100vh}.drugs:not(:has(>:nth-child(7))){grid-template-rows:repeat(2,minmax(0,1fr))}}
+@media (min-width:901px){#app{height:100vh}}
 @media (min-width:1500px) and (min-height:850px){#app{zoom:1.25;height:80vh}}
 @media (orientation:portrait){#cover:has(.intro){padding-top:19vw}#cover .street{height:60%;overflow:visible}}
 @media (min-width:901px){#units{position:relative}.unit.all{position:absolute;right:0;bottom:calc(100% + 6px);display:flex;gap:10px;padding:4px 12px}}
 /* 좁은 PC 창: 약 카드를 2열로 놓고 넘치면 약장 안에서 스크롤 */
-@media (min-width:901px) and (max-width:1180px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drugs.drugs{grid-template:none/repeat(2,minmax(0,1fr));grid-auto-rows:minmax(max-content,1fr);overflow-y:auto;padding:3px;scrollbar-width:thin;scrollbar-color:#ffffff90 transparent}.drugs .drug{min-height:84px}}
+@media (min-width:901px) and (max-width:1180px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drugs.drugs{grid-template:none/repeat(2,minmax(0,1fr));grid-auto-rows:minmax(max-content,1fr);overflow-y:auto;scrollbar-gutter:stable;padding:3px;scrollbar-width:thin;scrollbar-color:#ffffff90 transparent}.drugs .drug{min-height:84px}}
 @media (min-width:901px) and (max-height:760px){
   .ask{min-height:78px;padding:7px 10px}.drug{min-height:0}.shelf{padding:9px 11px;gap:6px}.shelf h2{font-size:18px}.drugs{gap:6px}.env{padding:22px 14px 10px;margin-top:0}.result{padding:26px 22px 12px}.stamps{margin:10px 0 8px}.stamp{width:68px;height:68px;font-size:19px}.story{margin-bottom:8px}.fb,.memo{margin-bottom:9px}.envlist{min-height:48px}#label{min-height:88px;padding:6px 12px;font-size:13px}
 }
 @media (min-width:901px) and (max-height:640px){#scene{min-height:200px}.ask{min-height:70px;font-size:14px}.ask.done{font-size:13px}.pic{padding-top:4px}.pic svg{min-height:0}.nm{padding-bottom:3px;line-height:1.1}.say{line-height:1.12;gap:1px;padding-block:3px}.say b{line-height:1.1}.btn{min-height:42px;padding:7px 16px}.cats{gap:2px}.cat{min-height:0}.stks{gap:8px;padding:4px 8px}.stk{min-height:0;padding:9px 12px;font-size:19px}.result h2{font-size:23px;margin-bottom:3px}.fb,.memo{font-size:14px;gap:4px}.stamp{width:56px;height:56px;font-size:16px}}
+/* 넓은 PC 창: 성분 설명을 약장 제목 옆에 놓고, 약 카드는 칸마다 같은 3열 3줄 */
+@media (min-width:1180.01px){
+  .drug{min-height:0}.shelf:has(.cab){display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr);column-gap:14px}.shelf:has(.cab) h2{align-self:center}
+  .cab{grid-area:2/1/3/3}#label{grid-area:1/2;min-height:0;padding:6px 10px;letter-spacing:-.03em}
+}
 @media (max-width:900px){
   main{grid-template-columns:minmax(0,1fr);padding:0 10px 14px}
   #scene{flex:none;min-height:0;aspect-ratio:760/506;max-height:58vh}
@@ -1051,15 +1056,35 @@ function card(d){
   return `<span class="pic">${pkg(d)}</span><span class="nm">${name}</span><span class="say" style="--pk:${shade(c,k)}">${t?`<b>${h}</b>${t}`:h}</span>`;
 }
 
-/* 약장 한 칸에서 문구(위아래 여백 포함)와 이름이 모두 들어가고 그림도 눌리지 않는 가장 큰 글자 크기를 고른다 */
+/* 약장의 모든 칸에서 약 카드와 글자 크기를 같게 한다. 약 전체를 보이지 않는 카드에 넣어 재고, 창 크기마다 한 번만 계산한다 */
+const FIT={};
 function fit(){
-  const q=$('.drugs'); if(!q) return;
-  const cards=[...q.children], text=document.createRange(); let fs=Math.max(12,Math.min(20,Math.floor(cards[0].clientWidth/7)/2));
-  const over=b=>{
-    const [pic,nm,say]=b.children, box=say.getBoundingClientRect().height; text.selectNodeContents(say);
-    return text.getBoundingClientRect().height>box*(1-6/say.offsetHeight)||say.scrollWidth>say.clientWidth||nm.scrollWidth>nm.clientWidth||pic.clientHeight<fs*2.2;
-  };
-  do q.style.setProperty('--fs',fs+'px'); while(cards.some(over)&&(fs-=.5)>=10.5);
+  const q=$('.drugs'), first=q?.children[0], l=$('#label'); if(!first?.offsetWidth) return;
+  const wide=matchMedia('(min-width:1180.01px)').matches, fonts=document.fonts.status;
+  if(wide){ // 설명 칸은 가장 긴 설명의 높이로 고정해, 약을 가리킬 때 카드가 흔들리지 않게 한다
+    const k='l'+l.offsetWidth+fonts;
+    if(!FIT[k]){ const keep=l.innerHTML; l.style.cssText='min-height:0;align-self:start'; FIT[k]=Math.max(...Object.keys(DRUGS).map(d=>(l.innerHTML=labelText(d),l.offsetHeight))); l.innerHTML=keep; }
+    l.style.cssText=`min-height:${FIT[k]}px`;
+  }
+  const W=first.offsetWidth, H=wide?first.offsetHeight:0, k=[W,H,fonts].join();
+  if(!FIT[k]){
+    const ids=Object.keys(DRUGS), box=document.createElement('div'), text=document.createRange(); box.className='drugs';
+    box.style.cssText=`position:absolute;visibility:hidden;overflow:visible;padding:0;width:${W*3+20}px;grid-template:none/repeat(3,${W}px);grid-auto-rows:${H?H+'px':'minmax(96px,auto)'}`;
+    box.innerHTML=ids.map(d=>`<button class="drug">${card(d)}</button>`).join(''); q.parentElement.append(box);
+    const cards=[...box.children], nameOver=b=>b.children[1].scrollWidth>b.children[1].clientWidth||H&&b.children[0].clientHeight<fs*1.9;
+    const sayOver=b=>{ const y=b.children[2]; text.selectNodeContents(y); return y.scrollWidth>y.clientWidth||H&&text.getBoundingClientRect().height>y.getBoundingClientRect().height*(1-6/y.offsetHeight); };
+    // 문구가 유난히 긴 카드는 세 개까지 문구만 최대 2px 줄여서 넣는다
+    const shrink=b=>{ const y=b.children[2]; for(let x=fs-.5;x>=fs-2;x-=.5){ y.style.setProperty('--fs',x+'px'); if(!sayOver(b)) return small[ids[cards.indexOf(b)]]=x; } };
+    let fs=H?20:Math.max(12,Math.min(20,Math.floor(W/7)/2)), small;
+    for(;fs>10.5;fs-=.5){
+      box.style.setProperty('--fs',fs+'px'); small={};
+      const long=cards.filter(sayOver); if(!cards.some(nameOver)&&long.length<=3&&long.every(shrink)) break;
+      long.forEach(b=>b.children[2].style.removeProperty('--fs'));
+    }
+    FIT[k]={fs,small,row:H?'':Math.max(...cards.map(b=>b.offsetHeight))+'px'}; box.remove();
+  }
+  const {fs,small,row}=FIT[k]; q.style.setProperty('--fs',fs+'px'); q.style.gridAutoRows=row;
+  for(const b of q.children){ const x=small[b.dataset.k.slice(1)]; if(x) b.children[2].style.setProperty('--fs',x+'px'); }
 }
 addEventListener('resize',fit); document.fonts.ready.then(fit);
 
@@ -1205,11 +1230,11 @@ function render(){
   let html;
   if(S.step==='shelf'){
     const l=S.look&&DRUGS[S.look];
-    html=`<section class="shelf"><h2>약장 <span>세 가지까지 담을 수 있어요</span></h2>
+    html=`<section class="shelf"><h2>약장</h2>
       <div class="cab"><div class="cats" role="group" aria-label="약장 칸">${Object.entries(CATS).map(([k,t])=>{const n=S.bag.filter(d=>DRUGS[d].k===k).length;return `<button class="cat" data-k="c${k}" aria-pressed="${S.cat===k}" onclick="openCat('${k}')">${t}${n?`<i>${n}</i>`:''}</button>`}).join('')}</div>
       <div class="drugs" data-cat="${S.cat}">${Object.keys(DRUGS).filter(d=>DRUGS[d].k===S.cat).map(d=>`<button class="drug" data-k="d${d}" aria-pressed="${S.bag.includes(d)}" onclick="toggleDrug('${d}')" onmouseenter="peek('${d}')" onfocus="peek('${d}')">${card(d)}</button>`).join('')}</div></div>
       <div id="label">${S.full?'봉투가 꽉 찼어요. 약봉투에 있는 약 이름을 눌러 빼 주세요.':l?labelText(S.look):'왼쪽에서 칸을 고르고 약을 누르면 봉투에 담겨요. 여기에 성분과 주의 대상이 나와요.'}</div></section>
-      <section class="env">${head}<div class="envlist">${tags||'<p>아직 비어 있어요.</p>'}</div>
+      <section class="env">${head}<div class="envlist">${tags||'<p>아직 비어 있어요. 세 가지까지 담을 수 있어요.</p>'}</div>
       <div class="acts"><button class="btn hosp" data-k="hosp" onclick="finish(true)">병원으로 보내기</button><button class="btn" data-k="go" ${S.bag.length?'':'disabled'} onclick="S.step='stk';render();document.querySelector('.stk').focus()">안내 스티커 고르기</button></div></section>`;
   }else if(S.step==='stk'){
     html=`<section class="shelf"><h2>안내 스티커 <span>꼭 전할 말을 두 장까지 붙여요</span></h2>
