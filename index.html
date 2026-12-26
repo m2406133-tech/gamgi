@@ -502,10 +502,11 @@ const PEOPLE = [
       a:{cond:'병은 없다. 술이 쫌 센 게 병이지.',day:'매일 소주 한 병은 하지. 오늘은 3차까지 간다 아이가.'},
       good:'스티커를 보고 술잔 대신 물잔을 들었답니다. 푹 자고 나니 몸살도 한결 덜했습니다.',
       note:'아세트아미노펜은 매일 술을 마시는지, 하루 총량이 얼마인지 확인하고 줍니다. 오늘도 3차까지 마실 사람에게는 고르지 않습니다.\n1세대 항히스타민도 술과 만나면 뇌를 더 강하게 억누릅니다.\n어떤 약을 주든 오늘 술은 쉬라고 말합니다.',src:'감기약 강의록 38, 196쪽. 갈근탕을 고른 것은 게임의 판단'},
-     {item:'bp',cap:'혈압 수첩',u:[2],facts:['htn'],need:['ache'],key:['cond'],
+     {item:'bp',cap:'혈압 수첩',u:[2],facts:['htn'],need:['ache'],key:['cond','day'],keyAll:1,
+      why:[[['ezn','taksen'],'혈압이 조절되지 않는 손님입니다. 이 약은 고혈압을 악화시키고 이뇨제의 효과를 줄일 수 있습니다. (허가사항)']],
       a:{cond:'고혈압이다. 약을 자꾸 걸러가 어제도 172였다.',day:'내는 사이다만 마신다. 술은 끊었고 차도 놔두고 왔다.'},
       good:'어깨가 풀려 회식 자리에 앉아 있을 만했답니다. 혈압도 더 오르지 않았습니다.',
-      note:'슈도에페드린 60mg은 평균 혈압을 거의 올리지 않습니다. 그래도 조절되지 않는 고혈압에는 금기이고, 액티피드처럼 모든 고혈압 환자에게 금기인 제품도 있습니다.\n갈근탕의 마황에도 에페드린 계열이 들어 있습니다.',src:'감기약 강의록 49, 196쪽'}]},
+      note:'슈도에페드린 60mg은 평균 혈압을 거의 올리지 않습니다. 그래도 조절되지 않는 고혈압에는 금기이고, 액티피드처럼 모든 고혈압 환자에게 금기인 제품도 있습니다.\n갈근탕의 마황에도 에페드린 계열이 들어 있습니다.\n소염진통제는 심한 고혈압에 금기이고, 고혈압을 악화시킬 수 있다고 허가사항에 적혀 있습니다. 다만 논문에서 혈압이 오른 것은 이부프로펜을 여러 주 계속 먹었을 때입니다. 하루 1,800mg씩 4주 동안 먹은 시험입니다.\n회식에 가는 손님에게는 술을 마시는지 꼭 묻습니다. 이 손님은 술을 끊어서 타이레놀을 줄 수 있습니다.',src:'감기약 강의록 49, 196쪽, 허가사항, Gurwitz 등 1996년 논문'}]},
  {n:'윤하늘',job:'배달 라이더, 27세',look:{skin:'#E2AA80',hair:'short',hc:'#5B3A22',cloth:'#1F8A70',wear:'rider',nose:1},pat:3,
   open:'코가 꽉 막혀서 잠을 못 자요. 코에 뿌리는 거 주세요.',
   a:{sym:'코가 번갈아 꽉 막혀요. 열이랑 콧물은 없어요.',who:'저요. 스물일곱이요.',cond:'없어요.',alg:'없어요.'},
@@ -871,9 +872,11 @@ const uniq = a => [...new Set(a)];
 const wa = n => n+(/mg$/.test(n)||(n.charCodeAt(n.length-1)-44032)%28>0?'과':'와');
 const IBU = d => /(^|[ ])이부프로펜/.test(DRUGS[d].ing);
 function judge(c, asked, bag, stk, refer){
-  const r = {ask:c.key.some(k=>asked.includes(k)), pick:false, tell:false, kind:'meh', notes:[]};
+  const askedKey = c.keyAll?c.key.every(k=>asked.includes(k)):c.key.some(k=>asked.includes(k));
+  const r = {ask:askedKey, pick:false, tell:false, kind:'meh', notes:[]};
   const say = (ok,t)=>r.notes.push([ok,t]);
-  const keyQ = c.key.map(k=>`"${QS.find(q=>q[0]===k)[1]}"`).join(' 또는 ');
+  /* keyAll: 꼭 필요한 질문을 모두 물어야 하는 손님. 빠뜨린 질문만 알려 준다 */
+  const keyQ = c.key.filter(k=>!c.keyAll||!asked.includes(k)).map(k=>`"${QS.find(q=>q[0]===k)[1]}"`).join(c.keyAll?', ':' 또는 ');
   if(refer){
     if(c.refer){ r.pick=r.tell=true; r.kind='good'; r.story=c.good; say(1,'약으로 버틸 상태가 아니라는 것을 알아챘습니다.'); }
     else if(c.send){ r.pick=r.tell=true; r.kind='good'; r.story=c.good; say(1,c.send); }
@@ -913,7 +916,9 @@ function judge(c, asked, bag, stk, refer){
     else { r.story='같은 성분을 겹쳐 먹고 속이 메스꺼워 응급실에 갔습니다.'; say(0, kidTwice ? `${names(apap)}: 모두 아세트아미노펜이 들어 있습니다. 아이에게 같은 성분이 든 두 제품을 함께 주지 않습니다. 정해진 양을 넘기기 쉽습니다.`
       : on ? `손님이 이미 먹는 ${on[0]}에도 아세트아미노펜이 들어 있습니다. 새로 준 ${wa(names(apap))} 합치면 하루 ${apapDay.toLocaleString('en-US')}mg으로 최대량 4,000mg을 넘습니다.`
       : `${names(apap)}: 모두 아세트아미노펜이 들어 있습니다. 합치면 하루 최대량을 넘습니다.`); }
-    if(!c.key.some(k=>asked.includes(k))) say(0,`${keyQ} 하고 물었다면 알 수 있었습니다.`);
+    /* keyAll이면 사고의 까닭은 첫 질문(앓는 병)으로 알 수 있다 */
+    const clue=c.keyAll?c.key.slice(0,1):c.key;
+    if(!clue.some(k=>asked.includes(k))) say(0,`${clue.map(k=>`"${QS.find(q=>q[0]===k)[1]}"`).join(' 또는 ')} 하고 물었다면 알 수 있었습니다.`);
     return r;
   }
   // 심한 몸살은 아세트아미노펜과 제 용량의 소염진통제를 함께 써야 덜어진다. PSE 1회 30mg 이하 제품은 갈근탕을 더하면 코막힘에도 쓴다
