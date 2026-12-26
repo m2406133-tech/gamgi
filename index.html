@@ -442,7 +442,7 @@ const uname = u=>u===8?'보충':u+'단원';
    gs: 경상도 사투리를 쓰는 손님(36명 가운데 23명. 1은 어미까지, 2는 45세 이하라 어휘만 사투리이고 어미는 "~요"), u: 단원, at: 올 수 있는 시간대(CLOCK의 첫 칸과 끝 칸, 손님이나 상황에 적음), must: 약과 상관없이 꼭 붙일 스티커, src: 근거(감기약 강의록은 인쇄된 쪽 번호), also: 약으로 풀지 않아도 되는 증상(sore는 목이 가장 아프다는 표시, sting은 감기 초반에 목이 따끔했다는 표시, troche는 먹는 소염진통제에 암브록솔 트로키를 더해도 되는 표시, moist는 페스내추럴에 덱스판테놀 스프레이를 더해도 되는 표시),
    on: 이미 먹고 있는 약과 그 약의 하루 아세트아미노펜(mg), okay: 붙여도 되는 스티커, off: 이 손님에게는 아쉬움인 약과 이유, ban: 틀림인 약과 이유, faint: 이 손님의 증상을 덜어 주지 못한다고 보는 약과 이유, send: 약을 주어도 되지만 병원으로 보내도 정답인 손님의 이유, alt: [약, 이 약을 주지 않고 맞혔을 때의 이야기] */
 const PEOPLE = [
- {n:'조만식',gs:1,at:[3,5],job:'택시 기사, 58세',look:{skin:'#E5AE86',hair:'cap',hc:'#8D9291',cloth:'#C98A1B',wear:'jacket',nose:1},pat:4,
+ {n:'조만식',gs:1,at:[3,5],job:'택시 기사, 58세',look:{skin:'#E5AE86',hair:'cap',hc:'#8D9291',cloth:'#C98A1B',wear:'jacket',nose:1,old:1},pat:4,
   open:'콧물이 줄줄 흐르네. 운전해야 되니까 안 졸리는 걸로 주이소.',
   a:{who:'내가 묵지. 혼자 산다.',cond:'없다. 건강검진도 깨끗했다 아이가.',took:'아직 아무것도 안 묵었다.',day:'지금부터 새벽 두 시까지 운전해야 된다.',alg:'그런 적 없소.'},
   v:[{item:'eyedrop',cap:'인공눈물',u:[1,8],facts:['drive'],need:['allergy'],key:['sym','when'],
@@ -498,7 +498,7 @@ const PEOPLE = [
       a:{cond:'천식이요. 흡입기 가꼬 다녀요.',alg:'예전에 아스피린 묵고 숨 맥히서 응급실 갔던 적은 있어요.'},
       good:'숨 가쁨 없이 목 통증만 가라앉았답니다.',
       note:'플루르비프로펜 트로키도 소염진통제라서 아스피린 천식을 겪은 사람에게는 금기입니다. 이럴 때는 암브록솔 트로키를 고릅니다.\n살균 스프레이는 목 통증을 줄인다는 근거가 부족합니다.\n감기약 강의록은 천식 환자의 진통제로 아세트아미노펜을 들지만, 제품 허가사항에는 금기로 적혀 있습니다.',src:'감기약 강의록 196, 204, 210쪽. 아세트아미노펜 금기는 허가사항, 벤지다민 주의는 일반 지식'}]},
- {n:'오태식',gs:1,at:[3,4],job:'영업부장, 49세',look:{skin:'#DFA27C',hair:'side',hc:'#2C2B2E',cloth:'#33415C',wear:'suit'},pat:3,
+ {n:'오태식',gs:1,at:[3,4],job:'영업부장, 49세',look:{skin:'#DFA27C',hair:'side',hc:'#2C2B2E',cloth:'#33415C',wear:'suit',mid:1},pat:3,
   open:'몸살 기운이 있네. 회식 가기 전에 묵을 거 하나 주이소.',
   a:{sym:'으슬으슬하고 어깨가 뻐근하다. 열은 없고.',when:'오늘 오후부터 이렇다 아이가.',who:'내가 묵을 거지. 마흔아홉이다.',took:'커피만 석 잔 마셨다.',alg:'그런 거 없심더.'},
   v:[{item:'drink',cap:'숙취해소제',u:[2],facts:['alcohol'],must:['alcohol'],mustNot:['gal'],need:['ache'],key:['day'],
@@ -535,7 +535,7 @@ const PEOPLE = [
       a:{sym:'숨이 차고 숨 쉴 때 가슴이 결려.',when:'좋아지다가 어제부터 다시 열이 펄펄 나.',cond:'당뇨 조금 있어.'},
       good:'병원에서 폐렴을 찾아 바로 입원했습니다. 하루만 늦었어도 큰일 날 뻔했답니다.',late:'기침약으로 이틀을 버티다 쓰러졌습니다. 폐렴이 양쪽 폐로 번져 중환자실에 있습니다.',
       note:'숨참, 가슴 통증, 좋아지다가 다시 오르는 열은 나이와 상관없이 병원 신호입니다. 65세 이상이고 당뇨까지 있으면 지켜보자고 하지 않습니다.',src:'감기약 강의록 24쪽'}]},
- {n:'서은경',job:'초등학교 교사, 46세',look:{skin:'#F1C6A2',hair:'bun',hc:'#3A2A26',cloth:'#7D5A8C',wear:'cardi',glasses:1,nose:1},pat:4,
+ {n:'서은경',job:'초등학교 교사, 46세',look:{skin:'#F1C6A2',hair:'bun',hc:'#3A2A26',cloth:'#7D5A8C',wear:'cardi',glasses:1,nose:1,mid:1},pat:4,
   open:'콧물이 계속 나요. 코감기약 하나 주세요.',
   a:{who:'제가요. 임신은 아니에요.',cond:'없어요. 건강한 편이에요.',day:'지하철로 집에 가서 쉴 거예요. 술도 안 마셔요.',alg:'없어요.'},
   v:[{item:'tissue',cap:'새로 뜯은 휴지',u:[2],facts:[],also:['chill','sting','dose'],need:['runny','cough','ache'],key:['sym','when'],
@@ -546,7 +546,7 @@ const PEOPLE = [
       a:{sym:'누렇고 끈적해요. 목 뒤로 넘어가고, 머리도 조금 아파요. 열은 없어요.',when:'닷새째요. 처음엔 물 같았는데 끈적해졌어요.',took:'코감기약을 닷새 먹었는데 더 답답해요.'},
       good:'코가 묽어져 시원하게 풀리고, 목 뒤로 넘어가는 것과 두통도 줄었답니다.',
       note:'나흘째부터는 콧물의 끈적한 성분인 뮤신이 늘어납니다. 항히스타민은 수분만 줄여 콧물이 더 끈적해질 수 있으므로 뺍니다.\n끈적한 콧물에는 거담제, 코막힘에는 슈도에페드린, 두통에는 아세트아미노펜을 씁니다. 이 세 성분이 모두 들어 있고 항히스타민제가 없는 약이 팜콜드 노즈입니다. 타이레놀에 거담제와 코 세척기를 함께 골라도 됩니다. 코가 덜 뚫리면 갈근탕가천궁신이도 더합니다.\n누런색만 보고 항생제를 쓰지 않습니다.',src:'감기약 강의록 16, 20, 70, 83, 352쪽, 실천약 강의 파트5 교재 22쪽'}]},
- {n:'강도윤',gs:2,at:[3,4],job:'중학생, 14세',look:{skin:'#F2C8A5',hair:'bowl',hc:'#241C1A',cloth:'#2B3A5E',wear:'uniform',cheek:1},pat:4,age:14,
+ {n:'강도윤',gs:2,at:[3,4],job:'중학생, 14세',look:{skin:'#F2C8A5',hair:'bowl',hc:'#241C1A',cloth:'#2B3A5E',wear:'uniform',cheek:1,teen:1},pat:4,age:14,
   open:'목이 너무 아파요. 목약 주세요.',
   a:{when:'어제부터요.',who:'저요. 열네 살이요.',cond:'없어요.',took:'아직 안 묵었어요.',day:'학원 갔다가 집에 가요.',alg:'없어요.'},
   v:[{item:'mirror',cap:'손거울',u:[1],facts:[],refer:1,key:['sym'],
@@ -633,7 +633,7 @@ const PEOPLE = [
       a:{who:'여덟 달 됐어예. 인자 막 기어댕겨예.',took:'아무것도 안 뿌맀어예.'},
       good:'코를 적셔 주니 젖병도 잘 빨고 잠도 잘 잔답니다.',
       note:'혈관을 조이는 코 스프레이는 어린이용도 만 2세부터입니다.\n돌 전 아기에게는 영아 용량이 있는 식염수 스프레이나 영유아에게 쓸 수 있는 덱스판테놀 스프레이로 코를 적셔 줍니다. 둘 다 쓰면 30분 이상 띄우고 덱스판테놀을 마지막에 뿌립니다.\n열이 나거나 잘 먹지 못하면 병원으로 보냅니다.',src:'감기약 강의록 58, 65, 73쪽, 강의 정리본, 허가사항, 제품 상자, 제조사 안내'}]},
- {n:'권미라',gs:1,at:[0,4],job:'도서관 사서, 51세',look:{skin:'#F0C9A8',hair:'bob',hc:'#5A3A2C',cloth:'#8A5A44',wear:'scarf',glasses:1},pat:4,
+ {n:'권미라',gs:1,at:[0,4],job:'도서관 사서, 51세',look:{skin:'#F0C9A8',hair:'bob',hc:'#5A3A2C',cloth:'#8A5A44',wear:'scarf',glasses:1,mid:1},pat:4,
   open:'코가 답답하고 꽉 찬 느낌이라예. 뿌리는 거 주이소.',
   a:{who:'제가 쓸 거라예.',day:'도서관에 있다가 집에 가예. 버스로예.',alg:'없어예.'},
   v:[{item:'heater',cap:'작은 온풍기',u:[3],facts:['dried'],need:['dryNose'],key:['sym'],
@@ -767,7 +767,7 @@ const PEOPLE = [
       a:{sym:'온몸이 심하게 쑤셔요. 가래도 끈적하고 콧물도 나요.',when:'사흘째요. 가래가 도무지 안 나와요.'},
       good:'몸살이 풀리고 가래도 잘 나와서 이틀 만에 가게 문을 열었답니다.',
       note:'종합감기약을 찾아도 가장 힘든 증상을 물어서 모자란 성분을 더합니다.\n팜콜드 종합에 아세트아미노펜이 이미 있으므로 몸살에는 소염진통제를 더합니다. 타이레놀을 더하면 하루 최대량을 넘습니다.\n끈적한 가래에는 에르도스테인을 더합니다.',src:'감기약 강의록 195, 196, 356쪽'}]},
- {n:'장민석',gs:2,at:[3,5],job:'새벽 배송 기사, 45세',look:{skin:'#D9A078',hair:'short',hc:'#26211F',cloth:'#2F6F5E',wear:'puffer'},pat:4,
+ {n:'장민석',gs:2,at:[3,5],job:'새벽 배송 기사, 45세',look:{skin:'#D9A078',hair:'short',hc:'#26211F',cloth:'#2F6F5E',wear:'puffer',mid:1},pat:4,
   open:'내일 새벽에 나가야 되는데 감기약 쫌 주세요.',
   a:{who:'저요. 마흔다섯이요.',cond:'없어요. 혈압도 괘안아요.',took:'아직 안 묵었어요.',alg:'없어요.'},
   v:[{item:'truckkey',cap:'트럭 열쇠',u:[5],facts:['drive'],need:['cough','ache'],also:['dose'],key:['day'],
@@ -1033,12 +1033,18 @@ function judge(c, asked, bag, stk, refer){
 
 /* ───────── 그림: 사람 ───────── */
 const shade=(h,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.substr(i,2),16)*k))).toString(16).padStart(2,'0')).join('');
+// 40대 후반~50대 초반의 흰머리. 머리 모양마다 자리가 다르다
+const GRAYHAIR={
+  side:'M-65-254Q-69-284-59-303Q-58-276-55-266ZM65-254Q69-284 59-303Q58-276 57-266Z',
+  bun:'M-63-254Q-64-284-46-305Q-54-284-57-268ZM63-254Q64-284 46-305Q54-284 57-268Z',
+  bob:'M26-309Q8-291-34-279Q4-298 24-318ZM28-308Q40-292 55-278Q42-300 30-316Z',
+};
 function person(L,mood){
   const sk=L.skin, sd=shade(sk,.86), h=L.hc, hd=shade(h,.78), c=L.cloth, cd=shade(c,.78), cl=shade(c,1.22);
   let back='',front='',wear='';
   const H={
-    cap:[`<path d="M-66-268Q-72-215-56-204L-50-262ZM66-268Q72-215 56-204L50-262Z" fill="${h}"/>`,
-      `<path d="M-72-276Q-76-346 0-348Q76-346 72-276Z" fill="#3B4A4A"/><path d="M-78-278Q0-306 78-278Q70-258 48-264Q0-282-48-264Q-70-258-78-278Z" fill="#273434"/><path d="M-20-206Q0-220 20-206Q10-200 0-205Q-10-200-20-206Z" fill="${h}"/>`],
+    cap:[L.old?`<path d="M-66-268Q-72-215-56-204L-50-262ZM66-268Q72-215 56-204L50-262Z" fill="${h}"/>`:`<path d="M-66-272L-67-238L-56-232V-272ZM66-272L67-238L56-232V-272Z" fill="${h}"/>`,
+      `<path d="M-72-276Q-76-346 0-348Q76-346 72-276Z" fill="#3B4A4A"/><path d="M-78-278Q0-306 78-278Q70-258 48-264Q0-282-48-264Q-70-258-78-278Z" fill="#273434"/>${L.old?`<path d="M-20-206Q0-220 20-206Q10-200 0-205Q-10-200-20-206Z" fill="${h}"/>`:''}`],
     bald:[`<path d="M-60-292Q-84-262-64-212L-50-222ZM60-292Q84-262 64-212L50-222Z" fill="${h}"/>`,
       `<path d="M-22-207Q0-220 22-207Q0-196-22-207Z" fill="${h}"/>`],
     pony:[`<path d="M40-320Q112-330 104-240Q102-200 84-178Q90-240 52-276Z" fill="${hd}"/><path d="M-68-250Q-80-330 0-334Q80-330 68-250L56-214H-56Z" fill="${h}"/>`,
@@ -1054,7 +1060,7 @@ function person(L,mood){
     bun:[`<circle cx="0" cy="-352" r="27" fill="${hd}"/><path d="M-66-248Q-76-332 0-336Q76-332 66-248Z" fill="${h}"/>`,
       `<path d="M-64-250Q-68-330 0-332Q68-330 64-250Q56-290 0-306Q-56-290-64-250Z" fill="${h}"/><path d="M-14-331Q0-338 14-331" stroke="#D9B24C" stroke-width="6" fill="none" stroke-linecap="round"/>`],
     bowl:[`<path d="M-70-232Q-80-338 0-340Q80-338 70-232Z" fill="${h}"/>`,
-      `<path d="M-70-240Q-78-340 0-340Q78-340 70-240L58-262Q56-284 50-286Q0-276-50-286Q-56-284-58-262Z" fill="${h}"/><path d="M-34-318Q-10-330 18-326" stroke="${shade(h,2)}" stroke-width="5" fill="none" stroke-linecap="round"/>`],
+      `<path d="M-70-240Q-78-340 0-340Q78-340 70-240L59-256L52-276L36-270L22-279L4-270L-14-279L-30-270L-48-278L-59-256Z" fill="${h}"/><path d="M-34-318Q-10-330 18-326" stroke="${shade(h,2)}" stroke-width="5" fill="none" stroke-linecap="round"/>`],
     wave:[`<path d="M-68-246Q-78-336 0-338Q78-336 68-246Z" fill="${hd}"/>`,
       `<path d="M-68-254Q-84-292-62-314Q-54-344-20-338Q6-358 32-340Q64-342 66-312Q84-290 68-254Q62-280 48-290Q30-276 14-294Q-10-272-28-294Q-52-288-68-254Z" fill="${h}"/>`],
     perm:[`<g fill="${h}"><circle cx="-62" cy="-268" r="25"/><circle cx="62" cy="-268" r="25"/><circle cx="-64" cy="-236" r="19"/><circle cx="64" cy="-236" r="19"/></g>`,
@@ -1082,23 +1088,26 @@ function person(L,mood){
     bad:{b:[9,-1],e:'v',m:'M-16-203Q-8-212 0-205Q8-198 16-207'},
   }[mood];
   const bc=L.hair==='bald'||L.hair==='perm'?shade(h,.8):shade(L.hc,.8);
-  const brow=s=>`<path d="M${s*36} ${-272+M.b[0]}L${s*15} ${-275+M.b[1]}" stroke="${bc}" stroke-width="6" stroke-linecap="round"/>`;
-  const eye=x=>({o:`<ellipse class="blink" cx="${x}" cy="-250" rx="5.5" ry="7" fill="#1B2524"/>`,
+  const brow=s=>`<path d="M${s*36} ${-272+M.b[0]}L${s*15} ${-275+M.b[1]}" stroke="${bc}" stroke-width="${L.teen?4.5:6}" stroke-linecap="round"/>`;
+  const eye=x=>({o:`<ellipse class="blink" cx="${x}" cy="-250" rx="${L.teen?7:5.5}" ry="${L.teen?9:7}" fill="#1B2524"/>`,
     h:`<path d="M${x-9}-253H${x+9}" stroke="#1B2524" stroke-width="4" stroke-linecap="round"/><path d="M${x-5.5}-252A5.5 7 0 0 0 ${x+5.5}-252Z" fill="#1B2524"/>`,
     '^':`<path d="M${x-9}-247Q${x}-260 ${x+9}-247" stroke="#1B2524" stroke-width="5" fill="none" stroke-linecap="round"/>`,
     v:`<path d="M${x-9}-252Q${x}-242 ${x+9}-252" stroke="#1B2524" stroke-width="5" fill="none" stroke-linecap="round"/>`})[M.e];
-  const old=L.old||['bald','perm','cap'].includes(L.hair);
-  return `${back}${L.wear==='hoodie'?`<ellipse cx="0" cy="-150" rx="78" ry="34" fill="${cd}"/>`:''}<g class="breath">${body}<path d="M-25-200H25V-146Q0-118-25-146Z" fill="${sd}"/>${wear}</g>
+  const old=L.old||['bald','perm'].includes(L.hair);
+  const face=L.teen?'M-62-262C-64-332 64-332 62-262C64-212 42-180 0-180C-42-180-64-212-62-262Z':'M-62-262C-64-332 64-332 62-262C62-206 40-174 0-174C-40-174-62-206-62-262Z';
+  return `${L.teen?'<g transform="translate(0 20)">':''}${back}${L.wear==='hoodie'?`<ellipse cx="0" cy="-150" rx="78" ry="34" fill="${cd}"/>`:''}<g${L.teen?' transform="translate(0 -8) scale(.8 1)"':''}><g class="breath">${body}<path d="M-25-200H25V-146Q0-118-25-146Z" fill="${sd}"/>${wear}</g></g>
   <ellipse cx="-64" cy="-244" rx="11" ry="16" fill="${sd}"/><ellipse cx="64" cy="-244" rx="11" ry="16" fill="${sd}"/>
-  <path d="M-62-262C-64-332 64-332 62-262C62-206 40-174 0-174C-40-174-62-206-62-262Z" fill="${sk}"/>
+  <path d="${face}" fill="${sk}"/>
   <g fill="#E2553F" opacity="${L.cheek||mood==='bad'?.42:.16}"><ellipse cx="-38" cy="-224" rx="14" ry="9"/><ellipse cx="38" cy="-224" rx="14" ry="9"/></g>
   ${old?`<path d="M-49-240q-6 5-5 10M49-240q6 5 5 10M-20-297H20" stroke="${shade(sk,.74)}" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}
-  ${brow(-1)}${brow(1)}${eye(-25)}${eye(25)}
+  ${L.mid?`<path d="M-49-241q-6 4-6 9M49-241q6 4 6 9M-20-226q-7 7-7 15M20-226q7 7 7 15" stroke="${shade(sk,.74)}" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}
+  ${L.teen?'<g transform="translate(0 5)">':''}${brow(-1)}${brow(1)}${eye(-25)}${eye(25)}${L.teen?'</g>':''}
   <path d="M-3-246Q-11-228 0-227Q7-227 8-231" stroke="${shade(sk,.68)}" stroke-width="4" fill="none" stroke-linecap="round"/>${L.nose&&mood!=='happy'?'<ellipse cx="0" cy="-230" rx="13" ry="9" fill="#DE4A35" opacity=".6"/>':''}
   <path d="${M.m}" stroke="#7A2B22" stroke-width="4.5" fill="${mood==='happy'?'#7A2B22':'none'}" stroke-linecap="round" stroke-linejoin="round"/>
   ${front}
+  ${L.mid&&GRAYHAIR[L.hair]?`<path d="${GRAYHAIR[L.hair]}" fill="#8E8A88"/>`:''}
   ${L.glasses?'<g fill="#fff" fill-opacity=".25" stroke="#2C3B3A" stroke-width="4"><circle cx="-26" cy="-249" r="19"/><circle cx="26" cy="-249" r="19"/><path d="M-7-251Q0-257 7-251M-45-252L-62-258M45-252L62-258" fill="none"/></g>':''}
-  ${mood==='bad'?'<path d="M58-300q-12 17 0 21q12-4 0-21Z" fill="#7CC8E8"/>':''}`;
+  ${mood==='bad'?'<path d="M58-300q-12 17 0 21q12-4 0-21Z" fill="#7CC8E8"/>':''}${L.teen?'</g>':''}`;
 }
 
 /* ───────── 그림: 카운터 물건 ───────── 원점은 바닥 가운데 */
