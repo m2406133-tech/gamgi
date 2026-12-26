@@ -101,9 +101,10 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 /* 스티커 */
 .stks{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center;padding:8px}
 .stk{min-height:74px;border-radius:12px;padding:10px 14px;font-weight:800;font-size:21px;line-height:1.3;word-break:keep-all;text-wrap:balance;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;box-shadow:0 0 0 2px #ffffff80,0 5px 0 #0003;transition:transform .14s}
+.stk:last-child:nth-child(odd){grid-column:1/-1}
 .stk:hover{transform:scale(1.03)}
 .stk[aria-pressed=true]{outline:4px solid #fff;outline-offset:3px}
-.s-drowsy{background:#AB2814}.s-alcohol{background:#7A3E9D}.s-dup{background:#1A5190}.s-spray{background:#075F66}.s-meal{background:#FFC83D;color:#3A2B00!important}.s-water{background:#1F6335}.s-course{background:#8A3C0C}.s-follow{background:#fff;color:#143230!important}
+.s-drowsy{background:#AB2814}.s-alcohol{background:#7A3E9D}.s-dup{background:#1A5190}.s-stop{background:#39424A}.s-spray{background:#075F66}.s-meal{background:#FFC83D;color:#3A2B00!important}.s-water{background:#1F6335}.s-course{background:#8A3C0C}.s-follow{background:#fff;color:#143230!important}
 
 /* 약봉투 */
 .env{background:var(--paper);border-radius:4px 4px 10px 10px;position:relative;padding:26px 16px 14px;margin-top:4px}
@@ -371,7 +372,7 @@ const TRIAL = {'슈도에페드린':60,'이부프로펜':400,'아세트아미노
 // 성인 1회 복용량에 든 성분의 양(mg)
 const mgOf = (d,k)=>{ const g=DRUGS[d].ing, m=g.match(new RegExp(`(?:^|[ ])${k} ([\\d.]+)mg(?!/)`)); return m ? +(m[1]*(g.match(/성인 1회 (?:\d~)?(\d)(?:정|캡슐)/)?.[1]??1)).toFixed(3) : 0; };
 const STK = {
-  drowsy:'졸음 주의! 운전 금지', alcohol:'술과 함께 먹지 않기', dup:'다른 감기약과 겹쳐 먹지 않기',
+  drowsy:'졸음 주의! 운전 금지', alcohol:'술과 함께 먹지 않기', dup:'다른 감기약과 겹쳐 먹지 않기', stop:'쓰던 약은 그만 쓰기',
   spray:'일주일 넘게 뿌리지 않기', meal:'식사하고 나서 먹기', water:'주스 말고 물과 먹기',
   course:'기침은 2~3주 갈 수 있어요', follow:'나빠지면 병원 가기'
 };
@@ -474,10 +475,10 @@ const PEOPLE = [
       a:{sym:'37.6도예요. 목이 따끔하고 몸이 살짝 쑤셔요.',who:'제가요. 아, 지금 임신 32주예요.',took:'걱정돼서 아무것도 못 먹었어요.'},
       good:'열이 내려 편히 쉬었고, 다음 날 산부인과에서도 아기가 잘 있다고 했답니다.',
       note:'임신 중 열과 통증에는 아세트아미노펜을 먼저 고릅니다.\n소염진통제는 20주부터 피하고 30주부터는 쓰지 않습니다. 이부프로펜이 든 종합감기약도 있으므로 성분을 확인합니다.\n시작부터 고열과 심한 몸살이 왔다면 독감 고위험군이므로 그날 바로 병원에 보냅니다.',src:'감강 24, 196, 197쪽'},
-     {item:'blister',cap:'다 먹은 해열제 포장',at:[4,5],u:[5],facts:['apapMax'],need:['fever','ache','throat'],also:['troche'],key:['took'],
+     {item:'blister',cap:'다 먹은 해열제 포장',at:[4,5],u:[5],facts:['apapMax'],okay:['stop'],need:['fever','ache','throat'],also:['troche'],key:['took'],
       a:{sym:'37.9도예요. 목이 붓고 온몸이 쑤셔요.',who:'제가요. 임신은 아니고 혼자 살아요.',took:'500mg 해열제요. 두 알씩 벌써 네 번 먹었어요.'},
       good:'저녁을 먹고 약을 먹었더니 열도 내리고 목도 덜 아프답니다.',
-      note:'500mg 두 알씩 네 번이면 4,000mg입니다. 그날은 아세트아미노펜을 더 줄 수 없습니다. 종합감기약, 진통제가 든 코감기약, 팜콜드 코프 같은 복합 기침약에도 같은 성분이 들어 있습니다.\n진통이 더 필요하면 이부프로펜을 쓰고, 그래도 목이 아프면 암브록솔 트로키를 더합니다.',src:'감강 195, 204, 220쪽'}]},
+      note:'500mg 두 알씩 네 번이면 4,000mg입니다. 그날은 아세트아미노펜을 더 줄 수 없습니다. 종합감기약, 진통제가 든 코감기약, 팜콜드 코프 같은 복합 기침약에도 같은 성분이 들어 있습니다.\n진통이 더 필요하면 이부프로펜을 쓰고, 그래도 목이 아프면 암브록솔 트로키를 더합니다.\n"쓰던 약은 그만 쓰기" 스티커를 붙인다면 그날은 그 해열제를 더 먹지 말라는 뜻입니다.',src:'감강 195, 204, 220쪽'}]},
  {n:'최민준',gs:2,at:[3,5],job:'대학생, 22세',look:{skin:'#EFC09A',hair:'messy',hc:'#1F1B1A',cloth:'#6C757B',wear:'hoodie'},pat:3,
   open:'목이 따가버요. 빨아 묵는 목약, 젤 센 걸로 주세요.',
   a:{sym:'침 삼킬 때 따갑고요. 콧물도 쪼매 나고 열은 없어요.',when:'어제부터요.',who:'저요. 자취해요.',took:'물만 마셨어요.',day:'밤새 시험공부요. 술은 안 마십니다.'},
@@ -503,7 +504,7 @@ const PEOPLE = [
  {n:'윤하늘',job:'배달 라이더, 27세',look:{skin:'#E2AA80',hair:'short',hc:'#5B3A22',cloth:'#1F8A70',wear:'rider',nose:1},pat:3,
   open:'코가 꽉 막혀서 잠을 못 자요. 코에 뿌리는 거 주세요.',
   a:{sym:'코가 번갈아 꽉 막혀요. 열이랑 콧물은 없어요.',who:'저요. 스물일곱이요.',cond:'없어요.',alg:'없어요.'},
-  v:[{item:'sprays',cap:'빈 스프레이 세 개',u:[2],facts:['rebound'],need:['stuffyMild'],key:['took','when'],
+  v:[{item:'sprays',cap:'빈 스프레이 세 개',u:[2],facts:['rebound'],okay:['stop'],need:['stuffyMild'],key:['took','when'],
       send:'스프레이 때문에 생긴 반동 코막힘입니다. 스프레이를 끊고 진료를 받아 코에 뿌리는 스테로이드를 쓰는 것이 권고입니다. 그동안은 코 세척으로 버티게 합니다. (감강 62쪽)',
       faint:[[['noz','koen','visa'],'이 손님의 코막힘에는 코 세척기나 페스내추럴이 필요합니다. 까닭은 약사의 메모에 적었습니다.']],
       a:{when:'3주 됐어요. 뿌려도 세 시간이면 다시 막혀요.',took:'코막힘 스프레이요. 이젠 세 번씩 뿌려야 뚫려요.',day:'오늘은 쉬는 날이에요. 술도 안 마셔요.'},
@@ -532,7 +533,7 @@ const PEOPLE = [
       a:{sym:'물 같은 콧물에 마른기침, 몸도 으슬으슬해요.',when:'어제 목이 칼칼하더니 오늘부터 콧물이 나요.',took:'아직 안 먹었어요.'},
       good:'제일 심한 이틀을 잘 넘기고 웃으며 출근했답니다.',
       note:'초반의 맑은 콧물에는 졸리더라도 1세대 항히스타민이 맞습니다. 효과는 첫 1~2일에 나타나고 크지는 않습니다. 기침까지 줄인다는 근거는 약해서, 기침이 불편하면 프리비투스를 더할 수 있습니다.\n졸음이 걱정되면 소청룡탕을 대신 쓸 수 있습니다. 맑은 콧물과 기침에 으슬으슬한 오한이 있는 감기에 맞습니다. 다만 콧물만 따로 본 연구는 없습니다.\n몸살에는 아세트아미노펜 500mg, 이부프로펜 400mg, 덱시부프로펜 300mg 중 하나가 필요합니다.\n목이 칼칼하면 암브록솔 트로키를 더할 수 있습니다. 먹는 소염진통제를 이미 고른 손님에게도 쓸 수 있습니다. 목 통증을 줄이는 효과는 작고, 최근 연구에서는 위약과 차이가 없었습니다.',src:'감강 15, 16, 44, 67, 68, 69, 109, 162, 199, 201, 204, 246, 247, 349, 356쪽'},
-     {item:'coldbox',cap:'거의 다 먹은 코감기약',u:[3],facts:['late'],need:['sticky','stuffyMild'],key:['sym','when','took'],
+     {item:'coldbox',cap:'거의 다 먹은 코감기약',u:[3],facts:['late'],okay:['stop'],need:['sticky','stuffyMild'],key:['sym','when','took'],
       a:{sym:'누렇고 끈적해요. 목 뒤로 넘어가고요. 열은 없어요.',when:'닷새째요. 처음엔 물 같았는데 끈적해졌어요.',took:'코감기약을 닷새 먹었는데 더 답답해요.'},
       good:'코가 묽어져 시원하게 풀리고, 목 뒤로 넘어가는 것도 줄었답니다.',
       note:'나흘째부터는 콧물의 끈적한 성분인 뮤신이 늘어납니다. 항히스타민은 수분만 줄여 콧물이 더 끈적해질 수 있으므로 뺍니다.\n항히스타민이 없는 팜콜드 노즈나 거담제에 코 세척을 더합니다. 코가 덜 뚫리면 갈근탕가천궁신이도 더합니다.\n누런색만 보고 항생제를 쓰지 않습니다.',src:'감강 16, 20, 70, 83, 352쪽'}]},
@@ -584,9 +585,10 @@ const PEOPLE = [
   open:'코가 맥히가 간을 못 본다. 코 뚫는 한약도 하나 더 주이소.',
   a:{sym:'코가 맥힌다. 콧물은 쪼매고 열은 없다.',when:'나흘째다 아이가.',who:'내가 묵지. 마흔넷이다.',cond:'없다. 혈압도 정상이다.',day:'주방 정리하고 걸어서 퇴근한다. 술은 안 마신다.',alg:'없심더.'},
   v:[{item:'pse60',cap:'먹고 있는 코감기약',u:[2],facts:['pse60'],must:['dup'],need:['stuffyMild'],key:['took'],
+      why:[[['shin'],'액티피드에 더하면, 슈도에페드린이 이미 1회 60mg이라 코는 더 뚫리지 않고 심장과 혈관의 부담만 늘어납니다. 액티피드를 끊을 까닭이 없는 손님이므로 이 한약으로 바꾸지도 않습니다. 끊으라고 해도 정말 끊을지 확실하지 않고, 끊지 않으면 두 약을 함께 먹게 됩니다. 이 한약을 먹고 코안이 약 20% 넓어졌다는 보고는 한 명뿐이고, 감기 코막힘에서 위약과 비교한 시험은 없습니다. 슈도에페드린 60mg은 감기 환자 시험에서 코막힘을 위약보다 더 줄였습니다. (감강 50, 51, 52, 58쪽)']],
       a:{took:'액티피드. 한 알씩 하루 세 번 묵고 있다.'},
       good:'약을 더 늘리지 않고도 코가 뚫려서 간을 제대로 봤답니다.',
-      note:'슈도에페드린은 1회 60mg을 넘겨도 코막힘에 더 듣지 않습니다.\n여기에 마황이 든 한약을 더하면 심장과 혈관의 부담만 늘어납니다.\n먹는 약 대신 코 세척이나 스프레이를 씁니다. 페스내추럴로 비강을 씻고 비충혈제거 스프레이를 함께 써도 됩니다.\n액티피드를 먹는 동안에는 다른 곳에서도 한약이나 감기약을 먹지 말라고 알려 줍니다. 슈도에페드린을 이미 1회 60mg 먹고 있어서 마황이 든 한약을 더해도 코는 더 뚫리지 않고 심장과 혈관의 부담만 늘어납니다. (감강 58쪽)',src:'감강 16, 58, 59쪽, 페스내추럴 허가사항'},
+      note:'슈도에페드린은 1회 60mg을 넘겨도 코막힘에 더 듣지 않습니다.\n여기에 마황이 든 한약을 더하면 심장과 혈관의 부담만 늘어납니다.\n먹는 약 대신 코 세척이나 스프레이를 씁니다. 페스내추럴로 비강을 씻고 비충혈제거 스프레이를 함께 써도 됩니다.\n액티피드를 먹는 동안에는 다른 곳에서도 한약이나 감기약을 먹지 말라고 알려 줍니다. 슈도에페드린을 이미 1회 60mg 먹고 있어서 마황이 든 한약을 더해도 코는 더 뚫리지 않고 심장과 혈관의 부담만 늘어납니다. (감강 58쪽)',src:'감강 16, 50, 51, 52, 58, 59쪽, 페스내추럴 허가사항'},
      {item:'pse15',cap:'한 알에 15mg인 코감기약',u:[2],facts:['pse30'],on:['화콜씨노즈',1200],need:['stuffyMild'],also:['pse30'],key:['took'],
       why:[
         [['shin'],'먹던 약은 그대로 두고, 모자란 슈도에페드린을 마황으로 일부 채웁니다. 합치면 1회 35~46mg쯤입니다. (감강 53, 56, 95쪽, 강의 정리본)'],
@@ -741,10 +743,10 @@ const PEOPLE = [
       a:{sym:'끈적한 콧물이 목 뒤로 넘어가요. 누우면 기침이 나요.',when:'엿새째요. 열은 없어요.',took:'아직 아무것도 안 묵었어요.'},
       good:'목 뒤로 넘어가는 콧물과 기침이 함께 줄어서 아침까지 잤답니다.',
       note:'콧물이 목 뒤로 넘어가서 기침이 많으면 팜콜드 노즈에 프리비투스를 더합니다.\n야간용 감기약에 든 항히스타민은 콧물을 더 끈적하게 할 수 있습니다.\n코 세척도 함께 권합니다.',src:'감강 352, 353쪽'},
-     {item:'combobox',cap:'먹고 있는 종합감기약',u:[5],facts:['onCombo'],on:['판콜에스',900],must:['dup'],need:['stuffy'],key:['took'],
+     {item:'combobox',cap:'먹고 있는 종합감기약',u:[5],facts:['onCombo'],on:['판콜에스',900],must:['stop'],okay:['dup'],need:['stuffy'],key:['took'],
       a:{sym:'다른 증상은 나아졌는데 코만 꽉 맥혔어요.',when:'이틀째요.',took:'판콜에스를 하루 세 병 묵어요.'},
       good:'자기 전에 뿌리고 코로 숨을 쉬면서 잤답니다. 일주일 안에 끊기로 했습니다.',
-      note:'판콜에스에는 슈도에페드린이 없어서 코막힘에 효과를 기대할 성분이 없습니다.\n더 마시거나 다른 종합감기약을 겹치지 말고 비충혈제거 스프레이를 더합니다. 먹는 슈도에페드린보다 빠르고 효과가 크지만 7일을 넘기지 않습니다.\n"다른 감기약과 겹쳐 먹지 않기" 스티커는 필요 없는 성분이니 다른 종합감기약을 겹쳐 먹지 말라는 뜻입니다.',src:'감강 59, 60, 185, 196쪽'}]},
+      note:'판콜에스에는 슈도에페드린이 없어서 코막힘에 효과를 기대할 성분이 없습니다.\n더 마시거나 다른 종합감기약을 겹치지 말고 비충혈제거 스프레이를 더합니다. 먹는 슈도에페드린보다 빠르고 효과가 크지만 7일을 넘기지 않습니다.\n"쓰던 약은 그만 쓰기" 스티커는 판콜에스를 그만 먹으라는 뜻입니다. 다른 증상은 나아지고 코만 막혀서 판콜에스나 다른 종합감기약을 먹을 상황이 아닙니다.\n"다른 감기약과 겹쳐 먹지 않기"도 붙여도 됩니다. 필요 없는 성분이니 다른 종합감기약을 겹쳐 먹지 말라는 뜻입니다.',src:'감강 59, 60, 185, 196쪽'}]},
  {n:'윤소라',job:'미용사, 42세',look:{skin:'#F2C4A0',hair:'bob',hc:'#8A3F2E',cloth:'#B5567A',wear:'coat'},pat:4,
   open:'종합감기약 하나 주세요.',
   a:{who:'제가요. 임신은 아니에요.',cond:'없어요. 먹는 약도 없어요.',took:'아직 안 먹었어요.',day:'버스로 집에 가서 쉴 거예요. 술도 안 마셔요.',alg:'없어요.'},
@@ -841,7 +843,7 @@ const PEOPLE = [
       a:{sym:'끈끈한 가래가 억수로 많다. 여러 번 기침해야 겨우 나온다.',when:'2주째다 아이가. 열은 없고 숨도 안 찬다.',cond:'없다. 묵는 약도 없다.',took:'안 묵었다.'},
       good:'가래가 쉽게 나오고 기침도 줄어서 밤에 덜 깬답니다.',
       note:'가래가 많고 끈끈해서 잘 나오지 않는 오래된 기침에는 프리비투스에 청폐탕을 더합니다.\n에르도스테인이나 암브록솔까지 함께 써도 됩니다.\n맥문동탕은 가래가 거의 없는 마른기침에 씁니다.\n3주를 넘기면 진료를 권합니다.',src:'감강 21, 301, 304, 330, 349쪽'},
-     {item:'diuretic',cap:'이뇨제 봉투와 갈근탕',u:[7],facts:['licorice','strong'],must:['dup'],need:['dry'],key:['took','cond'],
+     {item:'diuretic',cap:'이뇨제 봉투와 갈근탕',u:[7],facts:['licorice','strong'],must:['stop'],okay:['dup'],need:['dry'],key:['took','cond'],
       a:{sym:'마른기침만 난다. 가래는 없다. 좋은 한약도 하나 더 주소.',when:'2주째다 아이가. 열은 없고 숨도 안 찬다.',cond:'혈압약으로 이뇨제를 매일 묵는다. 혈압은 괘안타 카더라.',took:'갈근탕을 아직 묵고 있다.'},
       good:'갈근탕을 끊고 약을 하나로 줄였습니다. 다리도 붓지 않고 기침이 줄었답니다.',
       note:'갈근탕에 맥문동탕을 더하면 감초가 하루 4g쯤 됩니다. 70세 이상이거나 이뇨제를 먹으면 붓거나 칼륨이 떨어질 위험이 더 큽니다.\n갈근탕을 끊고 프리비투스를 고릅니다. 맥문동탕으로 바꾼다면 2~3일분만 주고 경과를 봅니다.',src:'감강 335, 336, 337, 339, 349쪽'}]},
@@ -983,7 +985,9 @@ function judge(c, asked, bag, stk, refer){
   if(fill) say(0,`${names(symp)}: 슈도에페드린과 마황이 겹칩니다. 모자란 슈도에페드린을 마황으로 채우는 것은 코막힘이 있을 때뿐입니다. (감강 52, 53, 95쪽)`);
   const same = clash.filter(k=>k!=='아세트아미노펜'&&!(fill&&k===SYMK)&&!(clope.length&&k==='기침억제제'&&bag.every(d=>d==='privi'||clope.includes(d)||!has(d,...CLS[k]))));
   if(same.length) say(0,`여러 약에 겹친 계열: ${same.join(', ')}`);
-  const idle = extra.filter(d=>!covers([d]).length), dupe = extra.filter(d=>!idle.includes(d)), more = broad.filter(d=>!idle.includes(d));
+  // 이미 맞지 않는다고 알려 준 약은 빼고, 남은 약끼리 겹칠 때만 "하나면 됩니다"라고 한다
+  const flagged = [...warn.map(w=>w[0]),...ban.flatMap(([l])=>l),...young,...small], rest = bag.filter(d=>!flagged.includes(d));
+  const idle = extra.filter(d=>!covers([d]).length), dupe = extra.filter(d=>!idle.includes(d)&&rest.includes(d)&&covers(rest.filter(x=>x!==d),DRUGS[d].cover.includes('stuffyMild')).length===covers(rest).length), more = broad.filter(d=>!idle.includes(d));
   if(dupe.length) say(0,`같은 증상에 쓰는 약이 겹쳤습니다. 하나면 됩니다: ${names(dupe)}`);
   if(idle.some(d=>!fails(d)||!miss.length)) say(0,`없어도 되는 약이 있습니다: ${names(idle.filter(d=>!fails(d)||!miss.length))}`);
   if(more.length) say(0,`${names(more)}: 이 손님에게 필요 없는 성분까지 먹게 됩니다.`);
@@ -991,7 +995,7 @@ function judge(c, asked, bag, stk, refer){
   if(r.pick) say(1,'증상에 맞는 약만 골랐습니다.');
   say(r.ask, r.ask?'꼭 필요한 질문을 했습니다.':`${keyQ} 하고 묻지 않았습니다. 이번에는 운이 좋았습니다.`);
 
-  const must = [...(c.must||[]),...(swap.length?['drowsy','dup']:[])], need = uniq([...must, ...bag.flatMap(d=>DRUGS[d].t.map(t=>NEED[t]).filter(Boolean))]);
+  const must = [...(c.must||[]),...(swap.length?['drowsy','stop']:[])], need = uniq([...must, ...bag.flatMap(d=>DRUGS[d].t.map(t=>NEED[t]).filter(Boolean))]);
   const oral = bag.some(d=>!['spray','tin'].includes(DRUGS[d].shape));
   const want = need.length ? need : ['follow'];
   const fine = uniq([...want,...(c.okay||[]),...(bag.includes('kocool')?['drowsy']:[]),'follow','alcohol',...(oral?['water']:[]),...(bag.some(d=>DRUGS[d].k==='spray')?['spray']:[]),...bag.flatMap(d=>DRUGS[d].t.flatMap(t=>OKAY[t]||[]))]);
