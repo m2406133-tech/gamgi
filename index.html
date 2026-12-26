@@ -501,10 +501,10 @@ const PEOPLE = [
  {n:'오태식',gs:1,at:[3,4],job:'영업부장, 49세',look:{skin:'#DFA27C',hair:'side',hc:'#2C2B2E',cloth:'#33415C',wear:'suit'},pat:3,
   open:'몸살 기운이 있네. 회식 가기 전에 묵을 거 하나 주이소.',
   a:{sym:'으슬으슬하고 어깨가 뻐근하다. 열은 없고.',when:'오늘 오후부터 이렇다 아이가.',who:'내가 묵을 거지. 마흔아홉이다.',took:'커피만 석 잔 마셨다.',alg:'그런 거 없심더.'},
-  v:[{item:'drink',cap:'숙취해소제',u:[2],facts:['alcohol'],must:['alcohol'],need:['ache'],key:['day'],
+  v:[{item:'drink',cap:'숙취해소제',u:[2],facts:['alcohol'],must:['alcohol'],mustNot:['gal'],need:['ache'],key:['day'],
       a:{cond:'병은 없다. 술이 쫌 센 게 병이지.',day:'매일 소주 한 병은 하지. 오늘은 3차까지 간다 아이가.'},
-      good:'스티커를 보고 술잔 대신 물잔을 들었답니다. 푹 자고 나니 몸살도 한결 덜했습니다.',
-      note:'아세트아미노펜은 매일 술을 마시는지, 하루 총량이 얼마인지 확인하고 줍니다. 오늘도 3차까지 마실 사람에게는 고르지 않습니다.\n1세대 항히스타민도 술과 만나면 뇌를 더 강하게 억누릅니다.\n어떤 약을 주든 오늘 술은 쉬라고 말합니다.',src:'감기약 강의록 38, 196쪽. 갈근탕을 고른 것은 게임의 판단'},
+      good:'갈근탕을 먹고 푹 자고 나니 몸살이 한결 덜했답니다.',
+      note:'매일 술을 마시고 오늘도 3차까지 마실 손님입니다. 타이레놀은 간손상, 이부프로펜과 덱시부프로펜은 위장출혈이 생길 수 있어 고르지 않습니다.\n1세대 항히스타민제는 술과 만나면 뇌를 더 강하게 억누릅니다.',src:'감기약 강의록 38, 196쪽, 허가사항. 갈근탕을 고른 것은 게임의 판단'},
      {item:'bp',cap:'혈압 수첩',u:[2],facts:['htn'],need:['ache'],key:['cond','day'],keyAll:1,
       why:[[['ezn','taksen'],'혈압이 조절되지 않는 손님입니다. 이 약은 고혈압을 악화시키고 이뇨제의 효과를 줄일 수 있습니다. (허가사항)']],
       a:{cond:'고혈압이다. 약을 자꾸 걸러가 어제도 172였다.',day:'내는 사이다만 마신다. 술은 끊었고 차도 놔두고 왔다.'},
@@ -1015,7 +1015,8 @@ function judge(c, asked, bag, stk, refer){
   if(r.pick) say(1,'증상에 맞는 약만 골랐습니다.');
   say(r.ask, r.ask?'꼭 필요한 질문을 했습니다.':`${keyQ} 하고 묻지 않았습니다. 이번에는 운이 좋았습니다.`);
 
-  const must = [...(c.must||[]),...(swap.length?['drowsy','stop']:[])], need = uniq([...must, ...bag.flatMap(d=>DRUGS[d].t.map(t=>NEED[t]).filter(Boolean))]);
+  // mustNot: 이 약만 주면 꼭 붙일 스티커(must)가 필요 없다
+  const must = [...(c.mustNot&&bag.every(d=>c.mustNot.includes(d))?[]:c.must||[]),...(swap.length?['drowsy','stop']:[])], need = uniq([...must, ...bag.flatMap(d=>DRUGS[d].t.map(t=>NEED[t]).filter(Boolean))]);
   const oral = bag.some(d=>!['spray','tin'].includes(DRUGS[d].shape));
   const want = need.length ? need : ['follow'];
   const fine = uniq([...want,...(c.okay||[]),...(bag.includes('kocool')?['drowsy']:[]),'follow','alcohol',...(oral?['water']:[]),...(bag.some(d=>DRUGS[d].k==='spray')?['spray']:[]),...bag.flatMap(d=>DRUGS[d].t.flatMap(t=>OKAY[t]||[]))]);
