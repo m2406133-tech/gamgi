@@ -349,7 +349,7 @@ const CLS = {
 /* 성분마다 꼭 붙일 스티커와 붙여도 되는 스티커 */
 const NEED = {anti1:'drowsy',apap:'dup',oral:'meal',topdec:'spray',fexo:'water',ivy:'course'};
 const OKAY = {anti1:['dup','course','meal'],apap:['course','meal'],nsaid:['dup'],clope:['drowsy'],dxm:['drowsy'],ceti:['drowsy'],anti2:['dup'],muc:['course','meal','dup'],ivy:['meal','dup'],maw:['course','dup'],nos:['course'],pse:['dup'],gam:['course','dup']};
-/* 하루에 먹는 아세트아미노펜(mg). 어린이 해열제는 만 12세 용량(1회 640mg, 하루 5회)으로, 어린이 종합감기약은 어른 용량으로 센다. APAP14는 만 11세 이상 15세 미만의 용량이다 */
+/* 하루에 먹는 아세트아미노펜(mg). 어린이 해열제는 만 12세 용량(1회 640mg, 하루 5회)으로, 어린이 종합감기약은 어른 용량으로 계산한다. APAP14는 만 11세 이상 15세 미만의 용량이다 */
 const APAP = {tyl:3000,champ:3200,ktyl:3200,hnose:1200,sokco:1500,pnose:1500,pcof:1500,pall:1500,cdcof:975,cdcold:975,cdnite:975,pans:900,panp:900,hcold:1200,champc:840,cdkid:900}, APAP14 = {champc:560,cdkid:600};
 /* 감기약 강의록이 함께 권하는 조합: [약이나 성분, 약이나 성분, 이 가운데 하나를 겪는 손님]. 겹침이나 불필요한 약으로 보지 않는다. 묶음([ ])으로 적은 증상은 묶음마다 하나씩 모두 있어야 한다(353, 354, 356쪽). 소청룡탕과 1세대 항히스타민제가 든 콧물약은 함께 써도 된다(53쪽) */
 /* 코를 적실 뿐 코막힘을 덜어 주지 못하는 스프레이와 그 이유. 코가 막힌 손님에게 보여 준다 */
@@ -358,13 +358,18 @@ const DAMP = [
   [['koen'],'덱스판테놀과 히알루론산이 든 보습 스프레이입니다. 허가된 효능은 코점막 보습과 보호이고 코막힘은 없습니다. (허가사항, 감기약 강의록 72쪽)'],
   [['visa'],'건조한 코에 쓰는 약입니다. 허가된 효능은 건조한 비점막 손상의 치료를 돕는 것이고 코막힘은 없습니다. (허가사항, 감기약 강의록 72쪽)'],
 ];
+/* 코막힘에는 쓰지만 심한 코막힘에는 하나만으로 약한 약과 그 이유. 비염 손님(rhin)에게는 감기 시험 문장을 뺀다 */
+const SOFT = {
+  pess:rhin=>`코막힘에 쓸 수 있지만, 이 손님의 심한 코막힘에는 이것만으로 약합니다. ${rhin?'':'감기 코막힘 시험에서 비충혈제거 스프레이가 식염수 스프레이보다 코를 더 뚫었습니다. '}비충혈제거 스프레이를 쓰고, 페스내추럴은 함께 써도 됩니다. (감기약 강의록 59쪽)`,
+  wash:()=>'코막힘에 도움이 되지만, 이 손님의 심한 코막힘에는 이것만으로 약합니다. 비충혈제거 스프레이를 쓰고, 코 세척은 함께 해도 됩니다. (감기약 강의록 59, 75쪽)',
+};
 const PAIR = [
   [['privi','pcof'],['maek'],['cough','dry']], [['privi'],['anti1'],['cough']], [['privi'],['muco','elbo'],['wet','thick']],
   [['muco'],['elbo'],['wet','phlegm','sticky']], [['pnose'],['muco','elbo','wash','pess'],['sticky']], [['pnose'],['pall'],[['runny'],['ache','acheBad'],['stuffy']]],
   [['sokco'],['pcof'],[['ache','acheBad'],['cough'],['phlegm'],['stuffy']]], [['apap'],['ezn','taksen'],['fever','ache']], [['strep'],['tyl'],['throat']],
   [['gal'],['pcof','tyl'],['chill']], [['gal'],['ezn','taksen'],[['runny'],['chill']]], [['sc'],['pcof','tyl','ezn','taksen','privi','giga'],[['runny'],['chill']]], [['sc'],['green'],[['runny'],['sting']]], [['gal'],['pall'],[['mixed'],['acheBad'],['chill']]], [['pall'],['muco','elbo'],['phlegm']], [['strep','tantum','chamfu','mucot'],['beta','hexa','mokn','care'],['gargle']],
-  [['otri','otris','otrik'],['wash','pess','noz','koen','visa'],['stuffy','stuffyMild']], [['koone'],['wash','pess','noz'],['stuffy','stuffyMild']], [['kocool'],['alleg','clari'],['allergy']], [['ezn','taksen'],['mucot'],['troche']], [['pnose'],['shin'],['stuffyMild']], [['salt'],['dexp'],['baby']], [['pess'],['dexp'],['moist']],
-  [['shin','acti','conta'],['topdec','wash','pess','noz','koen','visa'],['pse30']], [['kocool'],['wash','pess','noz','koen','visa'],['pse30']],
+  [['otri','otris','otrik','kocool'],['wash','pess','noz','koen','visa'],['stuffy','stuffyMild']], [['koone'],['wash','pess','noz'],['stuffy','stuffyMild']], [['kocool'],['alleg','clari'],['allergy']], [['ezn','taksen'],['mucot'],['troche']], [['pnose'],['shin'],['stuffyMild']], [['salt'],['dexp'],['baby']], [['pess'],['dexp'],['moist']],
+  [['shin','acti','conta'],['topdec','wash','pess','noz','koen','visa'],['pse30']],
   [['low'],['topdec'],['nose60']], [['pse'],['wash','pess'],['nose60']],
 ];
 /* 감기약 강의록이 견준 연구의 1회 용량(mg). 43, 52, 69, 162, 194쪽 */
@@ -705,7 +710,7 @@ const PEOPLE = [
  {n:'남기훈',gs:2,job:'택배 기사, 41세',look:{skin:'#D9A077',hair:'cap',hc:'#2D2A28',cloth:'#3B5BA5',wear:'rider',nose:1},pat:4,
   open:'비염이 도졌어요. 늘 묵던 알레르기약 주세요.',
   a:{who:'저요.',alg:'없어요.'},
-  v:[{item:'allerbox',cap:'먹고 있는 알레르기약',at:[0,4],u:[8],facts:['onAnti'],need:['stuffy'],key:['took','sym'],
+  v:[{item:'allerbox',cap:'먹고 있는 알레르기약',at:[0,4],u:[8],facts:['onAnti'],rhin:1,need:['stuffy'],key:['took','sym'],
       a:{sym:'재채기는 잡혔는데 코가 꽉 맥혔어요.',when:'이번 주 내내요. 해마다 이맘때 그래요.',cond:'비염 말고는 없어요.',took:'알레그라를 매일 아침 묵어요.',day:'배송이 밤까지 있어요.'},
       good:'코가 뚫린 채로 졸지 않고 배송을 마쳤답니다. 일주일 뒤에는 쉬기로 했습니다.',
       note:'비염의 코막힘에는 류코트리엔도 크게 작용합니다. 그래서 항히스타민을 더해도 코막힘은 남습니다.\n먹던 약은 그대로 두고 비충혈제거 스프레이를 1주만 더합니다.\n코앤쿨도 됩니다. 함께 든 클로르페니라민은 비염의 콧물과 재채기를 줄입니다. 다만 이 제품으로 한 연구는 없습니다.',src:'강의 정리본 비염 7강, 감기약 강의록 17, 65쪽'},
@@ -969,6 +974,9 @@ function judge(c, asked, bag, stk, refer){
   }
   const left = miss.filter(s=>!byDose[s]);
   if(miss.length) for(const [l,t] of faint){ const b=bag.filter(d=>l.includes(d)); if(b.length) say(0,`${names(b)}: ${t}`); }
+  // 코막힘이 남았으면 코 세척을 "없어도 되는 약"이라고 하지 않는다
+  const soft = miss.some(s=>['stuffy','stuffyMild'].includes(s)) ? bag.filter(d=>SOFT[d]) : [];
+  if(miss.includes('stuffy')) for(const d of soft) say(0,`${DRUGS[d].n}: ${SOFT[d](c.rhin)}`);
   if(left.length) say(0,`덜어 주지 못한 증상: ${left.map(s=>SYM[s]).join(', ')}`);
   for(const [t,why] of [['nsaid',`이부프로펜이 1회 ${age<15?75:150}mg뿐입니다. 목 통증을 줄인 연구는 400mg을 썼습니다.`],['apap','아세트아미노펜이 목 통증을 위약보다 더 줄였는지는 연구마다 엇갈리고, 이부프로펜 400mg보다는 약했습니다. 목에 쓰는 약을 먼저 고르고 모자랄 때 더합니다.']]){
     const b=weak.filter(d=>has(d,t)); if(b.length) say(0,`${names(b)}: 가장 아픈 목에는 약합니다. ${why}`);
@@ -992,7 +1000,8 @@ function judge(c, asked, bag, stk, refer){
   const flagged = [...warn.map(w=>w[0]),...ban.flatMap(([l])=>l),...young,...small], rest = bag.filter(d=>!flagged.includes(d));
   const idle = extra.filter(d=>!covers([d]).length), dupe = extra.filter(d=>!idle.includes(d)&&rest.includes(d)&&covers(rest.filter(x=>x!==d),DRUGS[d].cover.includes('stuffyMild')).length===covers(rest).length), more = broad.filter(d=>!idle.includes(d));
   if(dupe.length) say(0,`같은 증상에 쓰는 약이 겹쳤습니다. 하나면 됩니다: ${names(dupe)}`);
-  if(idle.some(d=>!fails(d)||!miss.length)) say(0,`없어도 되는 약이 있습니다: ${names(idle.filter(d=>!fails(d)||!miss.length))}`);
+  const spare = idle.filter(d=>(!fails(d)||!miss.length)&&!soft.includes(d));
+  if(spare.length) say(0,`없어도 되는 약이 있습니다: ${names(spare)}`);
   if(more.length) say(0,`${names(more)}: 이 손님에게 필요 없는 성분까지 먹게 됩니다.`);
   r.pick = !kidBoth && ![warn,ban,clope,young,small,miss,clash,extra,broad,weak].some(x=>x.length);
   if(r.pick) say(1,'증상에 맞는 약만 골랐습니다.');
