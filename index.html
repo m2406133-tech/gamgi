@@ -368,7 +368,7 @@ const SOFT = {
 };
 const PAIR = [
   [['privi','pcof'],['maek'],['cough','dry']], [['privi'],['anti1'],['cough']], [['privi'],['muco','elbo'],['wet','thick']],
-  [['muco'],['elbo'],['wet','phlegm','sticky']], [['pnose'],['muco','elbo','wash','pess'],['sticky']], [['pnose'],['pall'],[['runny'],['ache','acheBad'],['stuffy']]],
+  [['muco'],['elbo'],['wet','phlegm','sticky','sinusC']], [['girex','pensak'],['muco','elbo'],['wet','phlegm','sticky','sinusC']], [['pnose'],['muco','elbo','wash','pess'],['sticky']], [['pnose'],['pall'],[['runny'],['ache','acheBad'],['stuffy']]],
   [['sokco'],['pcof'],[['ache','acheBad'],['cough'],['phlegm'],['stuffy']]], [['apap'],['ezn','taksen'],['fever','ache']], [['strep'],['tyl'],['throat']],
   [['gal'],['pcof','tyl'],['chill']], [['gal'],['ezn','taksen'],[['runny'],['chill']]], [['sc'],['pcof','tyl','ezn','taksen','privi','giga'],[['runny'],['chill']]], [['sc'],['green'],[['runny'],['sting']]], [['gal'],['pall'],[['mixed'],['acheBad'],['chill']]], [['pall'],['muco','elbo'],['phlegm']], [['strep','tantum','chamfu','mucot'],['beta','hexa','mokn','care'],['gargle']],
   [['otri','otris','otrik','kocool'],['wash','pess','noz','koen','visa'],['stuffy','stuffyMild']], [['koone'],['wash','pess','noz'],['stuffy','stuffyMild']], [['kocool'],['alleg','clari'],['allergy']], [['ezn','taksen'],['mucot'],['troche']], [['pnose'],['shin'],['stuffyMild']], [['salt'],['dexp'],['baby']], [['pess'],['dexp'],['moist']],
@@ -640,10 +640,10 @@ const PEOPLE = [
       a:{sym:'콧물은 없고 코딱지가 꽉 차예. 코 안이 땡기고 가려버예.',when:'난방을 켜고부터예. 3주쯤 됐어예.',cond:'따로 없어예.',took:'아직 안 써 봤어예.'},
       good:'코 안이 촉촉해져서 코딱지가 줄었답니다. 온풍기 방향도 돌려 놓았습니다.',
       note:'난방 철에 코딱지가 차고 가려우면 코 건조증입니다.\n식염수만 뿌리기보다 덱스판테놀이 든 코앤이나 비사진을 씁니다. 두 제품 모두 방부제가 조금 들어 있으므로 하루 3~4번 안에서 씁니다.\n혈관을 조이는 스프레이는 맞지 않습니다.',src:'감기약 강의록 72쪽'},
-     {item:'entcard',cap:'이비인후과 진료카드',u:[3],facts:['late'],need:['sinusC'],key:['cond','when'],
+     {item:'entcard',cap:'이비인후과 진료카드',u:[3],facts:['late'],need:['sinusC'],plus:['muco','elbo','huru','lina','girex','pensak'],key:['cond','when'],
       a:{sym:'끈적한 코가 목 뒤로 넘어가고 냄새를 잘 못 맡아예.',when:'몇 년 됐어예. 좋아졌다 나빠졌다 해예.',cond:'만성 축농증이라예. 다음 주에 이비인후과 예약이 있어예.',took:'처방약은 다 묵었어예. 세척은 안 해 봤어예.'},
       good:'매일 꾸준히 씻었더니 목 뒤로 넘어가는 코와 기침이 줄었답니다.',
-      note:'만성 축농증에는 코 세척을 강하게 권합니다. 스프레이는 양이 적어 부비동까지 닿지 않으므로 한 번에 200mL쯤 씻어 냅니다.\n농도는 고장액이 조금 더 낫지만, 따가우면 등장액으로라도 꾸준히 합니다. 물은 정제수나 끓여 식힌 물만 씁니다.\n진료는 그대로 받게 합니다.',src:'감기약 강의록 73, 74, 75, 77, 78쪽'}]},
+      note:'만성 축농증에는 코 세척을 강하게 권합니다. 스프레이는 양이 적어 부비동까지 닿지 않으므로 한 번에 200mL쯤 씻어 냅니다.\n농도는 고장액이 조금 더 낫지만, 따가우면 등장액으로라도 꾸준히 합니다. 물은 정제수나 끓여 식힌 물만 씁니다.\n끈적한 콧물이 목 뒤로 넘어가면 거담제를 더해도 됩니다. 만성 축농증 시험에서 카르보시스테인을 항생제와 함께 썼을 때 콧물이 더 좋아졌습니다. 다만 시험에서는 하루 1,500mg을 12주 동안 썼고, 기가렉스는 하루 750mg입니다.\n진료는 그대로 받게 합니다.',src:'감기약 강의록 71, 73, 74, 75, 77, 78쪽, 실천약 강의 파트5 교재 20쪽'}]},
  {n:'양지훈',gs:2,at:[1,5],job:'육아휴직 중인 아빠, 38세',look:{skin:'#EDBB93',hair:'wave',hc:'#3B2A22',cloth:'#5B8A72',wear:'hoodie'},pat:4,
   open:'애가 기침을 해요. 어린이 기침시럽 주세요.',
   a:{cond:'지병은 없어요. 예방접종도 다 했고요.',day:'바로 집에 가서 재울 거예요.',alg:'없었어요.'},
@@ -946,7 +946,8 @@ function judge(c, asked, bag, stk, refer){
   const main = sore ? bag.filter(d=>forThroat(d)&&d!=='tyl'&&['throat','gargle','pain'].includes(DRUGS[d].k)) : [], weak = sore && !main.length ? bag.filter(forThroat) : [];
   // 감기 초반에 목이 따끔했던 손님(sting)에게는 목약 하나를 더해도 된다
   const sting = feel.includes('sting') ? bag.filter(d=>forThroat(d)&&['throat','gargle'].includes(DRUGS[d].k)) : [];
-  const joins = d=>(sore && (eases(d) || (main.length===1 && main[0]===d))) || (sting.length===1 && sting[0]===d);
+  // plus: 없어도 정답이지만 더해도 되는 약
+  const joins = d=>(c.plus||[]).includes(d) || (sore && (eases(d) || (main.length===1 && main[0]===d))) || (sting.length===1 && sting[0]===d);
   const extra = bag.filter(d=>covers(bag.filter(x=>x!==d),DRUGS[d].cover.includes('stuffyMild')).length===covers(bag).length && !bag.some(x=>x!==d&&pair(x,d)) && !joins(d));
   // 손님에게 없는 증상
   const wants = (...s)=>s.some(x=>feel.includes(x));
@@ -968,7 +969,8 @@ function judge(c, asked, bag, stk, refer){
   for(const [l,t] of ban){ r.wrong=true; say(0,`${names(bag.filter(d=>l.includes(d)))}: ${t}`); }
   if(small.length) say(0,`${names(small)}: 어린이용이라 이 손님에게는 양이 모자랍니다.`);
   if(c.need.includes('runny') && bag.some(d=>has(d,'anti2'))) say(0,`${names(bag.filter(d=>has(d,'anti2')))}: 2세대는 히스타민만 막기 때문에 감기 콧물에는 거의 듣지 않습니다.`);
-  if(c.need.includes('wet') && bag.some(d=>DRUGS[d].k==='phlegm'&&has(d,'sh')&&d!=='elbo')) say(0,`${names(bag.filter(d=>DRUGS[d].k==='phlegm'&&has(d,'sh')&&d!=='elbo'))}: 급성 가래 기침에는 효과가 약합니다.`);
+  const feeble = c.need.includes('wet') ? bag.filter(d=>DRUGS[d].k==='phlegm'&&has(d,'sh')&&d!=='elbo') : [];
+  if(feeble.length) say(0,`${names(feeble)}: 급성 가래 기침에는 효과가 약합니다.`);
   const part = {
     ache:shiver ? ['오한과 몸살',Object.keys(PAIN),'갈근탕이나 소청룡탕, 또는 1회 500mg의 아세트아미노펜이나 400mg의 이부프로펜이 있어야 합니다. (감기약 강의록 67, 68, 69, 162, 243, 247, 329쪽)']
       : ['통증',Object.keys(PAIN),'아세트아미노펜은 1회 500mg, 이부프로펜은 1회 400mg이 있어야 합니다. (감기약 강의록 67, 68, 69, 162쪽)'],
@@ -1011,7 +1013,7 @@ function judge(c, asked, bag, stk, refer){
   const spare = idle.filter(d=>(!fails(d)||!miss.length)&&!soft.includes(d));
   if(spare.length) say(0,`없어도 되는 약이 있습니다: ${names(spare)}`);
   if(more.length) say(0,`${names(more)}: 이 손님에게 필요 없는 성분까지 먹게 됩니다.`);
-  r.pick = !kidBoth && ![warn,ban,clope,young,small,miss,clash,extra,broad,weak].some(x=>x.length);
+  r.pick = !kidBoth && ![warn,ban,clope,young,small,miss,clash,extra,broad,weak,feeble].some(x=>x.length);
   if(r.pick) say(1,'증상에 맞는 약만 골랐습니다.');
   say(r.ask, r.ask?'꼭 필요한 질문을 했습니다.':`${keyQ} 하고 묻지 않았습니다. 이번에는 운이 좋았습니다.`);
 
