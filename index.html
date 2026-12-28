@@ -26,9 +26,9 @@ header .sign{font-size:24px;display:flex;align-items:center;gap:10px}
 #turn{margin-left:auto;font-weight:800}
 #swap{min-height:44px;padding:0 14px;border-radius:9px;font-weight:800;font-size:14px;color:#fff;box-shadow:inset 0 0 0 2px #2D7A69;white-space:nowrap}
 #swap:hover{background:#ffffff22}
-#mute{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
-#mute:hover{background:#ffffff22}
-#mute svg{width:24px}
+.mute{min-height:44px;padding:0 12px 0 8px;display:flex;align-items:center;gap:6px;border-radius:9px;font-weight:800;font-size:14px;color:#fff;box-shadow:inset 0 0 0 2px #2D7A69;white-space:nowrap}
+.mute:hover{background:#ffffff22}
+.mute svg{width:24px}
 
 main{flex:1;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:14px;padding:0 14px 14px;min-height:0}
 .left,.right{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
@@ -164,6 +164,9 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 .mid{display:grid;gap:10px;text-align:center}.mid small{font-size:13px;color:#BBD5CE}
 .go:disabled{background:#51645F;color:#D5E0DD}
 .intro .fine{font-size:13px;margin:0;color:#BBD5CE}
+.tools{position:relative;align-self:flex-end;flex:none;display:flex;gap:8px;margin:14px 18px 0 0}
+.tools button{background:#0B2F2BE8}.tools button:hover{background:#17534A}
+.tools .way{min-height:44px;padding:0 14px;border-radius:9px;font-weight:800;font-size:14px;box-shadow:inset 0 0 0 2px #2D7A69}
 .go{background:var(--sign);font:400 26px PhSign,"Malgun Gothic";padding:16px 34px;border-radius:12px;min-height:64px;color:#fff;background:#CF3520}
 .go:hover{background:#A92612}
 .book{position:relative;width:min(860px,100% - 28px);margin:auto;background:var(--paper);color:var(--ink);border-radius:12px;padding:28px 30px 24px;font-family:NotoTalk,PhBody,sans-serif;font-weight:400;line-height:1.6;letter-spacing:-.01em;text-wrap:pretty}
@@ -175,6 +178,12 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 .rows small{margin-left:8px;color:var(--ink2);font-size:13px}.two{display:flex;gap:10px;align-items:stretch;flex:none}.two .go{font-size:21px;padding:12px 22px;min-height:56px}
 .wrong li{align-items:start}.wrong p{margin-top:3px}.wrong .why{color:#A92612}.wrong details{margin-top:5px;font-size:14px}.wrong summary{cursor:pointer;color:var(--green);font-weight:800;padding:6px 0}.wrong details small{display:block;margin:4px 0 0}
 .rows svg{width:52px;height:52px;border-radius:50%;background:var(--tile)}
+.how{width:min(1000px,100% - 28px);margin:auto auto 40px;padding:22px 30px 20px}.how h1{font-size:32px;margin-bottom:10px}
+.how ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;border-top:2px solid var(--green)}
+.how li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.how li b{display:block;font-size:18px}.book.how .foot{justify-content:flex-end;margin-top:14px}
+.how i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:4px double var(--sign);color:var(--sign);font:400 18px PhSign,"Malgun Gothic";transform:rotate(-7deg)}
+.how .no i{border:3px dashed #A9C6BE;color:#6B857F}
 .pips{display:flex;gap:5px}
 .pips i{width:20px;height:20px;border-radius:50%;border:2px dashed #A9C6BE}
 .pips i.on{background:var(--sign);border:0}
@@ -183,7 +192,7 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 
 @media (min-width:901px){#app{height:100vh}}
 @media (min-width:1500px) and (min-height:850px){#app{zoom:1.25;height:80vh}}
-@media (orientation:portrait){#cover:has(.intro){padding-top:19vw}#cover .street{height:60%;overflow:visible}}
+@media (orientation:portrait){#cover:has(.tools){padding-top:19vw}#cover .street{height:60%;overflow:visible}}
 @media (min-width:901px){#units{position:relative}.unit.all{position:absolute;right:0;bottom:calc(100% + 6px);display:flex;gap:10px;padding:4px 12px}}
 /* 좁은 PC 창: 약 카드를 2열로 놓고 넘치면 약장 안에서 스크롤 */
 @media (min-width:901px) and (max-width:1180px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drugs.drugs{grid-template:none/repeat(2,minmax(0,1fr));grid-auto-rows:minmax(max-content,1fr);overflow-y:auto;scrollbar-gutter:stable;padding:3px;scrollbar-width:thin;scrollbar-color:#ffffff90 transparent}.drugs .drug{min-height:84px}}
@@ -204,9 +213,11 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
   #bubble{font-size:15px;padding:10px 12px;left:50%;width:48%}
   .cab{grid-template-columns:minmax(0,1fr)}.cats{grid-template:repeat(5,42px)/repeat(2,minmax(0,1fr))}.cat{border-radius:7px;border-left:0;border-bottom:4px solid transparent;justify-content:center;text-align:center}.cat i{margin:0}.cat{font-size:13.5px}.drugs{grid-template:none/repeat(2,minmax(0,1fr));grid-auto-rows:minmax(96px,auto)}
   .intro{grid-template-columns:1fr;padding-top:30px;padding-bottom:20px}#units{grid-template-columns:1fr 1fr;gap:7px}.unit{padding:6px 10px}.unit.all{display:flex;gap:10px}.go{width:100%;text-align:center}
+  .how ol{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
-  header{gap:8px;padding:8px 10px}header .sign{font-size:19px;white-space:nowrap}header .yak,#turn span{display:none}#turn{font-size:14px;white-space:nowrap}#swap{padding:0 10px;font-size:13px}
+  header{gap:8px;padding:8px 10px}header .sign{font-size:19px;white-space:nowrap}header .yak,#turn span{display:none}#turn{font-size:14px;white-space:nowrap}#swap{padding:0 10px;font-size:13px}header .mute{padding:0 9px}header .mute span{display:none}
+  .tools{margin:8px 10px 0 0}.how{margin-bottom:24px;padding:20px 16px 18px}.how h1{font-size:26px}.how li{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:9px 0;font-size:15px}.how i{width:52px;height:52px;font-size:15px}
   .drugs{gap:6px}.two{flex-direction:column}
   .stk{font-size:18px;padding:8px}.stamp{width:72px;height:72px;font-size:20px}
   .result{padding:32px 16px 16px}.book{padding:22px 16px}.book .foot{flex-direction:column;align-items:stretch}
@@ -222,7 +233,7 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
     <div class="sign"><span class="yak" aria-hidden="true">약</span>감기약 주세요</div>
     <div id="turn"></div>
     <button id="swap" onclick="cover(true)">단원 바꾸기</button>
-    <button id="mute" aria-label="소리 끄기"></button>
+    <button class="mute" onclick="toggleMute()"></button>
   </header>
   <main>
     <div class="left">
@@ -1499,12 +1510,25 @@ function cover(mid){
     <path d="M601 252V582" stroke="#7FA39A" stroke-width="8"/><rect x="256" y="252" width="690" height="330" fill="none" stroke="#7FA39A" stroke-width="10"/>
     <path d="M0 590Q600 566 1200 590V2600H0Z" fill="#DCEBEF"/>
     <g class="snow" fill="#fff">${Array.from({length:40},(_,k)=>`<circle cx="${(k*131)%1200}" cy="${(k*53)%330}" r="${2+k%4}" style="animation-delay:-${(k*1.3%9).toFixed(1)}s;animation-duration:${7+k%5}s"/>`).join('')}</g></svg>
+    <div class="tools"><button class="way" onclick="howto(${!!mid});$('#cover .go').focus({preventScroll:true})">게임 방법</button><button class="mute" onclick="toggleMute()"></button></div>
     <div class="intro"><div><h1 class="sr">감기약 주세요</h1>
       <p>손님 여섯 명이 약부터 달라고 합니다. 카운터에 올려둔 물건을 보고 무엇을 물을지 고른 뒤, 약과 안내 스티커를 건네세요.</p>
       <h2>${mid?'어느 단원으로 바꿀까요?':'오늘 만날 단원을 고르세요'}</h2><div id="units"></div>
       <p class="fine">학습용 게임입니다. 감기약 강의록과 강의 정리본, 약학정보원의 제품 정보(2026년 12월 확인)를 바탕으로 만들었고, 제약사와는 관계가 없습니다. 실제로 약을 쓸 때는 약사나 의사와 상담하세요.</p></div>
       ${mid?`<div class="mid"><button class="btn back" onclick="resume()">하던 손님에게 돌아가기</button><button class="go" onclick="start()">새로 문 열기</button><small>새로 열면 첫 손님부터 시작해요</small>${wrongBtn('cover(true)')}</div>`:`<div class="mid duo">${wrongBtn('cover()')}<button class="go" onclick="start()">약국 문 열기</button></div>`}</div>`;
-  drawUnits(); if(mid) $('.unit').focus({preventScroll:true});
+  drawUnits(); drawMute(); if(mid) $('.unit').focus({preventScroll:true});
+}
+// 게임 방법. 처음 켤 때 먼저 나오고, 한 번 넘긴 뒤에는 단추로 다시 본다
+function howto(mid){
+  cover(mid); $('.way').remove();
+  $('.intro').outerHTML=`<div class="book how"><h1>게임 방법</h1><ol>${[
+    ['질문','꼭 필요한 것을 물어요','손님마다 서너 번만 물을 수 있어요. 카운터에 올려둔 물건이 실마리예요.'],
+    ['선택','맞는 약을 골라요','세 가지까지 봉투에 담아요. 위험한 신호가 보이면 약 대신 병원으로 보내요.'],
+    ['안내','안내 스티커를 붙여요','꼭 전할 말을 두 장까지 골라요.'],
+    ['사고','사고가 나면 도장을 못 받아요','쓰면 안 되는 약을 주거나, 병원에 보낼 손님에게 약을 주면 사고예요.']
+  ].map(([k,t,d])=>`<li${k==='사고'?' class="no"':''}><i aria-hidden="true">${k}</i><span><b>${t}</b>${d}</span></li>`).join('')}</ol>
+    <div class="foot"><button class="go" onclick="const o=store.get();o.how=1;store.set(o);cover(${!!mid});$('.unit').focus({preventScroll:true})">단원 고르기</button></div></div>`;
+  $('#cover').scrollTop=0;
 }
 const wrongBtn=back=>`<button class="btn back" data-k="wrong" onclick="review('${back}')">틀린 문제 ${wrongs().length}개</button>`;
 function review(back){
@@ -1528,11 +1552,11 @@ function ledger(){
   $('#cover .go').focus({preventScroll:true}); $('#cover').scrollTop=0; $('#live').textContent=`오늘 장부. 도장 ${sum}개.`;
 }
 function drawMute(){
-  $('#mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="#fff"/>${quiet?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/>'}</svg>`;
-  $('#mute').setAttribute('aria-label',quiet?'소리 켜기':'소리 끄기');
+  const t=quiet?'소리 켜기':'소리 끄기';
+  document.querySelectorAll('.mute').forEach(b=>{b.setAttribute('aria-label',t); b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="#fff"/>${quiet?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/>'}</svg><span>${t}</span>`});
 }
-$('#mute').onclick=()=>{quiet=!quiet;try{localStorage.gamgiMute=quiet?'1':'0'}catch(e){} drawMute()};
-drawMute(); cover();
+function toggleMute(){quiet=!quiet;try{localStorage.gamgiMute=quiet?'1':'0'}catch(e){} drawMute()}
+drawMute(); store.get().how?cover():howto();
 </script>
 <!-- 글꼴: 배달의민족 도현체(우아한형제들), 나눔스퀘어라운드와 나눔고딕(네이버), 노토 산스 KR(구글, 어도비). 노토 산스(NotoL)는 약 설명에 쓰는 글자만 넣었으니 DRUGS의 성분이나 주의 문구에 새 글자가 생기면 다시 만들 것. 말풍선과 결과 화면의 노토 산스(NotoTalk, 굵기 400~450)는 자주 쓰는 한글 2,350자와 대사의 "맀"을 넣었으니, 그 밖의 드문 글자를 쓸 때만 다시 만들 것. 나눔고딕(PhAsk)은 질문 문구에 쓰는 글자만 넣었으니 QS의 문구를 바꾸면 다시 만들 것. SIL Open Font License 1.1. 상용 한글 2,350자만 남긴 부분집합 -->
 <style>
