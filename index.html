@@ -26,7 +26,7 @@ header .sign{font-size:24px;display:flex;align-items:center;gap:10px}
 #turn{margin-left:auto;font-weight:800}
 #swap{min-height:44px;padding:0 14px;border-radius:9px;font-weight:800;font-size:14px;color:#fff;box-shadow:inset 0 0 0 2px #2D7A69;white-space:nowrap}
 #swap:hover{background:#ffffff22}
-.mute{min-height:44px;padding:0 12px 0 8px;display:flex;align-items:center;gap:6px;border-radius:9px;font-weight:800;font-size:14px;color:#fff;box-shadow:inset 0 0 0 2px #2D7A69;white-space:nowrap}
+.mute{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
 .mute:hover{background:#ffffff22}
 .mute svg{width:24px}
 
@@ -216,7 +216,7 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
   .how ol{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
-  header{gap:8px;padding:8px 10px}header .sign{font-size:19px;white-space:nowrap}header .yak,#turn span{display:none}#turn{font-size:14px;white-space:nowrap}#swap{padding:0 10px;font-size:13px}header .mute{padding:0 9px}header .mute span{display:none}
+  header{gap:8px;padding:8px 10px}header .sign{font-size:19px;white-space:nowrap}header .yak,#turn span{display:none}#turn{font-size:14px;white-space:nowrap}#swap{padding:0 10px;font-size:13px}
   .tools{margin:8px 10px 0 0}.how{margin-bottom:24px;padding:20px 16px 18px}.how h1{font-size:26px}.how li{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:9px 0;font-size:15px}.how i{width:52px;height:52px;font-size:15px}
   .drugs{gap:6px}.two{flex-direction:column}
   .stk{font-size:18px;padding:8px}.stamp{width:72px;height:72px;font-size:20px}
@@ -1553,7 +1553,7 @@ function ledger(){
 }
 function drawMute(){
   const t=quiet?'소리 켜기':'소리 끄기';
-  document.querySelectorAll('.mute').forEach(b=>{b.setAttribute('aria-label',t); b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="#fff"/>${quiet?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/>'}</svg><span>${t}</span>`});
+  document.querySelectorAll('.mute').forEach(b=>{b.setAttribute('aria-label',t); b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="#fff"/>${quiet?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.500 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/>'}</svg>`});
 }
 function toggleMute(){quiet=!quiet;try{localStorage.gamgiMute=quiet?'1':'0'}catch(e){} drawMute()}
 drawMute(); store.get().how?cover():howto();
