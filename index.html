@@ -1574,7 +1574,7 @@ function drawUnits(){
   $('#units').innerHTML=all.map(u=>{
     const cs=PEOPLE.flatMap((P,p)=>P.v.map((c,v)=>[c.u.includes(u),p+''+v])).filter(x=>x[0]);
     return `<button class="unit" data-k="u${u}" aria-pressed="${on.includes(u)}" onclick="setUnits(picked().includes(${u})?picked().filter(x=>x!==${u}):[...picked(),${u}])"><b>${uname(u)}</b><span>${UNITS[u][0]}</span><small>${UNITS[u][1]}</small><em>만난 상황 ${cs.filter(x=>seen.includes(x[1])).length}/${cs.length}</em></button>`}).join('')
-    +`<button class="unit all" data-k="uall" aria-pressed="${on.length===all.length}" onclick="setUnits(picked().length===all.length?[]:[${all}])"><span>${on.length===all.length?'모두 해제':'모두 고르기'}</span><small>${on.length?`${on.length}개 단원에서 섞어 나와요`:'단원을 하나 이상 고르세요'}</small></button>`;
+    +`<button class="unit all" data-k="uall" aria-pressed="${on.length===all.length}" onclick="setUnits(picked().length===${all.length}?[]:[${all}])"><span>${on.length===all.length?'모두 해제':'모두 고르기'}</span><small>${on.length?`${on.length}개 단원에서 섞어 나와요`:'단원을 하나 이상 고르세요'}</small></button>`;
   $('#cover .go').disabled=!on.length;
   if(keep) document.querySelector(`#units [data-k="${keep}"]`)?.focus({preventScroll:true});
 }
