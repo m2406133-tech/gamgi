@@ -1520,23 +1520,27 @@ const STAGE=[
   ${lamp(236)}${lamp(966)}
   ${[[7,372,'neutral'],[11,466,'bad'],[1,560,'neutral'],[12,654,'annoyed'],[25,748,'neutral'],[21,842,'annoyed'],[0,1088,'annoyed'],[8,104,'bad']].map(([p,x,m],i)=>stand(p,x,424+(i%2)*7,port()?.36:.335,m)).join('')}
   ${snow(90,2400,-600)}</svg>`},
- // 약사 자리: 말을 거는 손님은 한 명뿐이고, 나머지는 뒤에 앉아 편히 기다린다
+ // 약사 자리: 말을 거는 손님은 한 명뿐이고, 나머지는 뒤의 대기의자에 앉아 편히 기다린다
  ()=>{
   const P=port(), by=P?140:24, dy=P?40:0;
   const calm=(p,x,y,s)=>at(p,x,y,s,'neutral').replace('M-13-205Q0-212 13-205','M-13-209Q0-199 13-209');
   const pine=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0H6V-20H-6Z" fill="#8A6A4A"/><path d="M0-120L44-16H-44Z" fill="#5E9C86"/><path d="M0-120L21-70Q10-78 0-68Q-10-78-21-70Z" fill="#fff"/></g>`;
   const plant=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-50Q-50-70-44-120Q-6-106 0-50Q-8-120 10-150Q36-110 0-50Q20-100 54-104Q52-60 0-50Z" fill="#3E9673"/><path d="M-30-52H30L22 0H-22Z" fill="#E58B62"/></g>`;
-  const table=(x,w)=>`<rect x="${x}" y="${372+dy}" width="${w}" height="140" fill="#D9AE78"/><rect x="${x-8}" y="${364+dy}" width="${w+16}" height="12" rx="5" fill="#EBC793"/>`;
+  // 대기의자 한 칸과 앉은 손님. 원점은 허리이고, p가 없으면 빈 의자다
+  const seat=(x,p,m,pants='#3B4A5A')=>{ const L=p!=null&&PEOPLE[p].look, two=f=>f(-1)+f(1);
+    return `<g transform="translate(${x} ${354+dy}) scale(.36)"><rect x="-140" y="-128" width="280" height="140" rx="26" fill="#6DB8A4"/><rect x="-156" y="66" width="312" height="14" fill="#8FA3A3"/>${two(k=>`<path d="M${k*128} 78V186" stroke="#8FA3A3" stroke-width="12"/><path d="M${k*128-26} 188H${k*128+26}" stroke="#7B8F8F" stroke-width="10" stroke-linecap="round"/>`)}<rect x="-146" y="14" width="292" height="54" rx="20" fill="#57A48F"/>
+    ${L?two(k=>`<path d="M${k*50-30} 50H${k*50+30}L${k*50+25} 176H${k*50-25}Z" fill="${shade(pants,.84)}"/><path d="M${k*52-34} 192Q${k*52-34} 166 ${k*52} 166T${k*52+34} 192Z" fill="#2A2F36"/>`)+(m==='happy'?at(p,0,0,1,m):calm(p,0,0,1))+two(k=>`<rect x="${k*50-44}" y="-2" width="88" height="82" rx="38" fill="${pants}"/><path d="M${k*124} -22Q${k*122} 24 ${k*70} 26" stroke="${shade(L.cloth,.88)}" stroke-width="40" fill="none" stroke-linecap="round"/><circle cx="${k*52}" cy="28" r="19" fill="${L.skin}"/>`):''}</g>` };
+  const water=x=>`<g transform="translate(${x} ${418+dy})"><rect x="-34" y="-168" width="68" height="168" rx="8" fill="#FCFEFD"/><rect x="-24" y="-154" width="48" height="52" rx="5" fill="#CFE3E6"/><path d="M-10-146V-134M10-146V-134" stroke-width="7" stroke-linecap="round" stroke="#3D8FB5"/><path d="M10-146V-134" stroke-width="7" stroke-linecap="round" stroke="#E2412B"/><path d="M-9-122H9L6-104H-6Z" fill="#fff"/><path d="M-24-102H24" stroke="#8FA3A3" stroke-width="5"/></g>`;
   return `<svg viewBox="${P?'265 40 670 400':'150 0 900 440'}" preserveAspectRatio="xMidYMax meet">
   <rect x="-1500" y="-900" width="4200" height="1500" fill="#F7EFD9"/><rect x="-1500" y="${330+dy}" width="4200" height="300" fill="#E9D2AC"/>
   <rect x="196" y="-900" width="808" height="${1216+dy}" fill="#D3EEF6"/><circle cx="${P?820:900}" cy="${P?84:196}" r="34" fill="#FFE08A"/>
   <path d="M196 ${262+dy}Q340 ${190+dy} 520 ${246+dy}T1004 ${226+dy}V${316+dy}H196Z" fill="#F4FBFC"/>${[[244,272,.7],[520,262,.55],[700,258,.6],[968,268,.72]].map(([x,y,k])=>pine(x,y+dy,k)).join('')}<path d="M196 ${290+dy}Q600 ${256+dy} 1004 ${290+dy}V${316+dy}H196Z" fill="#fff"/>
-  ${snow(18,780,210)}
+  <clipPath id="pane"><path d="M196-900H1004V${316+dy}H196Z"/></clipPath><g clip-path="url(#pane)">${snow(18,780,210)}</g>
   <g fill="none" stroke="#C98F56" stroke-width="12"><path d="M196-900V${316+dy}H1004V-900${P?'':'M470-900V316M730-900V316'}"/></g>
   ${[-540,-180].map((x,i)=>[70,150,230].map((y,j)=>shelf(x,y,340,3+i*17+j*9,54)).join('')).join('')}${[1040,1400].map((x,i)=>[70,150,230].map((y,j)=>shelf(x,y,340,31+i*13+j*9,54)).join('')).join('')}
-  ${calm(1,318,378+dy,.4)}${at(2,430,378+dy,.4,'happy')}${calm(16,778,378+dy,.4)}${calm(29,890,378+dy,.4)}${calm(30,-60,378+dy,.4)}${calm(35,1180,378+dy,.4)}${at(24,1300,378+dy,.4,'happy')}${calm(32,-190,378+dy,.4)}
-  ${table(236,262)}${table(702,262)}${table(-280,330)}${table(1100,330)}
-  ${thing('books',276,366+dy,.5)}${plant(470,366+dy,.5)}${thing('dino',736,366+dy,.5)}${thing('candy',930,366+dy,.5)}${plant(30,366,.5)}${plant(1130,366,.5)}
+  ${water(74)}${plant(1120,418,.95)}
+  ${seat(178)}${seat(290,1,'','#5A4B40')}${seat(402,2,'happy','#39465C')}${seat(798,16,'','#4A4F57')}${seat(910,29,'','#5B4A5E')}${seat(1022)}${seat(-150,30,'','#3F4A44')}${seat(-38)}${seat(1238,35,'','#4B4038')}${seat(1350,24,'happy','#3D4C63')}
+  ${thing('books',178,360+dy,.5)}
   ${calm(7,600,460+dy,.66)}
   <path d="M${P?314:284} ${by}H${P?886:916}q40 0 40 40v30q0 40-40 40H650Q634 ${by+(P?122:134)} 604 ${by+(P?126:142)}Q616 ${by+128} 612 ${by+110}H${P?314:284}q-40 0-40-40v-30q0-40 40-40Z" fill="#fff"/>
   <text x="600" y="${by+83}" font-size="84" text-anchor="middle" fill="#0B6E57" font-family="PhSign" textLength="${P?560:600}">감기약 주세요</text>
