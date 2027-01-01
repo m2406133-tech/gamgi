@@ -149,8 +149,13 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 
 /* 시작, 장부 */
 #cover{position:fixed;inset:0;background:#0A2B2B;color:#fff;overflow:auto;display:flex;flex-direction:column;z-index:5}
-#cover .street{position:absolute;inset:0;width:100%;height:100%}
-.intro{position:relative;margin:auto 0 0;padding:52px max(5vw,20px) 34px;background:linear-gradient(transparent,#06201FF5 48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end}
+/* 첫 화면 배경(.s1~.s4)은 안내 칸 위의 남는 자리를 채우고, 안내 칸은 배경마다 --bar 색을 쓴다 */
+.stage{position:relative;flex:1 0 auto;min-height:max(230px,36vh);overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stage .snow circle{animation-name:fall}
+@keyframes fall{from{transform:translateY(-80px)}to{transform:translateY(480px)}}
+#cover:has(.s1){--bar:#0B2230}#cover:has(.s2){--bar:#0C4A3E}#cover:has(.s3){--bar:#FFFEFA;background:#8CCDBB}#cover:has(.s4){--bar:#0C3F38}
+.intro{position:relative;padding:20px max(5vw,20px) 34px;background:var(--bar);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end}
 .intro p{font-size:16px;max-width:60em;margin-bottom:6px}
 .intro h2{font-size:21px;margin:10px 0 8px}
 #units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
@@ -164,7 +169,15 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 .mid{display:grid;gap:10px;text-align:center}.mid small{font-size:13px;color:#BBD5CE}
 .go:disabled{background:#51645F;color:#D5E0DD}
 .intro .fine{font-size:13px;margin:0;color:#BBD5CE}
-.tools{position:relative;align-self:flex-end;flex:none;display:flex;gap:8px;margin:14px 18px 0 0}
+.s1~.intro .unit:not([aria-pressed=true]){background:#14384A;border-color:#35657A}.s1~.intro .unit.all{background:transparent!important}
+.s2~.intro{box-shadow:inset 0 12px 0 #F3DDB3,inset 0 17px 0 #D9B983;padding-top:32px}
+.stage.s3 svg{left:50%;width:min(1600px,100% - 24px);transform:translateX(-50%);overflow:hidden}
+.s3~.intro{width:min(1600px,100% - 24px);margin:0 auto;padding-inline:max(3vw,16px);color:var(--ink)}.s3~.intro h2{color:var(--green)}
+.s3~.intro .fine,.s3~.intro .mid small{color:var(--ink2)}
+.s3~.intro .unit{background:#fff;border-color:var(--green);color:var(--ink)}.s3~.intro .unit b{color:#C9301B}.s3~.intro .unit small,.s3~.intro .unit em{color:var(--ink2)}
+.s3~.intro .unit:hover{background:#E9F5F0}.s3~.intro .unit[aria-pressed=true]{background:var(--yellow);border-color:#B98500}.s3~.intro .unit[aria-pressed=true] small,.s3~.intro .unit[aria-pressed=true] em{color:#54400A}
+.s3~.intro .unit.all[aria-pressed=true]{background:#FFF3CF}
+.tools{position:absolute;top:0;right:0;display:flex;gap:8px;margin:14px 18px 0 0}
 .tools button{background:#0B2F2BE8}.tools button:hover{background:#17534A}
 .tools .way{min-height:44px;padding:0 14px;border-radius:9px;font-weight:800;font-size:14px;box-shadow:inset 0 0 0 2px #2D7A69}
 .go{background:var(--sign);font:400 26px PhSign,"Malgun Gothic";padding:16px 34px;border-radius:12px;min-height:64px;color:#fff;background:#CF3520}
@@ -192,7 +205,8 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
 
 @media (min-width:901px){#app{height:100vh}}
 @media (min-width:1500px) and (min-height:850px){#app{zoom:1.25;height:80vh}}
-@media (orientation:portrait){#cover:has(.tools){padding-top:19vw}#cover .street{height:60%;overflow:visible}}
+@media (orientation:portrait){.stage{min-height:max(216px,26vh)}
+  .intro>.mid{position:sticky;bottom:0;margin-inline:calc(-1*max(5vw,20px));padding:10px max(5vw,20px) 12px;background:var(--bar)}.s3~.intro>.mid{margin-inline:calc(-1*max(3vw,16px));padding-inline:max(3vw,16px)}}
 @media (min-width:901px){#units{position:relative}.unit.all{position:absolute;right:0;bottom:calc(100% + 6px);display:flex;gap:10px;padding:4px 12px}}
 /* 좁은 PC 창: 약 카드를 2열로 놓고 넘치면 약장 안에서 스크롤 */
 @media (min-width:901px) and (max-width:1180px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.drugs.drugs{grid-template:none/repeat(2,minmax(0,1fr));grid-auto-rows:minmax(max-content,1fr);overflow-y:auto;scrollbar-gutter:stable;padding:3px;scrollbar-width:thin;scrollbar-color:#ffffff90 transparent}.drugs .drug{min-height:84px}}
@@ -212,12 +226,12 @@ button.tag:hover{background:#C3DCD4}.tag i{font-style:normal;font-size:17px;line
   #asks{grid-template-columns:1fr 1fr}
   #bubble{font-size:15px;padding:10px 12px;left:50%;width:48%}
   .cab{grid-template-columns:minmax(0,1fr)}.cats{grid-template:repeat(5,42px)/repeat(2,minmax(0,1fr))}.cat{border-radius:7px;border-left:0;border-bottom:4px solid transparent;justify-content:center;text-align:center}.cat i{margin:0}.cat{font-size:13.5px}.drugs{grid-template:none/repeat(2,minmax(0,1fr));grid-auto-rows:minmax(96px,auto)}
-  .intro{grid-template-columns:1fr;padding-top:30px;padding-bottom:20px}#units{grid-template-columns:1fr 1fr;gap:7px}.unit{padding:6px 10px}.unit.all{display:flex;gap:10px}.go{width:100%;text-align:center}
+  .intro{grid-template-columns:1fr;padding-top:14px;padding-bottom:20px}.s2~.intro{padding-top:28px}#units{grid-template-columns:1fr 1fr;gap:7px}.unit{padding:6px 10px}.unit.all{display:flex;gap:10px}.go{width:100%;text-align:center}
   .how ol{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:520px){
   header{gap:8px;padding:8px 10px}header .sign{font-size:19px;white-space:nowrap}header .yak,#turn span{display:none}#turn{font-size:14px;white-space:nowrap}#swap{padding:0 10px;font-size:13px}
-  .tools{margin:8px 10px 0 0}.how{margin-bottom:24px;padding:20px 16px 18px}.how h1{font-size:26px}.how li{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:9px 0;font-size:15px}.how i{width:52px;height:52px;font-size:15px}
+  .tools{margin:8px 10px 0 0}.stage.s3 svg,.s3~.intro{width:calc(100% - 12px)}.s3~.intro{padding-inline:12px}.s3~.intro>.mid{margin-inline:-12px;padding-inline:12px}.how{margin-bottom:24px;padding:20px 16px 18px}.how h1{font-size:26px}.how li{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:9px 0;font-size:15px}.how i{width:52px;height:52px;font-size:15px}
   .drugs{gap:6px}.two{flex-direction:column}
   .stk{font-size:18px;padding:8px}.stamp{width:72px;height:72px;font-size:20px}
   .result{padding:32px 16px 16px}.book{padding:22px 16px}.book .foot{flex-direction:column;align-items:stretch}
@@ -1480,6 +1494,74 @@ function doses(c){
 }
 function peek(d){ const l=$('#label'); if(l&&!S.full) l.innerHTML=labelText(d); }
 
+/* ───────── 그림: 첫 화면 배경 ───────── 네 가지가 무작위로 나온다 */
+const port=()=>innerWidth<innerHeight;
+const at=(p,x,y,s,m)=>`<g transform="translate(${x} ${y}) scale(${s})">${person(PEOPLE[p].look,m)}</g>`;
+const thing=(k,x,y,s=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${ITEMS[k]}</g>`;
+const snow=(n,w,x0,c='#fff')=>`<g class="snow" fill="${c}">${Array.from({length:n},(_,k)=>`<circle cx="${x0+(k*197)%w}" cy="${(k*83)%440}" r="${2+k%4}" style="animation-delay:-${(k*1.3%11).toFixed(1)}s;animation-duration:${8+k%5}s"/>`).join('')}</g>`;
+const shelf=(x,y,w,seed,h=46)=>{let o='',p=x+8,k=seed;const C=Object.values(DRUGS).map(d=>d.c);while(p<x+w-34){const bw=26+k*7%4*8,bh=h-(k*5%4)*6;if(p+bw>x+w-6)break;const c=C[k*7%C.length];o+=`<rect x="${p}" y="${y-bh}" width="${bw}" height="${bh}" rx="2" fill="${c}"/><rect x="${p}" y="${y-bh*.55}" width="${bw}" height="${bh*.28}" fill="#fff" opacity=".85"/>`;p+=bw+7;k++}return o+`<rect x="${x}" y="${y}" width="${w}" height="8" fill="#9CCBBC"/>`};
+const sign=(x,y,w)=>{const k=w/780;return `<g transform="translate(${x} ${y}) scale(${k})"><rect width="780" height="132" rx="10" fill="#FCFEFD"/><rect y="114" width="780" height="18" fill="#0B6E57"/><circle cx="80" cy="58" r="46" fill="#E2412B"/><text x="80" y="79" font-size="60" text-anchor="middle" fill="#fff" font-family="PhSign">약</text><text x="148" y="86" font-size="82" fill="#0B6E57" font-family="PhSign" textLength="600">감기약 주세요</text></g>`};
+// 서 있는 손님: 상반신 그림 아래에 외투 자락과 다리를 잇는다
+const stand=(p,x,y,s,m)=>{const c=PEOPLE[p].look.cloth,d=shade(c,.78);return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="2" rx="150" ry="20" fill="#0B2230" opacity=".28"/><path d="M-62-130H-8V-6H-62ZM8-130H62V-6H8Z" fill="#26323B"/><path d="M-74-16Q-74-34-52-34H-6V0H-74ZM74-16Q74-34 52-34H6V0H74Z" fill="#141C22"/><path d="M-148-292H148L124-250 110-112Q0-96-110-112L-124-250Z" fill="${c}"/><path d="M0-292V-102" stroke="${d}" stroke-width="5"/><g transform="translate(0 -290)">${person(PEOPLE[p].look,m)}</g></g>`};
+const STAGE=[
+ ()=>{
+  const house=(x,y,w,h,k)=>`<path d="M${x-8} ${y}L${x+w*.5} ${y-26}L${x+w+8} ${y}Z" fill="#E6F0F5"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${['#21465A','#1C3D50','#284F63'][k%3]}"/>${k%4?`<rect x="${x+12}" y="${y+12}" width="14" height="16" fill="#FFD98A"/>`:''}${k%3?`<rect x="${x+w-28}" y="${y+12}" width="14" height="16" fill="#FFD98A" opacity=".75"/>`:''}`;
+  const hill=Array.from({length:60},(_,k)=>{const r=k%3,x=-1400+Math.floor(k/3)*200+r*66,d=Math.abs(x-600);return [r,house(x,96+r*62+d*.02+(k*37%22),74+k*11%20,190,k)]}).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
+  const shop=(x,w,c,t,k)=>`<rect x="${x}" y="176" width="${w}" height="214" fill="${c}"/><rect x="${x+14}" y="244" width="${w-28}" height="146" fill="#33505E"/>${Array.from({length:9},(_,i)=>`<path d="M${x+14} ${258+i*15}H${x+w-14}" stroke="#28424F" stroke-width="3"/>`).join('')}<rect x="${x+14}" y="194" width="${w-28}" height="40" rx="4" fill="${k}"/><text x="${x+w/2}" y="224" font-size="28" text-anchor="middle" fill="#F4F8F7" font-family="PhSign">${t}</text><path d="M${x-8} 178Q${x+w*.3} 158 ${x+w*.6} 168T${x+w+8} 178Z" fill="#F4FAFC"/>`;
+  const lamp=x=>`<path d="M${x-120} 400L${x-16} 118H${x+16}L${x+120} 400Z" fill="#FFE3A0" opacity=".16"/><path d="M${x} 410V120" stroke="#0E2430" stroke-width="9"/><path d="M${x-24} 122L${x-14} 96H${x+14}L${x+24} 122Z" fill="#0E2430"/><ellipse cx="${x}" cy="124" rx="20" ry="7" fill="#FFF0C4"/><path d="M${x-17} 97Q${x} 84 ${x+17} 97Z" fill="#fff"/>`;
+  return `<svg viewBox="${port()?'285 -44 630 350':'150 0 900 440'}" preserveAspectRatio="${port()?'xMidYMin':'xMidYMax'} meet"><defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0F2A3F"/><stop offset="1" stop-color="#3B6E83"/></linearGradient><linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFE7AE"/><stop offset="1" stop-color="#FFF6DF"/></linearGradient></defs>
+  <rect x="-1500" y="-900" width="4200" height="1200" fill="#0F2A3F"/><rect x="-1500" y="-40" width="4200" height="400" fill="url(#g1)"/>${hill}
+  ${shop(-420,250,'#4A5D52','철물점','#5C6E3C')}${shop(-150,210,'#5A4A48','분식','#A5482F')}${shop(76,210,'#3F5668','세탁소','#3C6F9C')}${shop(914,210,'#584B57','미용실','#8E4464')}${shop(1140,220,'#46594F','문구점','#3D7A5C')}${shop(1376,250,'#4E4A44','쌀집','#8A6A34')}
+  <path d="M-1500 384H2700V1200H-1500Z" fill="#CFE0E8"/><path d="M-1500 384H2700V396H-1500Z" fill="#9DB9C6"/>
+  <rect x="312" y="130" width="576" height="260" fill="#0F5A49"/><rect x="332" y="164" width="410" height="226" fill="url(#g2)"/><rect x="762" y="164" width="108" height="226" fill="url(#g2)"/>
+  ${shelf(336,222,402,3,40)}${shelf(336,282,402,20,40)}<path d="M537 164V390" stroke="#0F5A49" stroke-width="7"/><rect x="332" y="164" width="410" height="226" fill="none" stroke="#0B4A3C" stroke-width="8"/><rect x="762" y="164" width="108" height="226" fill="none" stroke="#0B4A3C" stroke-width="8"/><path d="M782 262V306" stroke="#0B4A3C" stroke-width="7" stroke-linecap="round"/>
+  <path d="M312 396H888L1010 470H190Z" fill="#FFE9B5" opacity=".75"/>
+  ${sign(292,54,616)}<path d="M286 56Q340 34 420 46T600 42T790 46T914 56Q900 62 860 58T700 58T500 59T330 59Z" fill="#fff"/>
+  ${lamp(236)}${lamp(966)}
+  ${[[7,372,'neutral'],[11,466,'bad'],[1,560,'neutral'],[12,654,'annoyed'],[25,748,'neutral'],[21,842,'annoyed'],[0,1088,'annoyed'],[8,104,'bad']].map(([p,x,m],i)=>stand(p,x,424+(i%2)*7,port()?.36:.335,m)).join('')}
+  ${snow(90,2400,-600)}</svg>`},
+ // 약사 자리: 말을 거는 손님은 한 명뿐이고, 나머지는 뒤에 앉아 편히 기다린다
+ ()=>{
+  const P=port(), by=P?140:24, dy=P?40:0;
+  const calm=(p,x,y,s)=>at(p,x,y,s,'neutral').replace('M-13-205Q0-212 13-205','M-13-209Q0-199 13-209');
+  const pine=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0H6V-20H-6Z" fill="#8A6A4A"/><path d="M0-120L44-16H-44Z" fill="#5E9C86"/><path d="M0-120L21-70Q10-78 0-68Q-10-78-21-70Z" fill="#fff"/></g>`;
+  const plant=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-50Q-50-70-44-120Q-6-106 0-50Q-8-120 10-150Q36-110 0-50Q20-100 54-104Q52-60 0-50Z" fill="#3E9673"/><path d="M-30-52H30L22 0H-22Z" fill="#E58B62"/></g>`;
+  const table=(x,w)=>`<rect x="${x}" y="${372+dy}" width="${w}" height="140" fill="#D9AE78"/><rect x="${x-8}" y="${364+dy}" width="${w+16}" height="12" rx="5" fill="#EBC793"/>`;
+  return `<svg viewBox="${P?'265 40 670 400':'150 0 900 440'}" preserveAspectRatio="xMidYMax meet">
+  <rect x="-1500" y="-900" width="4200" height="1500" fill="#F7EFD9"/><rect x="-1500" y="${330+dy}" width="4200" height="300" fill="#E9D2AC"/>
+  <rect x="196" y="-900" width="808" height="${1216+dy}" fill="#D3EEF6"/><circle cx="${P?820:900}" cy="${P?84:196}" r="34" fill="#FFE08A"/>
+  <path d="M196 ${262+dy}Q340 ${190+dy} 520 ${246+dy}T1004 ${226+dy}V${316+dy}H196Z" fill="#F4FBFC"/>${[[244,272,.7],[520,262,.55],[700,258,.6],[968,268,.72]].map(([x,y,k])=>pine(x,y+dy,k)).join('')}<path d="M196 ${290+dy}Q600 ${256+dy} 1004 ${290+dy}V${316+dy}H196Z" fill="#fff"/>
+  ${snow(18,780,210)}
+  <g fill="none" stroke="#C98F56" stroke-width="12"><path d="M196-900V${316+dy}H1004V-900${P?'':'M470-900V316M730-900V316'}"/></g>
+  ${[-540,-180].map((x,i)=>[70,150,230].map((y,j)=>shelf(x,y,340,3+i*17+j*9,54)).join('')).join('')}${[1040,1400].map((x,i)=>[70,150,230].map((y,j)=>shelf(x,y,340,31+i*13+j*9,54)).join('')).join('')}
+  ${calm(1,318,378+dy,.4)}${at(2,430,378+dy,.4,'happy')}${calm(16,778,378+dy,.4)}${calm(29,890,378+dy,.4)}${calm(30,-60,378+dy,.4)}${calm(35,1180,378+dy,.4)}${at(24,1300,378+dy,.4,'happy')}${calm(32,-190,378+dy,.4)}
+  ${table(236,262)}${table(702,262)}${table(-280,330)}${table(1100,330)}
+  ${thing('books',276,366+dy,.5)}${plant(470,366+dy,.5)}${thing('dino',736,366+dy,.5)}${thing('candy',930,366+dy,.5)}${plant(30,366,.5)}${plant(1130,366,.5)}
+  ${calm(7,600,460+dy,.66)}
+  <path d="M${P?314:284} ${by}H${P?886:916}q40 0 40 40v30q0 40-40 40H650Q634 ${by+(P?122:134)} 604 ${by+(P?126:142)}Q616 ${by+128} 612 ${by+110}H${P?314:284}q-40 0-40-40v-30q0-40 40-40Z" fill="#fff"/>
+  <text x="600" y="${by+83}" font-size="84" text-anchor="middle" fill="#0B6E57" font-family="PhSign" textLength="${P?560:600}">감기약 주세요</text>
+  ${P?'':thing('yuja',486,446,.85)+thing('tangerine',722,446,.75)}</svg>`},
+ ()=>{
+  const P=port();
+  return `<svg viewBox="${P?'0 0 400 236':'0 0 1180 440'}" preserveAspectRatio="xMidYMax meet">
+  ${P?`<g transform="translate(40 96)">${[['kinder',0,.62,-10],['tissue',58,.6,8],['boxpall',124,.62,-6],['blister',190,.62,8]].map(([k,x,s,r])=>thing(k,x,0,s,r)).join('')}</g>`
+   :[['leftover',90,1.5,-10],['kinder',220,1.5,8],['boxprof',360,1.5,-7],['sprays',500,1.5,5],['blister',640,1.5,9],['thermo',790,1.5,-52],['pse60',920,1.5,7],['tissue',1070,1.5,-8]].map(([k,x,s,r])=>thing(k,x,186,s,r)).join('')}
+  <path d="M-1500 ${P?84:150}${Array.from({length:210},(_,k)=>`l10 -9l10 9`).join('')}V460H-1500Z" fill="#FFFEFA"/>
+  ${P?`<rect x="16" y="104" width="368" height="22" fill="#0B6E57"/><text x="200" y="121" font-size="16" text-anchor="middle" fill="#fff" font-family="PhSign" letter-spacing="14">내복약</text>
+    <circle cx="44" cy="174" r="28" fill="#E2412B"/><text x="44" y="187" font-size="37" text-anchor="middle" fill="#fff" font-family="PhSign">약</text><text x="84" y="192" font-size="50" fill="#0B6E57" font-family="PhSign" textLength="298">감기약 주세요</text><path d="M16 222H384" stroke="#0B6E57" stroke-width="2.5"/>`
+   :`<rect x="36" y="182" width="1108" height="44" fill="#0B6E57"/><text x="600" y="215" font-size="32" text-anchor="middle" fill="#fff" font-family="PhSign" letter-spacing="60">내복약</text>
+    <circle cx="120" cy="326" r="72" fill="#E2412B"/><text x="120" y="359" font-size="94" text-anchor="middle" fill="#fff" font-family="PhSign">약</text><text x="226" y="374" font-size="140" fill="#0B6E57" font-family="PhSign" textLength="900">감기약 주세요</text><path d="M36 424H1144" stroke="#0B6E57" stroke-width="4"/>`}</svg>`},
+ ()=>{
+  const P=port(), sfx=(t,x,y,s,r,c)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-family="PhSign" transform="rotate(${r} ${x} ${y})">${t}</text>`;
+  return P?`<svg viewBox="0 0 375 216" preserveAspectRatio="xMidYMax meet"><rect x="-900" y="-900" width="2400" height="1400" fill="#FFC83D"/><circle cx="286" cy="176" r="118" fill="#FFDD80"/>
+   ${at(25,286,232,.5,'bad')}<text x="18" y="112" font-size="66" fill="#0C4A3E" font-family="PhSign">감기약</text><text x="18" y="182" font-size="66" fill="#0C4A3E" font-family="PhSign">주세요</text>${sfx('콜록',18,40,26,-4,'#C9301B')}${sfx('훌쩍',96,38,20,5,'#8A5B00')}</svg>`
+  :`<svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax meet"><rect x="-1500" y="-900" width="4200" height="1500" fill="#FFC83D"/><circle cx="890" cy="300" r="330" fill="#FFDD80"/>
+   ${at(25,890,490,1.28,'bad')}
+   <text x="60" y="206" font-size="186" fill="#0C4A3E" font-family="PhSign">감기약</text><text x="60" y="396" font-size="186" fill="#0C4A3E" font-family="PhSign">주세요</text>
+   ${sfx('콜록',640,128,58,-9,'#C9301B')}${sfx('콜록',672,202,40,-4,'#C9301B')}${sfx('훌쩍',1072,214,50,9,'#8A5B00')}${sfx('에취',1060,330,66,-6,'#C9301B')}</svg>`}
+];
+let bg=Math.floor(Math.random()*STAGE.length);
+
 /* ───────── 표지와 장부 ───────── */
 const picked=()=>{const u=store.get().units; return Array.isArray(u)?u:[1]};
 function setUnits(u){ const o=store.get(); o.units=u.sort(); store.set(o); drawUnits(); }
@@ -1495,21 +1577,9 @@ function drawUnits(){
 function cover(mid){
   $('#app').inert=true;
   $('#cover').hidden=false; $('#cover').style.display='';
-  const w=(x,y,n)=>Array.from({length:n},(_,k)=>`<rect x="${x+(k%3)*34}" y="${y+Math.floor(k/3)*44}" width="18" height="24"/>`).join('');
-  $('#cover').innerHTML=`<svg class="street" viewBox="${innerWidth<innerHeight?'200 80 800 720':'0 0 1200 760'}" preserveAspectRatio="${innerWidth<innerHeight?'xMidYMin meet':'xMidYMin slice'}" aria-hidden="true">
-    <rect y="-900" width="1200" height="1660" fill="#12344A"/><path d="M0 90H170V40H300V120H900V20H1060V80H1200V760H0Z" fill="#0B2536"/>
-    <g fill="#FFD977" opacity=".85">${w(40,130,6)}${w(1080,130,6)}</g>
-    <rect x="230" y="120" width="740" height="460" fill="#0F5A49"/>
-    <rect x="210" y="96" width="780" height="132" rx="10" fill="#FCFEFD"/><rect x="210" y="210" width="780" height="18" fill="#0B6E57"/>
-    <circle cx="290" cy="154" r="46" fill="#E2412B"/><text x="290" y="175" font-size="60" text-anchor="middle" fill="#fff" font-family="PhSign">약</text>
-    <text x="358" y="182" font-size="82" fill="#0B6E57" font-family="PhSign" textLength="600">감기약 주세요</text>
-    <rect x="256" y="252" width="690" height="330" fill="#E9F7F1"/>
-    <g fill="#B9DACE"><rect x="270" y="300" width="660" height="7"/><rect x="270" y="376" width="660" height="7"/></g>
-    ${Array.from({length:22},(_,k)=>{const c=Object.values(DRUGS)[k*7%64].c;return `<rect x="${282+(k%11)*59}" y="${k<11?262+(k%3)*5:334+(k%4)*4}" width="${30+k%3*7}" height="${k<11?38-(k%3)*5:42-(k%4)*4}" fill="${c}"/>`}).join('')}
-    ${[[3,330,'annoyed'],[1,480,'neutral'],[0,636,'neutral'],[7,786,'neutral'],[5,900,'annoyed']].map(([p,x,m])=>`<g transform="translate(${x} 600) scale(.66)">${person(PEOPLE[p].look,m)}</g>`).join('')}
-    <path d="M601 252V582" stroke="#7FA39A" stroke-width="8"/><rect x="256" y="252" width="690" height="330" fill="none" stroke="#7FA39A" stroke-width="10"/>
-    <path d="M0 590Q600 566 1200 590V2600H0Z" fill="#DCEBEF"/>
-    <g class="snow" fill="#fff">${Array.from({length:40},(_,k)=>`<circle cx="${(k*131)%1200}" cy="${(k*53)%330}" r="${2+k%4}" style="animation-delay:-${(k*1.3%9).toFixed(1)}s;animation-duration:${7+k%5}s"/>`).join('')}</g></svg>
+  // 게임 방법과 단원 고르기를 오갈 때는 배경을 그대로 두고, 새로 열 때는 앞의 것과 다른 배경을 쓴다
+  if(!$('.stage')) bg=(bg+1+Math.floor(Math.random()*(STAGE.length-1)))%STAGE.length;
+  $('#cover').innerHTML=`<div class="stage s${bg+1}" aria-hidden="true">${STAGE[bg]()}</div>
     <div class="tools"><button class="way" onclick="howto(${!!mid});$('#cover .go').focus({preventScroll:true})">게임 방법</button><button class="mute" onclick="toggleMute()"></button></div>
     <div class="intro"><div><h1 class="sr">감기약 주세요</h1>
       <p>손님 여섯 명이 약부터 달라고 합니다. 카운터에 올려둔 물건을 보고 무엇을 물을지 고른 뒤, 약과 안내 스티커를 건네세요.</p>
